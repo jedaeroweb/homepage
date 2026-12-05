@@ -2,21 +2,23 @@
 <section id="intro">
   <div class="row">
     <h1 class="col-12 page-title"><%=t(:service_name) %></h1>
-    <p class="col-12 page-description">
-    <%=t(:intro_description) %>
-    <p>
+    <p class="col-12 page-description"><%=t(:intro_description) %></p>
   </div>
-  <div class="row">
-    <article class="col-12 col-lg-6">
-      <dl>
-        <dt><%=t(:company_since) %></dt>
-        <dd>2020. 11. 02</dd>
-        <dt><%=t(:president) %></dt>
-        <dd><a href="https://www.sleepinglion.pe.kr" target="_blank"><%=t(:sleepinglion) %></a></dd>
+  <div class="row g-3">
+    <article class="col-12 col-lg-5">
+      <div class="intro-panel h-100">
+        <dl class="intro-info">
+          <dt><%=t(:company_since) %></dt>
+          <dd>2020. 11. 02</dd>
+          <dt><%=t(:president) %></dt>
+          <dd><a href="https://www.sleepinglion.pe.kr" target="_blank"><%=t(:sleepinglion) %></a></dd>
         </dl>
+      </div>
     </article>
-    <article class="col-12 col-lg-6">
-      <p><%=t(:company_description) %></p>
+    <article class="col-12 col-lg-7">
+      <div class="intro-panel h-100">
+        <p class="mb-0"><%=t(:company_description) %></p>
+      </div>
     </article>
   </div>
 </section>

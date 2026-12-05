@@ -3,6 +3,9 @@ source "https://rubygems.org"
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~> 7.1.5"
 
+# json 3.x rejects the quirks_mode option that ActiveSupport 7.1 passes
+gem "json", "~> 2.19"
+
 # The original asset pipeline for Rails [https://github.com/rails/sprockets-rails]
 gem "cssbundling-rails"
 
