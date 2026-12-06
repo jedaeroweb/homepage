@@ -1,14 +1,12 @@
 <% breadcrumb :service_intro %>
 <section id="service">
-  <div class="row">
-  <h2 class="col-12 no-display-title">서비스</h2>
+  <h2 class="no-display-title">서비스</h2>
+  <ol class="service-list">
   <% @product_categories.each do |product_category| %>
-  <article class="col-12">
-    <div class="intro-panel mt-3">
-    <h3><%=product_category.title %></h3>
-    <p><%=simple_format(product_category.product_category_content.content) %></p>
-    </div>
-  </article>
+    <li>
+      <h3><%=product_category.title %></h3>
+      <div class="service-body"><%=simple_format(product_category.product_category_content.content) %></div>
+    </li>
   <% end %>
-  </div>
+  </ol>
 </section>

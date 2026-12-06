@@ -204,13 +204,28 @@ footer div {margin:0}
 
 #intro ul {list-style: none}
 
-/* Intro: panels with an accent bar, same look as the selected FAQ */
-.intro-panel {background:#fff;border:1px solid #dee2e6;border-radius:.375rem;padding:1.5rem;box-shadow:inset 4px 0 0 var(--bs-primary)}
-.intro-panel h3 {font-size:1.25rem;font-weight:bold;color:var(--bs-primary-text-emphasis);margin-bottom:1rem}
-.intro-panel p:last-child {margin-bottom:0}
-.intro-info {display:grid;grid-template-columns:max-content 1fr;gap:.75rem 1.5rem;margin:0}
-.intro-info dt {font-weight:bold;color:var(--bs-primary-text-emphasis)}
-.intro-info dd {margin:0}
+/* Intro: plain document layout, hairlines instead of cards */
+.intro-head {padding:1rem 0 1.5rem;border-bottom:2px solid var(--bs-emphasis-color)}
+.intro-head .page-title {text-align:left;font-size:2.25rem;font-weight:bold;line-height:1.3;margin:0 0 .5rem;word-break:keep-all}
+.intro-lead {font-size:1.25rem;line-height:1.6;margin:0;color:var(--bs-secondary-color);word-break:keep-all}
+.intro-facts {margin:0 0 2rem}
+.intro-facts > div {display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--bs-border-color)}
+.intro-facts dt {flex:0 0 8rem;font-weight:normal;color:var(--bs-secondary-color)}
+.intro-facts dd {margin:0}
+.intro-body {max-width:40em;line-height:1.8}
+
+.service-list {list-style:none;margin:0;padding:0;counter-reset:svc}
+.service-list li {counter-increment:svc;padding:2rem 0;border-top:1px solid var(--bs-border-color)}
+.service-list li:first-child {border-top:2px solid var(--bs-emphasis-color)}
+.service-list h3 {font-size:1.25rem;font-weight:bold;margin-bottom:.75rem}
+.service-list h3::before {content:counter(svc, decimal-leading-zero);display:inline-block;width:2.5rem;font-weight:normal;color:var(--bs-secondary-color);font-variant-numeric:tabular-nums}
+.service-body {line-height:1.8}
+.service-body p:last-child {margin-bottom:0}
+
+@media all and (min-width: 992px) {
+  .service-list li {display:grid;grid-template-columns:minmax(14rem,1fr) 2fr;gap:2rem}
+  .service-list h3 {margin:0}
+}
 
 @media all and (min-width: 992px) {
   html,body {font-size:18px}
@@ -304,7 +319,6 @@ footer div {margin:0}
 
   .page-header h1, .page-header h2 {color: var(--bs-body-color)}
   header,footer,.jumbotron,.media,.card-body,aside article,#faqList dt a.title,.modal-body, .modal-footer,.sl_content_header,.thead-default th,.breadcrumb,.box_content, header nav,.menu_back,,#faqList dd {background-color:var(--bs-secondary-bg)}
-  .intro-panel {background:var(--bs-secondary-bg);border-color:var(--bs-border-color)}
   #faqList dt.on {margin-bottom:0;border-bottom:none;border-right:1px solid var(--bs-border-color)}
   #faqList dt.on a.title {background:#495057;color:#fff;font-weight:bold;box-shadow:inset 4px 0 0 var(--bs-primary)}
   #faqList dd {border:1px solid var(--bs-border-color);border-top:none;border-left:none;box-shadow:inset 4px 0 0 var(--bs-primary)}

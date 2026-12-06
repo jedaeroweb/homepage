@@ -1,26 +1,22 @@
 <% breadcrumb :intro %>
 <section id="intro">
-  <div class="row">
-    <h1 class="col-12 page-title"><%=t(:service_name) %></h1>
-    <p class="col-12 page-description"><%=t(:intro_description) %></p>
+  <div class="intro-head">
+    <h1 class="page-title"><%=t(:service_name) %></h1>
+    <p class="intro-lead"><%=t(:intro_description) %></p>
   </div>
-  <div class="row g-3">
-    <article class="col-12 col-lg-5">
-      <div class="intro-panel h-100">
-        <dl class="intro-info">
-          <dt><%=t(:company_since) %></dt>
-          <dd>2020. 11. 02</dd>
-          <dt><%=t(:president) %></dt>
-          <dd><a href="https://www.sleepinglion.pe.kr" target="_blank"><%=t(:sleepinglion) %></a></dd>
-        </dl>
-      </div>
-    </article>
-    <article class="col-12 col-lg-7">
-      <div class="intro-panel h-100">
-        <p class="mb-0"><%=t(:company_description) %></p>
-      </div>
-    </article>
-  </div>
+  <dl class="intro-facts">
+    <div>
+      <dt><%=t(:company_since) %></dt>
+      <dd>2020. 11. 02</dd>
+    </div>
+    <div>
+      <dt><%=t(:president) %></dt>
+      <dd><a href="https://www.sleepinglion.pe.kr" target="_blank"><%=t(:sleepinglion) %></a></dd>
+    </div>
+  </dl>
+  <% if t(:company_description).present? %>
+  <p class="intro-body"><%=t(:company_description) %></p>
+  <% end %>
 </section>
 <% content_for :json_ld do %>
   <script type="application/ld+json">
