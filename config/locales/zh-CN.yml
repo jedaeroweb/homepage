@@ -1,8 +1,10 @@
 zh-CN:
   application_name : '正确网'
   service_name : '正确网'
-  meta_description : '正确网 홈페이지입니다, 이제 제대로 된 웹페이지를 이용하세요'
-  meta_keywords : '무료홈페이지, 홈페이지, 홈페이지제작, 반응형웹, 앱제작, 웹제작'
+  meta_description : '正确网官方网站。提供免费开源网站开发解决方案、GitHub公开代码、社区问答、Rails/PHP等网页技术教程以及定制开发支持。'
+  title_separator : '-'
+  default_title : '基于免费开源的网站开发解决方案、GitHub公开代码与社区资料'
+  meta_keywords : '免费网站, 网站, 网站制作, 响应式网页, 应用开发, 开源'
   meta_image : 'https://assets.sleepinglion.pe.kr/sl.jpg'
   meta_url : 'https://www.jedaeroweb.co.kr'
 

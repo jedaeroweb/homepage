@@ -1,8 +1,10 @@
 en:
   application_name : 'Jedaeroweb'
   service_name : 'Jedaeroweb'
-  meta_description : '제대로웹 홈페이지입니다, 이제 제대로 된 웹페이지를 이용하세요'
-  meta_keywords : '무료홈페이지, 홈페이지, 홈페이지제작, 반응형웹, 앱제작, 웹제작'
+  meta_description : 'Jedaeroweb official site. Free open-source web development solutions, public GitHub code, community Q&A, Rails/PHP web tutorials and custom development support for developers.'
+  title_separator : '-'
+  default_title : 'Free open-source web development solutions, GitHub code and community resources'
+  meta_keywords : 'free homepage, website, web development, responsive web, app development, open source'
   meta_image : 'https://assets.sleepinglion.pe.kr/sl.jpg'
   meta_url : 'https://www.jedaeroweb.co.kr'
 

@@ -7,14 +7,25 @@ class OrdersController < ApplicationController
   # GET /orders.json
   def index
     condition={enable: true}
+    @meta_url = orders_canonical_url
 
     if params[:product].present?
       condition[:id]=params[:product]
       @product = Product.where(condition).first
+      if @product
+        @title = @product.title
+        @meta_description = ActionController::Base.helpers.strip_tags(@product.product_content&.content.to_s).presence
+        @meta_type = 'product'
+      end
     else
       if params[:product_category].present?
         condition[:product_category_id]=params[:product_category]
         @products = Product.where(condition)
+        category = ProductCategory.find_by(id: params[:product_category])
+        if category
+          @title = category.title
+          @meta_description = ActionController::Base.helpers.strip_tags(category.product_category_content&.content.to_s).presence
+        end
       else
         @product_categories = ProductCategory.where(condition)
       end
@@ -166,6 +177,18 @@ class OrdersController < ApplicationController
     @product = Product.find(product_id)
   rescue ActiveRecord::RecordNotFound, ArgumentError
     redirect_to products_path, alert: "제품을 찾을 수 없습니다."
+  end
+
+  # 상품 단건 페이지는 해당 카테고리 페이지를 canonical로 지정
+  def orders_canonical_url
+    category_id =
+      if params[:product_category].present?
+        params[:product_category]
+      elsif params[:product].present?
+        Product.find_by(id: params[:product])&.product_category_id
+      end
+
+    category_id ? orders_url(product_category: category_id) : orders_url
   end
 
   def set_controller_name

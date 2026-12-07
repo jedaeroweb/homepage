@@ -14,9 +14,7 @@
   <%= csrf_meta_tags %>
   <%= csp_meta_tag -%>
   <%= yield :json_ld %>
-  <% if controller_name == "orders" && action_name == "index" %>
-    <link rel="canonical" href="<%= orders_canonical_url %>">
-  <% end %>
+  <%= json_ld_script(json_ld_for_breadcrumbs) %>
 </head>
 <body>
 <%= render :partial => 'layouts/header' %>

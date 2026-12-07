@@ -39,20 +39,52 @@ module JsonLdHelper
                "@context": "https://schema.org",
                "@type": "WebSite",
                "url": root_url,
-               "name": options[:name] || Rails.application.class.module_parent_name,
-               "description":  I18n.t(:meta_description, default: "jedaeroweb.co.kr's good site"),
-               "publisher": {
-                 "@type": "Organization",
-                 "name":  options[:org_name] || 'Jedaeroweb',
-                 "logo": {
-                   "@type": "ImageObject",
-                 }
-               }
+               "name": options[:name] || I18n.t(:application_name),
+               "alternateName": ["제대로웹", "Jedaeroweb"],
+               "description": I18n.t(:meta_description),
+               "inLanguage": I18n.locale.to_s,
+               "publisher": json_ld_publisher
              }
            end
 
     return data
   end
+  def json_ld_publisher
+    {
+      "@type": "Organization",
+      "name": "Jedaeroweb",
+      "url": root_url,
+      "logo": {
+        "@type": "ImageObject",
+        "url": "#{request.base_url}/android-chrome-512x512.png"
+      }
+    }
+  end
+
+  # gretel 브레드크럼 -> BreadcrumbList
+  def json_ld_for_breadcrumbs
+    links = breadcrumbs.to_a
+    return nil if links.size < 2
+
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": links.each_with_index.map do |link, index|
+        {
+          "@type": "ListItem",
+          "position": index + 1,
+          "name": link.text,
+          "item": URI.join(request.base_url, link.url).to_s
+        }
+      end
+    }
+  end
+
+  def json_ld_script(data)
+    return "" if data.blank?
+    tag.script(json_escape(data.to_json).html_safe, type: "application/ld+json")
+  end
+
   def json_ld_for_blog(post)
     {
       "@context": "https://schema.org",
@@ -109,7 +141,7 @@ module JsonLdHelper
           "name": faq.title,
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": faq.content.to_plain_text
+            "text": faq.content.to_plain_text.squish
           }
         }
       end
@@ -136,11 +168,12 @@ module JsonLdHelper
       "@context": "https://schema.org",
       "@type": "AboutPage",
       "name": "Jedaeroweb",
-      "url": "https://www.jedaeroweb.co.kr/intro",
+      "url": intro_url,
       "mainEntity": {
         "@type": "Organization",
         "name": "Jedaeroweb",
-        "logo": "https://www.jedaeroweb.co.kr/favicon.ico"
+        "url": root_url,
+        "logo": "#{request.base_url}/android-chrome-512x512.png"
       }
     }
 
@@ -158,7 +191,7 @@ module JsonLdHelper
             "@type": "SoftwareApplication",
             "name": program.title,
             "description": program.description,
-            "url": program.service_link
+            "url": program_url(program)
           }
         }
       end
@@ -173,12 +206,10 @@ module JsonLdHelper
       "description": program.description,
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web",
-      "url": program.service_link,
-      "publisher": {
-        "@type": "Organization",
-        "name": "Jedaeroweb"
-      }
-    }
+      "url": program_url(program),
+      "sameAs": program.service_link.presence,
+      "publisher": json_ld_publisher
+    }.compact
   end
 
   def json_ld_for_product_categories(product_categories)
@@ -192,7 +223,7 @@ module JsonLdHelper
           "item": {
             "@type": "Thing",
             "name": category.title,
-            "url": product_category_url(category)
+            "url": orders_url(product_category: category.id)
           }
         }
       end
@@ -223,12 +254,14 @@ module JsonLdHelper
       "offers": {
         "@type": "Offer",
         "price": product.price,
-        "priceCurrency": "KRW"
+        "priceCurrency": "KRW",
+        "availability": "https://schema.org/InStock",
+        "url": orders_url(product: product.id)
       }
     }
 
     if product.product_content&.content.present?
-      json["description"] = product.product_content.content
+      json["description"] = strip_tags(product.product_content.content).squish
     end
 
     json

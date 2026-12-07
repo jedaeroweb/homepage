@@ -4,18 +4,21 @@ class ApplicationController < ActionController::Base
   before_action :set_locale
   before_action :normalize_seo_query_params
   before_action :before_init
-  helper_method :default_meta_tags, :seo_noindex?
+  helper_method :default_meta_tags, :seo_noindex?, :hreflang_alternates
 
   def before_init
   end
 
+  OG_LOCALES = { "ko" => "ko_KR", "en" => "en_US", "zh-CN" => "zh_CN" }.freeze
+
   def default_meta_tags
-    meta_title       = @title.presence || t(:default_title)
-    meta_description = @meta_description.presence || t(:meta_description)
+    meta_title       = @title.presence || @controller_name.presence || t(:default_title)
+    meta_description = (@meta_description.presence || t(:meta_description)).to_s.squish.truncate(160)
     meta_image       = @meta_image.presence || t(:meta_image)
     canonical        = @meta_url.presence || canonical_url_for_current_page
     og_title         = @og_title.presence || meta_title
     og_type          = @meta_type.presence || 'website'
+    current_locale   = I18n.locale.to_s
 
     {
       site: t(:application_name),
@@ -27,6 +30,7 @@ class ApplicationController < ActionController::Base
       noindex: seo_noindex?,
       follow: true,
       viewport: 'width=device-width, initial-scale=1',
+      alternate: seo_noindex? ? {} : hreflang_alternates,
       og: {
         title: og_title,
         description: meta_description,
@@ -34,7 +38,10 @@ class ApplicationController < ActionController::Base
         image: meta_image,
         type: og_type,
         site_name: t(:application_name),
-        locale: I18n.locale.to_s
+        locale: {
+          _: OG_LOCALES.fetch(current_locale, current_locale),
+          alternate: OG_LOCALES.except(current_locale).values
+        }
       },
       twitter: {
         card: 'summary_large_image',
@@ -116,7 +123,7 @@ class ApplicationController < ActionController::Base
 
     return true if controller_name == "tags"
 
-    filter_keys = %w[list_type faq_category_id product locale tag tags search keyword order direction per view tab commit utf8]
+    filter_keys = %w[list_type faq_category_id product tag tags search keyword order direction per view tab commit utf8]
 
     (params.keys.map(&:to_s) & filter_keys).any?
   end
@@ -137,6 +144,30 @@ class ApplicationController < ActionController::Base
     uri = URI.parse(request.base_url + request.path)
     uri.query = allowed.to_query.presence
     uri.to_s
+  end
+
+  # 언어별 대체 URL (hreflang)
+  # 기본 언어는 locale 파라미터 없이, 나머지는 ?locale=xx 로 노출
+  HOME_LOCALE_PATHS = { "ko" => "/", "en" => "/en", "zh-CN" => "/ch" }.freeze
+
+  def hreflang_alternates
+    if controller_name == "home" && action_name == "index"
+      alternates = HOME_LOCALE_PATHS.transform_values { |path| request.base_url + path }
+      alternates["x-default"] = alternates[I18n.default_locale.to_s]
+      return alternates
+    end
+
+    base = request.base_url + request.path
+    page = params[:page].to_i
+
+    alternates = I18n.available_locales.map(&:to_s).each_with_object({}) do |loc, h|
+      q = {}
+      q[:page] = page if page > 1
+      q[:locale] = loc unless loc == I18n.default_locale.to_s
+      h[loc] = [base, q.to_query.presence].compact.join("?")
+    end
+    alternates["x-default"] = alternates[I18n.default_locale.to_s]
+    alternates
   end
 
   protected

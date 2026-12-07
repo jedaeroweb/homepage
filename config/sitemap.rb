@@ -2,42 +2,47 @@
 SitemapGenerator::Sitemap.default_host = "https://www.jedaeroweb.co.kr"
 
 SitemapGenerator::Sitemap.create do
-  # Put links creation logic here.
-  #
-  # The root path '/' and sitemap index file are added automatically for you.
-  # Links are added to the Sitemap in the order they are specified.
-  #
-  # Usage: add(path, options={})
-  #        (default options are used if you don't specify)
-  #
-  # Defaults: :priority => 0.5, :changefreq => 'weekly',
-  #           :lastmod => Time.now, :host => default_host
-  #
-  # Examples:
+  # The root path '/' and sitemap index file are added automatically.
+  # 각 URL에 hreflang 대체 언어(en, zh-CN) 정보를 함께 등록한다.
+  host = SitemapGenerator::Sitemap.default_host
+  extra_locales = { "en" => "en", "zh-CN" => "zh-CN" }
 
-  add notices_path
-
-  Notice.find_each do |notice|
-    add notice_path(notice), :lastmod => notice.updated_at
+  localized = lambda do |path, params = {}|
+    default_href = params.empty? ? "#{host}#{path}" : "#{host}#{path}?#{params.to_query}"
+    [{ href: default_href, lang: "ko" }, { href: default_href, lang: "x-default" }] +
+      extra_locales.map do |hreflang, locale|
+        query = params.merge(locale: locale).to_query
+        { href: "#{host}#{path}?#{query}", lang: hreflang }
+      end
   end
 
-  add programs_path, :priority => 0.9, :changefreq => 'monthly'
+  add_localized = lambda do |path, params = {}, **opts|
+    url = params.empty? ? path : "#{path}?#{params.to_query}"
+    add url, **opts, alternates: localized.call(path, params)
+  end
+
+  # 언어별 홈
+  add '/en', priority: 0.9, changefreq: 'weekly'
+  add '/ch', priority: 0.9, changefreq: 'weekly'
+
+  add_localized.call intro_path, {}, priority: 0.8, changefreq: 'monthly'
+  add_localized.call intro_service_path, {}, priority: 0.8, changefreq: 'monthly'
+
+  add_localized.call programs_path, {}, priority: 0.9, changefreq: 'monthly'
   Program.find_each do |program|
-    add program_path(program), :lastmod => program.updated_at
+    add_localized.call program_path(program), {}, lastmod: program.updated_at
   end
 
-  add orders_path, priority: 0.9, changefreq: 'weekly'
-
-  ProductCategory.find_each do |category|
-    add orders_path(product_category: category.id),
-        priority: 0.8,
-        changefreq: 'weekly'
+  add_localized.call orders_path, {}, priority: 0.9, changefreq: 'weekly'
+  ProductCategory.where(enable: true).find_each do |category|
+    add_localized.call orders_path, { product_category: category.id },
+                       priority: 0.8, changefreq: 'weekly', lastmod: category.updated_at
   end
 
-  add faqs_path, :priority => 0.9, :changefreq => 'monthly'
-
-  Faq.find_each do |faq|
-    add faq_path(faq), :lastmod => faq.updated_at
+  add_localized.call faqs_path, {}, priority: 0.9, changefreq: 'monthly'
+  Faq.where(enable: true).find_each do |faq|
+    add_localized.call faq_path(faq), {}, lastmod: faq.updated_at
   end
 
+  add_localized.call contacts_path, {}, priority: 0.5, changefreq: 'yearly'
 end

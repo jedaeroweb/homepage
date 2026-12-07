@@ -9,6 +9,8 @@ class ProgramsController < ApplicationController
 
   def show
     @title = @program.title
+    @meta_description = @program.description
+    @meta_type = 'article'
     @program_link_category= ProgramLinkCategory.all
   end
 

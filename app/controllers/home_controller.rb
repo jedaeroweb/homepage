@@ -2,7 +2,7 @@ class HomeController < ApplicationController
   before_action :authenticate_user!, except: [ :index, :feed]
 
   def index
-    set_meta_tags canonical: root_url
+    @meta_url = request.base_url + HOME_LOCALE_PATHS.fetch(I18n.locale.to_s, "/")
 
     @slide_count = Program.where(enable: true).where.not(program_pictures_count: 0).count
     @programs = Program.where(:enable=>true).where.not(program_pictures_count: 0).order('id desc')
