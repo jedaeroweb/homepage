@@ -36,14 +36,7 @@
                 <ul class="row">
                   <% program.program_pictures.each do |program_picture| %>
                     <li class="col-6 col-lg-4 col-xxl-3">
-                      <!-- <picture>
-                        <source srcset="/logo-dark.png" media="(prefers-color-scheme: dark)">
-                        <img src="/logo-light.png" alt="logo">
-                      </picture> -->
-                      <figure>
-                        <%= image_tag program_picture.picture.small_thumb.url,
-                                      class: "img-dark" %>
-                      </figure>
+                      <%= render 'programs/picture', program_picture: program_picture %>
                     </li>
                   <% end %>
                 </ul>

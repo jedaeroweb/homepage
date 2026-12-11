@@ -1,0 +1,12 @@
+<%# 체험(service) 링크는 버튼, 저장소/다운로드는 글자 링크 %>
+<% links = program.program_links.sort_by { |link| [link.program_link_category_id, link.id] } %>
+<% if links.any? %>
+  <ul class="program-links">
+    <% links.each do |link| %>
+      <li>
+        <%= link_to link.title.strip, link.link, target: '_blank', rel: 'noopener',
+                    class: ('btn btn-primary' if link.program_link_category_id == ProgramLinkCategory::SERVICE) %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>

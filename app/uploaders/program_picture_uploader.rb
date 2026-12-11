@@ -13,7 +13,9 @@ class ProgramPictureUploader < CarrierWave::Uploader::Base
   # Override the directory where uploaded files will be stored.
   # This is a sensible default for uploaders that are meant to be mounted:
   def store_dir
-    return "uploads/#{model.class.to_s.underscore}/#{model.id}"
+    dir = "uploads/#{model.class.to_s.underscore}/#{model.id}"
+    # 파일명이 같아도 다크용(picture)과 서로 덮어쓰지 않도록 분리
+    mounted_as == :light_picture ? "#{dir}/light" : dir
   end
 
   def size_range

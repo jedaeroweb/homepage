@@ -1,0 +1,13 @@
+<%# 라이트용 스크린샷이 있으면 현재 테마에 맞는 쪽만 보이고, 없으면 picture를 공용으로 보여준다.
+    version: 썸네일 버전(기본 small_thumb), nil이면 원본 %>
+<% version = local_assigns.fetch(:version, :small_thumb) %>
+<% alt = program_picture.caption.presence || "#{program_picture.program.title} 화면" %>
+<% src = ->(uploader) { version ? uploader.url(version) : uploader.url } %>
+<figure class="<%= local_assigns[:figure_class] %>">
+  <% if program_picture.light_picture? %>
+    <%= image_tag src.(program_picture.light_picture), class: 'figure-img img-fluid img-light', alt: alt, loading: 'lazy' %>
+    <%= image_tag src.(program_picture.picture), class: 'figure-img img-fluid img-dark', alt: alt, loading: 'lazy' %>
+  <% else %>
+    <%= image_tag src.(program_picture.picture), class: 'figure-img img-fluid', alt: alt, loading: 'lazy' %>
+  <% end %>
+</figure>

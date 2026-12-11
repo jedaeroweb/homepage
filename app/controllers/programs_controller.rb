@@ -3,15 +3,13 @@ class ProgramsController < ApplicationController
   def index
     @controller_name = t(:menu_program)
 
-    @programs = Program.all
-    @program_link_category= ProgramLinkCategory.all
+    @programs = Program.includes(:program_links, :program_pictures)
   end
 
   def show
     @title = @program.title
     @meta_description = @program.description
     @meta_type = 'article'
-    @program_link_category= ProgramLinkCategory.all
   end
 
   private

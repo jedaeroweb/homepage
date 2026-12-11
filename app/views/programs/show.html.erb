@@ -1,44 +1,33 @@
 <% breadcrumb :program, @program %>
-<div id="intro">
-  <section class="row">
-    <h1 class="col-12 no-display-title"><%= @program.title %></h1>
-    <p class="col-12 page-description">
-      <%= @program.description %>
-    </p>
-    <% if @program.program_content.present? %>
-      <div>
-        <%=raw @program.program_content.content %>
+<% pictures = @program.program_pictures %>
+<section id="program">
+  <div class="intro-head">
+    <h1 class="page-title"><%= @program.title %></h1>
+    <p class="intro-lead"><%= @program.description %></p>
+  </div>
+  <% if pictures.any? || @program.program_links.any? || @program.program_content.present? %>
+  <div class="program-detail<%= ' no-shot' if pictures.empty? %>">
+    <div class="program-side">
+      <%= render 'programs/links', program: @program %>
+      <% if @program.program_content.present? %>
+        <div class="service-body">
+          <%= simple_format(@program.program_content.content.strip, {}, sanitize: false) %>
+        </div>
+      <% end %>
+    </div>
+    <% if pictures.any? %>
+      <div class="program-shots">
+        <% pictures.each do |program_picture| %>
+          <%= render 'programs/picture', program_picture: program_picture, version: nil, figure_class: 'program-shot' %>
+        <% end %>
       </div>
     <% end %>
-
-    <% unless @program.program_pictures_count.zero? %>
-      <ul class="row">
-        <% @program.program_pictures.each do |program_picture| %>
-          <li class="col-6 col-lg-4 col-xxl-3" style="padding:30px">
-            <figure>
-              <%=image_tag program_picture.picture.small_thumb.url,class: 'figure-img img-fluid'  %>
-            </figure>
-          </li>
-        <% end %>
-      </ul>
-    <% end %>
-
-    <dl>
-      <% @program_link_category.each do |program_link_category| %>
-        <% @program.program_links.each do |program_link| %>
-          <% if program_link.program_link_category_id==program_link_category.id %>
-            <dt><%=link_to program_link.title,program_link.link, target: "_blank" %></dt>
-          <% end %>
-        <% end %>
-      <% end %>
-    </dl>
-  </section>
-  <section class="row">
-    <div class="d-grid gap-2 mt-3">
-      <%=link_to t(:link_list),programs_path,class: 'btn btn-lg btn-secondary' %>
-    </div>
-  </section>
-</div>
+  </div>
+  <% end %>
+  <div class="program-back">
+    <%= link_to t(:link_list), programs_path, class: 'btn btn-secondary' %>
+  </div>
+</section>
 <% content_for :json_ld do %>
   <script type="application/ld+json">
     <%= raw(JSON.pretty_generate(json_ld_for_program(@program))) %>
