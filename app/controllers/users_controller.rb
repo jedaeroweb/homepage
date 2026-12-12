@@ -2,9 +2,8 @@ class UsersController < ApplicationController
   load_and_authorize_resource  except: [:index, :show, :create, :new_comment]
   before_action :set_user, only: [:show, :edit, :update, :destroy, :upvote, :downvote, :create_comment, :new_comment]
 
-  def initialize(*params)
-    super(*params)
-
+  # 제목은 언어 설정(set_locale) 이후에 정해야 하므로 initialize가 아닌 before_init에서 설정
+  def before_init
     @category=t(:menu_user)
     @sub_menu=t(:submenu_user)
     @controller_name=t('activerecord.models.user')

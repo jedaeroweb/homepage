@@ -4,16 +4,18 @@ class ApplicationController < ActionController::Base
   before_action :set_locale
   before_action :normalize_seo_query_params
   before_action :before_init
-  helper_method :default_meta_tags, :seo_noindex?, :hreflang_alternates
+  helper_method :default_meta_tags, :seo_noindex?, :hreflang_alternates, :localized_home_path
 
   def before_init
   end
 
-  OG_LOCALES = { "ko" => "ko_KR", "en" => "en_US", "zh-CN" => "zh_CN" }.freeze
+  OG_LOCALES = { "ko" => "ko_KR", "en" => "en_US", "ja" => "ja_JP", "zh-CN" => "zh_CN" }.freeze
 
   def default_meta_tags
     meta_title       = @title.presence || @controller_name.presence || t(:default_title)
-    meta_description = (@meta_description.presence || t(:meta_description)).to_s.squish.truncate(160)
+    # 페이지마다 다른 설명을 쓰도록: 직접 지정 > page_descriptions.<컨트롤러>.<액션> > 사이트 기본 설명
+    page_description = t("page_descriptions.#{controller_name}.#{action_name}", default: '')
+    meta_description = (@meta_description.presence || page_description.presence || t(:meta_description)).to_s.squish.truncate(160)
     meta_image       = @meta_image.presence || t(:meta_image)
     canonical        = @meta_url.presence || canonical_url_for_current_page
     og_title         = @og_title.presence || meta_title
@@ -148,7 +150,16 @@ class ApplicationController < ActionController::Base
 
   # 언어별 대체 URL (hreflang)
   # 기본 언어는 locale 파라미터 없이, 나머지는 ?locale=xx 로 노출
-  HOME_LOCALE_PATHS = { "ko" => "/", "en" => "/en", "zh-CN" => "/ch" }.freeze
+  HOME_LOCALE_PATHS = { "ko" => "/", "en" => "/en", "ja" => "/ja", "zh-CN" => "/ch" }.freeze
+
+  # 언어별 홈 주소 (/, /en, /ja, /ch)
+  def localized_home_path(locale = I18n.locale)
+    HOME_LOCALE_PATHS.fetch(locale.to_s, root_path)
+  end
+
+  # hreflang에서도 유지해야 하는 쿼리 파라미터 (색인되는 다른 페이지를 가리키는 값)
+  # 예: /orders?product_category=4 의 영어판은 /orders?locale=en&product_category=4
+  HREFLANG_KEEP_PARAMS = %w[product_category].freeze
 
   def hreflang_alternates
     if controller_name == "home" && action_name == "index"
@@ -159,9 +170,10 @@ class ApplicationController < ActionController::Base
 
     base = request.base_url + request.path
     page = params[:page].to_i
+    kept = request.query_parameters.slice(*HREFLANG_KEEP_PARAMS).compact_blank
 
     alternates = I18n.available_locales.map(&:to_s).each_with_object({}) do |loc, h|
-      q = {}
+      q = kept.dup
       q[:page] = page if page > 1
       q[:locale] = loc unless loc == I18n.default_locale.to_s
       h[loc] = [base, q.to_query.presence].compact.join("?")

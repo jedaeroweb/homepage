@@ -9,9 +9,9 @@ en:
   meta_url : 'https://www.jedaeroweb.co.kr'
 
   language : 'language'
-  korean: 'korean'
-  chineses: 'chineses'
-  english: 'english'
+  korean: 'Korean'
+  chineses: 'Chinese'
+  english: 'English'
 
   site_url: 'www.jedaeroweb.co.kr'
   site_full_url: 'https://www.jedaeroweb.co.kr'
@@ -34,21 +34,20 @@ en:
 
   submenu_intro1: 'company'
   submenu_intro2: 'service'
-  submenu_intro3: '프로그램소개'
+  submenu_intro3: 'programs'
 
   home_title1: 'All programs on here are <strong class="text-danger">free</strong> to use'
   home_description1: 'Free??!! Is it free?? Yes, all programs on the web are free to use.'
-  home_title2: '제대로웹의 모든 프로그램은 <strong class="text-danger">공개</strong>되어 내려받아서 마음껏 수정,사용 할 수 있습니다'
-  home_description2: '제대로웹의 프로그램들은 모든 소스코드가 공개되어 있어서 필요한 대로 마음껏 수정하여서 사용하면 됩니다. <br >
-  <a href="https://github.com/orgs/jedaeroweb/repositories" target="_blank">제대로웹 github repository</a>'
-  home_title3: '프로그램이 정말 좋네요<br>그런데 서버에 올리고, 프로그램 수정 작업을 못 할 것 같은데 어떻게 해야되나요?'
-  home_description3: '여기 설명들을 보시면 초보자들도 해당 프로그램들을 서버에 올리고 프로그램을 수정할 수 있을겁니다.
+  home_title2: 'All programs here are <strong class="text-danger">open source</strong>, so you can download, modify and use them freely'
+  home_description2: 'The full source code of every program is public, so you can modify it however you need. <br >
+  <a href="https://github.com/orgs/jedaeroweb/repositories" target="_blank">Jedaeroweb GitHub repositories</a>'
+  home_title3: 'The programs look great!<br>But I do not think I can deploy them to a server or modify them. What should I do?'
+  home_description3: 'Follow the guides <a href="https://community.jedaeroweb.co.kr" target="_blank">here</a> and even beginners can deploy and modify these programs.
         <br>
-        그래도 어려워서 못 하겠다면 <a href="/orders">지원요청</a> 을 통해 지원을 요청하여 작동하는 웹사이트를 만들 수 있어요'
+        If it is still too hard, send a <a href="%{orders_path}">support request</a> and we will help you get a working website.'
 
-  email_webmaster: 'admin@jedaeroweb.co.kr'
-  intro_description: '장인정신의 웹페이지 제작'
-  contact_description: '상담,문의가 필요하시면 여기에 적어서 제출해주세요'
+  intro_description: 'Web pages built with craftsmanship'
+  contact_description: 'If you have a question or need a consultation, write it here and submit.'
   company_since : 'establishment'
 
 
@@ -61,7 +60,58 @@ en:
   sleepinglion: 'jung jong-ho'
   company_description: ''
 
-  login_first : "먼저 로그인 해주세요"
+  # Common UI
+  menu: 'Menu'
+  main_menu: 'Main menu'
+  name: 'Name'
+  name_placeholder: 'John Doe'
+  save: 'Save'
+  errors_prevent_saving:
+    one: '1 error prevented this from being saved.'
+    other: '%{count} errors prevented this from being saved.'
+  contact_submitted: 'Your inquiry has been submitted.'
+  contact_created: 'Your inquiry has been registered.'
+  robot_blocked: 'The anti-bot check failed. Please try again.'
+  order_created: 'Your order has been placed.'
+  order_updated: 'Your order has been updated.'
+  order_destroyed: 'Your order has been deleted.'
+  order_submitted: 'Your service request has been received.'
+  order_title_with_more: '%{title} and %{count} more'
+  email_required: 'Email is required.'
+  product_not_found: 'Product not found.'
+  service_info: 'Service information'
+  order_info: 'Order information'
+  customer_info: 'Customer information'
+  order_signed_in_notice: 'Your name and email cannot be changed while signed in.'
+  order_email_help: 'Enter the email address where you would like to receive your order confirmation and updates.'
+  apply_order: 'Fill out the application'
+  program_screenshot_alt: '%{title} screenshot'
+
+  # Per-page meta descriptions. page_descriptions.<controller>.<action>
+  page_descriptions:
+    programs:
+      index: 'Free, open-source web programs from Jedaeroweb: homepage, community, online shop, cafe and gym management, signature campaigns, a numerical analysis calculator and a web game. Try them live and download them from GitHub.'
+    faqs:
+      index: 'Frequently asked questions about Jedaeroweb programs and services: servers, installation and setup, new builds, maintenance, responsive web and app development.'
+    intro:
+      company: 'About Jedaeroweb, building web pages with craftsmanship since 2020. Free open-source web programs and custom development services.'
+      service: 'Jedaeroweb services: program installation and setup, customization, web and app development and maintenance, server setup, migration and support.'
+    contacts:
+      index: 'Need a consultation or have a question for Jedaeroweb? Send us your name, email and message.'
+    orders:
+      index: 'Request a Jedaeroweb service: program installation and setup, customization, web and app development and maintenance, and server work.'
+    sitemap:
+      index: 'All menus and pages on the Jedaeroweb site.'
+
+  # Footer
+  footer:
+    theme_toggle: 'Toggle light/dark theme'
+    language_select: 'Select language'
+    business_number_label: 'Business Reg. No.'
+    business_number: '670-31-01025'
+    copyright: 'Copyleft © 2020 Jedaeroweb. All wrongs reserved.'
+
+  login_first : "Please log in first"
   no_exists_order : "no exists order"
 
   add : "add"
@@ -87,21 +137,21 @@ en:
   current_month : 'current month'
   next_month : 'next month'
 
-  no_data : '해당 데이터가 없습니다.'
-  not_insert : '미입력'
-  there_are_n_accounts: "정산 내역이 <strong class=\"mark\">%{count}개</strong> 있습니다"
-  there_are_n_orders: "주문 내역이 <strong class=\"mark\">%{count}개</strong> 있습니다"
-  there_are_n_products : "상품 내역이 <strong class=\"mark\">%{count}개</strong> 있습니다"
-  there_are_n_product_categories : "상품분류 내역이 <strong class=\"mark\">%{count}개</strong> 있습니다"
-  there_are_n_points : "포인트가 <strong class=\"mark\">%{count}개</strong> 있습니다"
-  there_are_n_users : "사용자가 <strong class=\"mark\">%{count}명</strong> 있습니다"
-  there_are_n_operators : "관리자가 <strong class=\"mark\">%{count}명</strong> 있습니다"
+  no_data : 'No data.'
+  not_insert : 'Not entered'
+  there_are_n_accounts: "There are <strong class=\"mark\">%{count}</strong> settlements"
+  there_are_n_orders: "There are <strong class=\"mark\">%{count}</strong> orders"
+  there_are_n_products : "There are <strong class=\"mark\">%{count}</strong> products"
+  there_are_n_product_categories : "There are <strong class=\"mark\">%{count}</strong> product categories"
+  there_are_n_points : "There are <strong class=\"mark\">%{count}</strong> points"
+  there_are_n_users : "There are <strong class=\"mark\">%{count}</strong> users"
+  there_are_n_operators : "There are <strong class=\"mark\">%{count}</strong> operators"
 
-  success_title : '처리되었습니다'
-  error_title : '죄송합니다'
-  login_page : '로그인 화면'
-  delete_confirm: '정말로삭제합니까?'
-  delete_cascade_confirm: "중대 경고!!\n이 항목을 삭제할 경우 이 항목뿐아니라 이 항목의 정보를 포함하는 모든 데이터가 삭제됩니다.\n그래도 진행하시겠습니까?"
+  success_title : 'Done'
+  error_title : 'Sorry'
+  login_page : 'Login page'
+  delete_confirm: 'Are you sure you want to delete this?'
+  delete_cascade_confirm: "Serious warning!!\nDeleting this item also deletes all data that contains its information.\nDo you still want to continue?"
 
   link_list: 'go list'
   link_new: 'new'
@@ -264,11 +314,11 @@ en:
       format:
         delimiter: ! ','
         format: ! '%u%n'
-        precision: 2
+        precision: 0
         separator: .
         significant: false
         strip_insignificant_zeros: false
-        unit: $
+        unit: ₩
     format:
       delimiter: ! ','
       precision: 3
@@ -325,103 +375,137 @@ en:
       <<: *errors
   activerecord:
     models:
-      product_category: '상품분류'
-      product: '상품'
-      order: '주문'
-      user: '회원'
-      account: '정산'
-      point : '포인트'
-      contact : '상담'
-      contact_content : '상담내용'
-      operator : 'operator'
-      program : 'program'
-      report : '오류보고'
+      product_category: 'Product category'
+      product: 'Product'
+      product_picture: 'Product image'
+      order: 'Order'
+      user: 'Member'
+      account: 'Settlement'
+      point : 'Point'
+      contact : 'Contact'
+      contact_content : 'Contact details'
+      operator : 'Operator'
+      notice : 'Notice'
+      program : 'Program'
+      report : 'Error report'
+      faq_category : 'FAQ category'
       faq : 'FAQ'
     attributes :
       company :
-        title : '회사명'
+        title : 'Company name'
       branch :
-        title : '지점명'
+        title : 'Branch name'
       admin :
-        login_id : '아이디'
-        name : '이름'
-        email : '이메일'
-        password : '비밀번호'
-        password_confirmation : '비밀번호확인'
+        login_id : 'ID'
+        name : 'Name'
+        email : 'Email'
+        enable : 'Visible'
+        password : 'Password'
+        password_confirmation : 'Confirm password'
       admin_picture :
-        picture : '사진'
+        picture : 'Photo'
       operator :
-        login_id : '아이디'
-        name : ' 별명'
-        email : 'E-Mail'
-        password : '비밀번호'
-        password_confirmation : '비밀번호 확인'
-        sign_in_count : '로그인수'
-        enable : '사용여부'
-        updated_at: '수정일시'
-        created_at: '생성일시'
+        login_id : 'ID'
+        name : 'Nickname'
+        email : 'Email'
+        password : 'Password'
+        password_confirmation : 'Confirm password'
+        sign_in_count : 'Sign-in count'
+        enable : 'Enabled'
+        updated_at: 'Updated at'
+        created_at: 'Created at'
       account :
-        account_category_id : '거래내용'
-        user_id : '사용자'
-        transaction_date : '거래일'
-        cash : '현금'
-        credit : '카드'
-        point : '포인트'
-        updated_at : '수정일시'
-        created_at : '생성일시'
+        account_category_id : 'Transaction type'
+        user_id : 'User'
+        transaction_date : 'Transaction date'
+        cash : 'Cash'
+        credit : 'Card'
+        point : 'Points'
+        updated_at : 'Updated at'
+        created_at : 'Created at'
       contact :
-        name: '이름'
-        email: '이메일'
-        title : '제목'
-        updated_at : '수정일시'
-        created_at : '생성일시'
+        name: 'Name'
+        email: 'Email'
+        title : 'Subject'
+        enable : 'Visible'
+        updated_at : 'Updated at'
+        created_at : 'Created at'
       contact_content :
-        content : '내용'
+        content : 'Message'
       product_category :
-        title : '분류명'
-        order_no : '순서'
-        products_count : '해당상품수'
-        updated_at : '수정일시'
-        created_at : '생성일시'
+        title : 'Category name'
+        order_no : 'Order'
+        products_count : 'Products'
+        enable : 'Visible'
+        updated_at : 'Updated at'
+        created_at : 'Created at'
       product :
-        product_category_id: '상품분류'
-        title : '상품명'
-        price : '가격'
-        order_no : '순서'
-        updated_at : '수정일시'
-        created_at : '생성일시'
+        product_category_id: 'Product category'
+        title : 'Product name'
+        price : 'Price'
+        order_no : 'Order'
+        enable : 'Visible'
+        updated_at : 'Updated at'
+        created_at : 'Created at'
       product_picture :
-        picture : '이미지'
+        picture : 'Image'
       program :
-        title : '제목'
+        title : 'Title'
+      faq_category :
+        title : 'Title'
+        order_no : 'Order'
+        faqs_count : 'FAQs'
+        enable : 'Visible'
+        updated_at : 'Updated'
+        created_at : 'Created'
+      faq :
+        faq_category_id : 'Category'
+        title : 'Title'
+        order_no : 'Order'
+        enable : 'Visible'
+        updated_at : 'Updated'
+        created_at : 'Created'
+      faq_content :
+        content : 'Content'
+      notice :
+        title : 'Title'
+        enable : 'Visible'
+        updated_at : 'Updated'
+        created_at : 'Created'
+      notice_content :
+        content : 'Content'
       point :
-        user_id : '사용자'
-        point : '포인트'
-        point_logs_count : '기록'
-        updated_at : '수정일시'
-        created_at : '생성일시'
+        user_id : 'User'
+        point : 'Points'
+        point_logs_count : 'History'
+        updated_at : 'Updated at'
+        created_at : 'Created at'
       order :
-        user_id : '사용자'
-        original_price : '원가'
-        discount : '할인'
-        price : '판매가'
-        payment : '결제'
-        transaction_date : '거래일'
-        updated_at : '수정일시'
-        created_at : '생성일시'
+        enable : 'Valid'
+        title : 'Title'
+        user_id : 'Customer'
+        total_price : 'Total'
+        original_price : 'Original price'
+        discount : 'Discount'
+        price : 'Price'
+        payment : 'Payment'
+        transaction_date : 'Transaction date'
+        updated_at : 'Updated at'
+        created_at : 'Created at'
       order_content :
-        content : '내용'
+        content : 'Additional notes (optional)'
       user :
-        name : '이름'
-        phone : '전화번호'
-        email : 'E-mail'
-        birthday : '생일'
-        address : '주소'
-        updated_at : '수정일시'
-        created_at : '생성일시'
+        name : 'Name'
+        phone : 'Phone number'
+        email : 'Email'
+        birthday : 'Birthday'
+        address : 'Address'
+        enable : 'Visible'
+        updated_at : 'Updated at'
+        created_at : 'Created at'
     errors:
       models :
         user :
           attributes :
             login_id :
-              not_found : '해당 이메일이 존재하지 않습니다'
+              not_found : 'No account exists with this email'

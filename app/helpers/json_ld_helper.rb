@@ -141,7 +141,7 @@ module JsonLdHelper
           "name": faq.title,
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": faq.content.to_plain_text.squish
+            "text": faq.localized_content.to_plain_text.squish
           }
         }
       end

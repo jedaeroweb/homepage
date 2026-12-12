@@ -1,8 +1,8 @@
 class FaqCategoriesController < ApplicationController
   before_action :set_faq_category, only: [:show]
 
-  def initialize(*params)
-    super(*params)
+  # 제목은 언어 설정(set_locale) 이후에 정해야 하므로 initialize가 아닌 before_init에서 설정
+  def before_init
     @controller_name=t('activerecord.models.faq_category')
     @title=@controller_name
   end

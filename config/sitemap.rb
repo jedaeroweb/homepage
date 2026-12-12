@@ -1,35 +1,39 @@
 # Set the host name for URL creation
 SitemapGenerator::Sitemap.default_host = "https://www.jedaeroweb.co.kr"
 
-SitemapGenerator::Sitemap.create do
-  # The root path '/' and sitemap index file are added automatically.
-  # 각 URL에 hreflang 대체 언어(en, zh-CN) 정보를 함께 등록한다.
+SitemapGenerator::Sitemap.create(include_root: false) do
+  # 언어별 URL을 각각 <url>로 등록하고, 각 항목에 모든 언어의 hreflang 대체 주소를 함께 넣는다.
+  # (구글 권장: 한 페이지의 모든 언어판이 서로를 가리켜야 함)
+  # 기본 언어(ko)는 locale 파라미터 없이, 나머지는 ?locale=xx (페이지의 hreflang/canonical과 같은 규칙)
   host = SitemapGenerator::Sitemap.default_host
-  extra_locales = { "en" => "en", "zh-CN" => "zh-CN" }
+  default_locale = I18n.default_locale.to_s
+  locales = I18n.available_locales.map(&:to_s)
 
-  localized = lambda do |path, params = {}|
-    default_href = params.empty? ? "#{host}#{path}" : "#{host}#{path}?#{params.to_query}"
-    [{ href: default_href, lang: "ko" }, { href: default_href, lang: "x-default" }] +
-      extra_locales.map do |hreflang, locale|
-        query = params.merge(locale: locale).to_query
-        { href: "#{host}#{path}?#{query}", lang: hreflang }
-      end
+  url_for_locale = lambda do |path, params, locale|
+    query = locale == default_locale ? params : params.merge(locale: locale)
+    query.empty? ? path : "#{path}?#{query.to_query}"
+  end
+
+  # 언어판 묶음 하나를 등록한다. paths: { "ko" => "/x", "en" => "/x?locale=en", ... }
+  add_group = lambda do |paths, **opts|
+    alternates = paths.map { |locale, path| { href: "#{host}#{path}", lang: locale } }
+    alternates << { href: "#{host}#{paths[default_locale]}", lang: "x-default" }
+    paths.each_value { |path| add path, **opts, alternates: alternates }
   end
 
   add_localized = lambda do |path, params = {}, **opts|
-    url = params.empty? ? path : "#{path}?#{params.to_query}"
-    add url, **opts, alternates: localized.call(path, params)
+    paths = locales.index_with { |locale| url_for_locale.call(path, params, locale) }
+    add_group.call(paths, **opts)
   end
 
-  # 언어별 홈
-  add '/en', priority: 0.9, changefreq: 'weekly'
-  add '/ch', priority: 0.9, changefreq: 'weekly'
+  # 언어별 홈: / , /en , /ja , /ch
+  add_group.call(ApplicationController::HOME_LOCALE_PATHS.slice(*locales), priority: 1.0, changefreq: 'weekly')
 
   add_localized.call intro_path, {}, priority: 0.8, changefreq: 'monthly'
   add_localized.call intro_service_path, {}, priority: 0.8, changefreq: 'monthly'
 
   add_localized.call programs_path, {}, priority: 0.9, changefreq: 'monthly'
-  Program.find_each do |program|
+  Program.where(enable: true).find_each do |program|
     add_localized.call program_path(program), {}, lastmod: program.updated_at
   end
 

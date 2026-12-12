@@ -50,7 +50,7 @@
 			</dt>
 			<% if(@faq)%>
 			<% if(faq.id==@faq.id) %>
-					<dd><%=simple_format(@faq.content.to_s) %></dd>
+					<dd><%=simple_format(@faq.localized_content.to_s) %></dd>
 			<% end %>
 			<% end %>
 

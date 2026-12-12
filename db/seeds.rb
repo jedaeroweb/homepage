@@ -77,7 +77,7 @@ Program.create!(:id=>1,:title=>'제대로웹 홈페이지',:description=>'현재
 Program.create!(:id=>2,:title=>'제대로웹 커뮤니티',:description=>'회원끼리 소통하는 커뮤니티 프로그램',program_pictures_attributes: [{ picture: File.open(Rails.root.join("public", "images", "community2.jpg")), light_picture: File.open(Rails.root.join("public", "images", "community2_light.jpg")) }])
 Program.create!(:id=>3,:title=>'역경매 쇼핑몰',:description=>'구매자가 판매자들의 입찰중 마음에 드는 것을 골라 진행 하는 프로그램입니다.',program_pictures_attributes: [{ picture: File.open(Rails.root.join("public", "images", "interior2.jpg")), light_picture: File.open(Rails.root.join("public", "images", "interior2_light.jpg")) }])
 Program.create!(:id=>4,:title=>'간단 소개 팜플릿',:description=>'소개 목적으로 쓰는 간단한 팜플릿 프로그램',program_pictures_attributes: [{ picture: File.open(Rails.root.join("public", "images", "pamphlet2.jpg")), light_picture: File.open(Rails.root.join("public", "images", "pamphlet2_light.jpg")) }])
-Program.create!(:id=>5,:title=>'서명받기',:description=>'특정 사안에 대해 서명 받고 커뮤니티 의견 교환하는 프로그램',program_pictures_attributes: [{ picture: File.open(Rails.root.join("public", "images", "signiture_movement1.jpg")) }])
+Program.create!(:id=>5,:title=>'서명받기',:description=>'특정 사안에 대해 서명 받고 커뮤니티 의견 교환하는 프로그램',program_pictures_attributes: [{ picture: File.open(Rails.root.join("public", "images", "signature_movement2.jpg")), light_picture: File.open(Rails.root.join("public", "images", "signature_movement2_light.jpg")) }])
 Program.create!(:id=>6,:title=>'카페(매점)주문,관리',:description=>'카페,매점등에서 회원,상품,주문등을 관리하는 프로그램입니다.',program_pictures_attributes: [{ picture: File.open(Rails.root.join("public", "images", "cafe4.jpg")), light_picture: File.open(Rails.root.join("public", "images", "cafe4_light.jpg")) }])
 Program.create!(:id=>7,:title=>'쇼핑몰',:description=>'쇼핑몰 프로그램입니다')
 Program.create!(:id=>8,:title=>'헬스장관리',:description=>'헬스장에서 회원,수강,대여등을 관리하는 프로그램입니다.',program_pictures_attributes: [{ picture: File.open(Rails.root.join("public", "images", "fitness1.jpg")), light_picture: File.open(Rails.root.join("public", "images", "fitness1_light.jpg")) }])
@@ -153,36 +153,5 @@ Faq.create!(id: 6,:faq_category_id=>3, title: '반응형웹도 되나요?',conte
 Faq.create!(id: 7,:faq_category_id=>3 ,title: '앱개발도 가능한가요?',content: '앱은 반응형이므로 이를 감싸는 형태의 하이브리드 앱으로 제작하며 마켓에 올려드리는 서비스가 있습니다')
 
 
-
-
-
-I18n.locale = :en
-
-faq_category1=FaqCategory.find(1)
-faq_category1.title='Programs'
-faq_category1.save!
-
-faq_category2=FaqCategory.find(2)
-faq_category2.title='Services'
-faq_category2.save!
-
-faq_category3=FaqCategory.find(3)
-faq_category3.title='Etc'
-faq_category3.save!
-
-
-
-
-I18n.locale = :'zh-CN'
-
-faq_category1=FaqCategory.find(1)
-faq_category1.title='程式'
-faq_category1.save!
-
-faq_category2=FaqCategory.find(2)
-faq_category2.title='服务'
-faq_category2.save!
-
-faq_category3=FaqCategory.find(3)
-faq_category3.title='其他'
-faq_category3.save!
+# 다국어 번역 (db/seeds/translations.rb)
+load Rails.root.join("db", "seeds", "translations.rb")

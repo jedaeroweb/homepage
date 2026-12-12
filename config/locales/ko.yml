@@ -47,9 +47,8 @@ ko:
   home_title3: '프로그램이 정말 좋네요<br>그런데 서버에 올리고, 프로그램 수정 작업을 못 할 것 같은데 어떻게 해야되나요?'
   home_description3: '<a href="https://community.jedaeroweb.co.kr" target="_blank">여기</a> 설명들을 보시면 초보자들도 해당 프로그램들을 서버에 올리고 프로그램을 수정할 수 있을겁니다.
         <br>
-        그래도 어려워서 못 하겠다면 <a href="/orders">지원요청</a> 을 통해 지원을 요청하여 작동하는 웹사이트를 만들 수 있어요'
+        그래도 어려워서 못 하겠다면 <a href="%{orders_path}">지원요청</a> 을 통해 지원을 요청하여 작동하는 웹사이트를 만들 수 있어요'
 
-  email_webmaster: 'admin@jedaeroweb.co.kr'
   intro_description : '장인정신의 웹페이지 제작'
   contact_description : '상담,문의가 필요하시면 여기에 적어서 제출해주세요'
   company_since : '개업일시'
@@ -62,6 +61,57 @@ ko:
   president : '대표'
   sleepinglion : '정종호'
   company_description : ''
+
+  # 공통 UI
+  menu: '메뉴'
+  main_menu: '메인메뉴'
+  name: '이름'
+  name_placeholder: '홍길동'
+  save: '저장'
+  errors_prevent_saving:
+    one: '%{count}개의 문제로 진행할 수 없습니다.'
+    other: '%{count}개의 문제로 진행할 수 없습니다.'
+  contact_submitted: '문의되었습니다.'
+  contact_created: '문의가 등록되었습니다.'
+  robot_blocked: '자동 등록 방지 확인에 실패했습니다. 다시 시도해주세요.'
+  order_created: '주문이 생성되었습니다.'
+  order_updated: '주문이 수정되었습니다.'
+  order_destroyed: '주문이 삭제되었습니다.'
+  order_submitted: '서비스 신청이 접수되었습니다.'
+  order_title_with_more: '%{title} 외 %{count}개 상품'
+  email_required: '이메일은 필수입니다.'
+  product_not_found: '제품을 찾을 수 없습니다.'
+  service_info: '서비스정보'
+  order_info: '주문정보'
+  customer_info: '고객 정보'
+  order_signed_in_notice: '로그인 상태에서는 이름/이메일이 변경되지 않습니다.'
+  order_email_help: '주문 확인 및 관련 정보를 받으실 이메일 주소를 입력해주세요'
+  apply_order: '신청서 작성'
+  program_screenshot_alt: '%{title} 화면'
+
+  # 페이지별 검색 설명 (meta description). page_descriptions.<컨트롤러>.<액션>
+  page_descriptions:
+    programs:
+      index: '제대로웹이 무료로 공개한 웹 프로그램 목록입니다. 홈페이지, 커뮤니티, 쇼핑몰, 카페·헬스장 관리, 서명받기, 수치해석 계산기, 웹게임 등을 체험하고 GitHub에서 내려받을 수 있습니다.'
+    faqs:
+      index: '제대로웹 프로그램과 서비스에 대해 자주 묻는 질문입니다. 서버 준비, 설치·설정, 신규 제작, 유지보수, 반응형웹, 앱 개발에 대한 답변을 확인하세요.'
+    intro:
+      company: '장인정신으로 웹페이지를 만드는 제대로웹을 소개합니다. 2020년 개업, 무료 공개 소스 웹 프로그램과 맞춤 제작 서비스를 제공합니다.'
+      service: '제대로웹 서비스 소개: 프로그램 설치·설정, 맞춤 수정, 웹·앱 제작과 유지보수, 서버 설치·이전·기술지원.'
+    contacts:
+      index: '제대로웹에 상담이나 문의가 필요하시면 이름, 이메일, 내용을 적어 보내주세요.'
+    orders:
+      index: '제대로웹 서비스 신청: 프로그램 설치·설정, 맞춤 수정, 웹·앱 제작과 유지보수, 서버 관련 작업을 신청할 수 있습니다.'
+    sitemap:
+      index: '제대로웹 사이트의 전체 메뉴와 페이지 목록입니다.'
+
+  # 푸터
+  footer:
+    theme_toggle: '밝은/어두운 테마 전환'
+    language_select: '언어 선택'
+    business_number_label: '사업자등록번호'
+    business_number: '670-31-01025'
+    copyright: 'Copyleft © 2020 Jedaeroweb. All wrongs reserved.'
 
   login_first : "먼저 로그인 해주세요"
   no_exists_order : "주문이 없습니다"

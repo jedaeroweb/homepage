@@ -53,8 +53,10 @@ class OrdersController < ApplicationController
   def create
     if Rails.env.production?
       unless verify_turnstile
-        flash.now[:alert] = "로봇 차단됨"
-        render :new and return
+        @order = Order.new
+        @order.build_order_content
+        flash.now[:alert] = t(:robot_blocked)
+        render :new, status: :unprocessable_entity and return
       end
     end
 
@@ -76,7 +78,7 @@ class OrdersController < ApplicationController
 
         if email.blank?
           @order = Order.new(order_attrs)
-          @order.errors.add(:base, "이메일은 필수입니다.")
+          @order.errors.add(:base, t(:email_required))
           return render :new, status: :unprocessable_entity
         end
 
@@ -101,7 +103,7 @@ class OrdersController < ApplicationController
         if count <= 1
           @product.title
         else
-          "#{@product.title} 외 #{count - 1}개 상품"
+          t(:order_title_with_more, title: @product.title, count: count - 1)
         end
 
 
@@ -115,7 +117,7 @@ class OrdersController < ApplicationController
       end
 
       if @order.save
-        redirect_to @order, notice: '주문이 생성되었습니다.'
+        redirect_to @order, notice: t(:order_created)
       else
         render :new, status: :unprocessable_entity
       end
@@ -135,7 +137,7 @@ class OrdersController < ApplicationController
   def update
     respond_to do |format|
       if @order.update(order_params)
-        format.html { redirect_to @order, notice: 'Order was successfully updated.' }
+        format.html { redirect_to @order, notice: t(:order_updated) }
         format.json { render :show, status: :ok, location: @order }
       else
         format.html { render :edit }
@@ -149,7 +151,7 @@ class OrdersController < ApplicationController
   def destroy
     @order.destroy
     respond_to do |format|
-      format.html { redirect_to orders_url, notice: 'Order was successfully destroyed.' }
+      format.html { redirect_to orders_url, notice: t(:order_destroyed) }
       format.json { head :no_content }
     end
   end
@@ -176,7 +178,7 @@ class OrdersController < ApplicationController
 
     @product = Product.find(product_id)
   rescue ActiveRecord::RecordNotFound, ArgumentError
-    redirect_to products_path, alert: "제품을 찾을 수 없습니다."
+    redirect_to products_path, alert: t(:product_not_found)
   end
 
   # 상품 단건 페이지는 해당 카테고리 페이지를 canonical로 지정

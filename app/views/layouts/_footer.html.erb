@@ -1,79 +1,58 @@
-<%
-  l_class='dropdown-item d-flex align-items-center'
+<footer class="site-footer">
+  <div class="container site-footer-inner">
 
-  ko_class=l_class+' ko'
-  en_class=l_class+' en'
-  zh_cn_class=l_class+' zh-CN'
+    <%# 왼쪽: 테마 + 언어 %>
+    <div class="site-footer-controls">
+      <button type="button" class="footer-theme-toggle" data-theme-toggle
+              aria-label="<%= t('footer.theme_toggle') %>" title="<%= t('footer.theme_toggle') %>">
+        <%= lucide_icon(:moon, size: 20, css: 'theme-icon-moon') %>
+        <%= lucide_icon(:sun, size: 20, css: 'theme-icon-sun') %>
+      </button>
 
-  case session[:locale].to_s
-    when 'en'
-      en_class+=' active'
-    when 'zh-CN'
-      zh_cn_class+=' active'
-    else
-      ko_class+=' active'
-  end
-
-  puts session[:locale]
-%>
-<footer>
-  <div class="container">
-    <ul class="row">
-      <li class="col-6 text-center text-xl-start"><%= link_to t(:sitemap), sitemap_index_path %></li>
-      <!--  <li class="col-6 col-lg-4 dropdown">
-        <%= link_to '#', { class: 'dropdown-toggle',role:"button",'data-bs-toggle': "dropdown",'aria-expanded':"false"} do %>
-          <%=t(:language) %>
-        <% end %>
-        <ul class="dropdown-menu dropdown-menu-end">
-          <li>
-            <%=link_to '🇰🇷 한국어', url_for(:locale => 'ko'),:class=>ko_class,:'aria-pressed'=>"true" %>
-          </li>
-          <li>
-            <%=link_to '🇺🇸 english', url_for( :locale => 'en'),:class=>en_class,:'aria-pressed'=>"false" %>
-          </li>
-          <li>
-            <%=link_to '🇨🇳 汉语', url_for( :locale => 'zh-CN'),:class=>zh_cn_class,:'aria-pressed'=>"false" %>
-          </li>
+      <div class="dropup">
+        <% current_lang = current_site_language %>
+        <button type="button" class="footer-lang-toggle" data-bs-toggle="dropdown" aria-expanded="false"
+                aria-label="<%= t('footer.language_select') %>">
+          <%= lucide_icon(:languages) %>
+          <%= flag_icon(current_lang) %>
+          <span><%= current_lang[:label] %></span>
+          <%= lucide_icon(:chevron_up, size: 14, css: 'footer-lang-caret') %>
+        </button>
+        <ul class="dropdown-menu footer-lang-menu">
+          <% site_languages.each do |lang| %>
+            <% active = lang[:code] == current_lang[:code] %>
+            <li>
+              <%= link_to switch_locale_url(lang[:code]),
+                          class: "dropdown-item#{' active' if active}",
+                          hreflang: lang[:code], lang: lang[:code],
+                          'aria-current': (active ? 'true' : nil),
+                          data: { turbo: false } do %>
+                <span class="d-flex align-items-center gap-2"><%= flag_icon(lang) %><%= lang[:label] %></span>
+                <%= lucide_icon(:check, size: 16) if active %>
+              <% end %>
+            </li>
+          <% end %>
         </ul>
-      </li> -->
-      <li class="col-6 d-flex justify-content-center justify-content-xl-end">
-        <%= link_to '#', { class: 'dropdown-toggle d-flex align-items-center gap-2',
-                           role: "button",
-                           'data-bs-toggle': "dropdown",
-                           'aria-expanded': "false" } do %>
-          <span><%=t(:theme) %></span>
-          <span class="current-theme-icon"></span>
-        <% end %>
-        <ul class="dropdown-menu">
-          <li>
-            <button class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="light">
-              <span class="icon">☀️</span>
-              <%=t(:light) %>
-            </button>
-          </li>
-          <li>
-            <button class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="dark">
-              <span class="icon">🌙</span>
-              <%=t(:dark) %>
-            </button>
-          </li>
-          <li>
-            <button class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="auto">
-              <span class="icon">🌓</span>
-              <%=t(:auto) %>
-            </button>
-          </li>
-        </ul>
-      </li>
+      </div>
+    </div>
 
-    </ul>
-    <div class="row">
-      <address class="col-12 text-center">
-        <%=t(:jedaeroweb) %> /  사업자등록번호 670-31-01025 <br class="d-block d-md-none" /><span class="d-none d-md-inline"> /</span>
-        <%=t(:email) %>:<%= mail_to t(:email_webmaster) %><br class="d-block d-md-none" />
-        &nbsp;&nbsp; CopyLeft. 2020, jedaeroweb. All wrongs reserved.
+    <%# 오른쪽: 링크 + 사업자 정보 %>
+    <div class="site-footer-info">
+      <nav class="site-footer-links" aria-label="<%= t(:sitemap) %>">
+        <%= link_to t(:sitemap), sitemap_index_path %>
+        <span aria-hidden="true">·</span>
+        <%= link_to t(:menu_contact), contacts_path %>
+      </nav>
+      <address>
+        <%= link_to t(:service_name), t(:site_full_url), class: 'site-footer-brand' %>
+        <span class="sep" aria-hidden="true">|</span>
+        <span><%= t('footer.business_number_label') %> <%= t('footer.business_number') %></span>
+        <span class="sep" aria-hidden="true">|</span>
+        <span><%= t(:email) %> <%= mail_to t(:email_webmaster) %></span>
+        <br>
+        <small><%= t('footer.copyright') %></small>
       </address>
     </div>
+
   </div>
 </footer>
-

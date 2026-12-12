@@ -1,4 +1,5 @@
 class Product < ApplicationRecord
+  translates :title, :description
   validates_presence_of :title
   belongs_to :product_category, counter_cache: true
   has_many :orders, :through => :orders_products

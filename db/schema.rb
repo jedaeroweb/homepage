@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_12_000000) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_12_000002) do
   create_table "accounts", force: :cascade do |t|
     t.integer "account_category_id", null: false
     t.integer "user_id"
@@ -209,7 +209,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_12_000000) do
   end
 
   create_table "product_categories", force: :cascade do |t|
-    t.string "title", null: false
+    t.string "title"
     t.integer "order_no", default: 0, null: false
     t.integer "products_count", default: 0, null: false
     t.boolean "display", default: true, null: false
@@ -218,15 +218,45 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_12_000000) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "product_category_content_translations", force: :cascade do |t|
+    t.integer "product_category_content_id", null: false
+    t.string "locale", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.text "content"
+    t.index ["locale"], name: "index_product_category_content_translations_on_locale"
+    t.index ["product_category_content_id"], name: "index_e01eb4564994617b18647973c00e6651a94b60aa"
+  end
+
   create_table "product_category_contents", force: :cascade do |t|
-    t.text "content", null: false
+    t.text "content"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
 
+  create_table "product_category_translations", force: :cascade do |t|
+    t.integer "product_category_id", null: false
+    t.string "locale", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "title"
+    t.index ["locale"], name: "index_product_category_translations_on_locale"
+    t.index ["product_category_id"], name: "index_product_category_translations_on_product_category_id"
+  end
+
+  create_table "product_content_translations", force: :cascade do |t|
+    t.integer "product_content_id", null: false
+    t.string "locale", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.text "content"
+    t.index ["locale"], name: "index_product_content_translations_on_locale"
+    t.index ["product_content_id"], name: "index_product_content_translations_on_product_content_id"
+  end
+
   create_table "product_contents", force: :cascade do |t|
     t.integer "product_id", null: false
-    t.text "content", null: false
+    t.text "content"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["product_id"], name: "index_product_contents_on_product_id"
@@ -242,9 +272,20 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_12_000000) do
     t.index ["product_id"], name: "index_product_pictures_on_product_id"
   end
 
+  create_table "product_translations", force: :cascade do |t|
+    t.integer "product_id", null: false
+    t.string "locale", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "title"
+    t.string "description"
+    t.index ["locale"], name: "index_product_translations_on_locale"
+    t.index ["product_id"], name: "index_product_translations_on_product_id"
+  end
+
   create_table "products", force: :cascade do |t|
     t.integer "product_category_id", null: false
-    t.string "title", limit: 60, null: false
+    t.string "title", limit: 60
     t.string "description", limit: 230
     t.integer "order_no", default: 0, null: false
     t.integer "price", default: 0
@@ -276,8 +317,18 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_12_000000) do
     t.index ["program_id"], name: "index_program_categories_programs_on_program_id"
   end
 
+  create_table "program_content_translations", force: :cascade do |t|
+    t.integer "program_content_id", null: false
+    t.string "locale", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.text "content"
+    t.index ["locale"], name: "index_program_content_translations_on_locale"
+    t.index ["program_content_id"], name: "index_program_content_translations_on_program_content_id"
+  end
+
   create_table "program_contents", force: :cascade do |t|
-    t.text "content", null: false
+    t.text "content"
   end
 
   create_table "program_languages", force: :cascade do |t|
@@ -297,10 +348,20 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_12_000000) do
     t.datetime "updated_at", precision: nil, null: false
   end
 
+  create_table "program_link_translations", force: :cascade do |t|
+    t.integer "program_link_id", null: false
+    t.string "locale", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "title"
+    t.index ["locale"], name: "index_program_link_translations_on_locale"
+    t.index ["program_link_id"], name: "index_program_link_translations_on_program_link_id"
+  end
+
   create_table "program_links", force: :cascade do |t|
     t.integer "program_link_category_id", null: false
     t.integer "program_id", null: false
-    t.string "title", limit: 60, null: false
+    t.string "title", limit: 60
     t.string "link", limit: 200, null: false
     t.string "description", limit: 200
     t.boolean "enable", default: true, null: false
@@ -321,8 +382,19 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_12_000000) do
     t.index ["program_id"], name: "index_program_pictures_on_program_id"
   end
 
+  create_table "program_translations", force: :cascade do |t|
+    t.integer "program_id", null: false
+    t.string "locale", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "title"
+    t.string "description"
+    t.index ["locale"], name: "index_program_translations_on_locale"
+    t.index ["program_id"], name: "index_program_translations_on_program_id"
+  end
+
   create_table "programs", force: :cascade do |t|
-    t.string "title", limit: 60, null: false
+    t.string "title", limit: 60
     t.string "description", limit: 200
     t.string "service_link", limit: 200
     t.boolean "use_database", default: true, null: false

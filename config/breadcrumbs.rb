@@ -1,5 +1,5 @@
 crumb :root do
-  link t(:home), root_path
+  link t(:home), localized_home_path
 end
 
 crumb :intro do

@@ -1,5 +1,6 @@
 class Program < ActiveRecord::Base
   is_impressionable
+  translates :title, :description
   validates_presence_of :title
   validates_length_of :title, :minimum => 3, :maximum => 60, :allow_blank => true
   has_many :program_categories_programs

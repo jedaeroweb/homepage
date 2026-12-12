@@ -1,8 +1,8 @@
 class FaqsController < ApplicationController
   before_action :set_faq, only: [:show]
 
-  def initialize
-    super
+  # 제목은 언어 설정(set_locale) 이후에 정해야 하므로 initialize가 아닌 before_init에서 설정
+  def before_init
     @controller_name = t(:menu_faq)
   end
 
@@ -34,7 +34,7 @@ class FaqsController < ApplicationController
   # GET /faqs/1.json
   def show
     @title = @faq.title
-    @meta_description = @faq.content.to_plain_text if @faq.content.present?
+    @meta_description = @faq.localized_content.to_plain_text if @faq.localized_content.present?
 
     condition={enable: true}
 

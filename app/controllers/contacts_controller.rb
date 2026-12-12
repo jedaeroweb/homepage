@@ -1,6 +1,6 @@
 class ContactsController < ApplicationController
-  def initialize
-    super
+  # 제목은 언어 설정(set_locale) 이후에 정해야 하므로 initialize가 아닌 before_init에서 설정
+  def before_init
     @controller_name = t(:menu_contact)
   end
   def index
@@ -17,8 +17,9 @@ class ContactsController < ApplicationController
   def create
     if Rails.env.production?
       unless verify_turnstile
-        flash.now[:alert] = "로봇 차단됨"
-        render :new and return
+        @contact = Contact.new(contact_params)
+        flash.now[:alert] = t(:robot_blocked)
+        render :index, status: :unprocessable_content and return
       end
     end
 
@@ -54,7 +55,7 @@ class ContactsController < ApplicationController
       @contact.user = user
 
       if @contact.save
-        redirect_to @contact, notice: '문의가 등록되었습니다.'
+        redirect_to @contact, notice: t(:contact_created)
       else
         render :index, status: :unprocessable_content
       end

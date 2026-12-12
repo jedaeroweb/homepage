@@ -11,7 +11,7 @@ zh-CN:
   language : '语言'
   korean: '韩国语'
   chineses: '汉语'
-  english: 'english'
+  english: 'English'
 
   site_url: 'www.jedaeroweb.co.kr'
   site_full_url: 'https://www.jedaeroweb.co.kr'
@@ -20,7 +20,7 @@ zh-CN:
   search : "搜索"
   submit : "储存"
 
-  home : 'home'
+  home : '首页'
   home_main_title: '终结无序的网页世界的正确网页'
   home_main_description: '欢迎光临正确网网站'
 
@@ -29,27 +29,26 @@ zh-CN:
   menu_order: '服务'
   menu_program : '程序'
   menu_faq: 'FAQ'
-  menu_contact: '상담'
+  menu_contact: '咨询'
   menu_report: 'error report'
 
   submenu_intro1: '公司介绍'
   submenu_intro2: '服务介绍'
-  submenu_intro3: '프로그램소개'
+  submenu_intro3: '程序介绍'
 
   home_title1: '正确网的所有程序都可以免费使用'
   home_description1: '什么！！？？ 免费吗？？！！是免费的吗？？
 是的，网页上的所有程序都可以免费尽情使用'
-  home_title2: '제대로웹의 모든 프로그램은 <strong class="text-danger">공개</strong>되어 내려받아서 마음껏 수정,사용 할 수 있습니다'
-  home_description2: '제대로웹의 프로그램들은 모든 소스코드가 공개되어 있어서 필요한 대로 마음껏 수정하여서 사용하면 됩니다. <br >
-  <a href="https://github.com/orgs/jedaeroweb/repositories" target="_blank">제대로웹 github repository</a>'
-  home_title3: '프로그램이 정말 좋네요<br>그런데 서버에 올리고, 프로그램 수정 작업을 못 할 것 같은데 어떻게 해야되나요?'
-  home_description3: '여기 설명들을 보시면 초보자들도 해당 프로그램들을 서버에 올리고 프로그램을 수정할 수 있을겁니다.
+  home_title2: '正确网的所有程序均<strong class="text-danger">开源</strong>，可自由下载、修改和使用'
+  home_description2: '正确网所有程序的源代码均已公开，您可以根据需要自由修改使用。 <br >
+  <a href="https://github.com/orgs/jedaeroweb/repositories" target="_blank">正确网 GitHub 代码库</a>'
+  home_title3: '程序真不错！<br>但是我好像不会部署到服务器，也不会修改程序，该怎么办？'
+  home_description3: '参考<a href="https://community.jedaeroweb.co.kr" target="_blank">这里</a>的说明，初学者也能把程序部署到服务器并进行修改。
         <br>
-        그래도 어려워서 못 하겠다면 <a href="/orders">지원요청</a> 을 통해 지원을 요청하여 작동하는 웹사이트를 만들 수 있어요'
+        如果仍然觉得困难，可以通过<a href="%{orders_path}">支持申请</a>请求帮助，打造一个可以正常运行的网站。'
 
-  email_webmaster: 'admin@jedaeroweb.co.kr'
   intro_description: '匠心网页制作'
-  contact_description: '상담,문의가 필요하시면 여기에 적어서 제출해주세요'
+  contact_description: '如需咨询或提问，请在此填写并提交。'
   company_since : '成立年份'
 
   sitemap: '网站地图'
@@ -61,8 +60,59 @@ zh-CN:
   sleepinglion: '郑钟昊'
   company_description: ''
 
-  login_first : "먼저 로그인 해주세요"
-  no_exists_order : "주문이 없습니다"
+  # 通用界面
+  menu: '菜单'
+  main_menu: '主菜单'
+  name: '姓名'
+  name_placeholder: '张三'
+  save: '保存'
+  errors_prevent_saving:
+    one: '发生 %{count} 个错误，无法继续。'
+    other: '发生 %{count} 个错误，无法继续。'
+  contact_submitted: '您的咨询已提交。'
+  contact_created: '您的咨询已登记。'
+  robot_blocked: '人机验证失败，请重试。'
+  order_created: '订单已创建。'
+  order_updated: '订单已更新。'
+  order_destroyed: '订单已删除。'
+  order_submitted: '您的服务申请已受理。'
+  order_title_with_more: '%{title} 等%{count}件商品'
+  email_required: '电子邮件为必填项。'
+  product_not_found: '找不到该产品。'
+  service_info: '服务信息'
+  order_info: '订单信息'
+  customer_info: '客户信息'
+  order_signed_in_notice: '登录状态下无法修改姓名和电子邮件。'
+  order_email_help: '请输入用于接收订单确认及相关信息的电子邮件地址。'
+  apply_order: '填写申请'
+  program_screenshot_alt: '%{title} 截图'
+
+  # 各页面的搜索描述 (meta description)。page_descriptions.<控制器>.<动作>
+  page_descriptions:
+    programs:
+      index: '正确网免费公开的网页程序列表：主页、社区、购物商城、咖啡厅与健身房管理、签名征集、数值分析计算器、网页游戏等，可在线体验并从 GitHub 下载。'
+    faqs:
+      index: '关于正确网程序与服务的常见问题：服务器准备、安装设置、新网站制作、维护、响应式网页与应用开发。'
+    intro:
+      company: '介绍以匠心精神制作网页的正确网。成立于2020年，提供免费开源网页程序与定制开发服务。'
+      service: '正确网服务介绍：程序安装与设置、定制修改、网站与应用开发和维护、服务器安装、迁移与技术支持。'
+    contacts:
+      index: '如需向正确网咨询或提问，请填写姓名、电子邮件和内容后提交。'
+    orders:
+      index: '申请正确网服务：程序安装与设置、定制修改、网站与应用开发和维护以及服务器相关工作。'
+    sitemap:
+      index: '正确网网站的全部菜单与页面列表。'
+
+  # 页脚
+  footer:
+    theme_toggle: '切换明暗主题'
+    language_select: '选择语言'
+    business_number_label: '营业执照号'
+    business_number: '670-31-01025'
+    copyright: 'Copyleft © 2020 Jedaeroweb. All wrongs reserved.'
+
+  login_first : "请先登录"
+  no_exists_order : "没有订单"
 
   add : "新建"
   edit: "修改"
@@ -89,23 +139,23 @@ zh-CN:
 
   no_data : '无内容'
   not_insert : '未输入'
-  there_are_n_accounts : "정산 내역이 <strong class=\"mark\">%{count}개</strong> 있습니다"
-  there_are_n_orders : "주문 내역이 <strong class=\"mark\">%{count}개</strong> 있습니다"
-  there_are_n_products : "상품 내역이 <strong class=\"mark\">%{count}개</strong> 있습니다"
-  there_are_n_product_categories : "상품분류 내역이 <strong class=\"mark\">%{count}개</strong> 있습니다"
-  there_are_n_points : "포인트가 <strong class=\"mark\">%{count}개</strong> 있습니다"
-  there_are_n_users : "사용자가 <strong class=\"mark\">%{count}명</strong> 있습니다"
-  there_are_n_operators : "관리자가 <strong class=\"mark\">%{count}명</strong> 있습니다"
+  there_are_n_accounts : "共有 <strong class=\"mark\">%{count}条</strong> 结算记录"
+  there_are_n_orders : "共有 <strong class=\"mark\">%{count}条</strong> 订单"
+  there_are_n_products : "共有 <strong class=\"mark\">%{count}个</strong> 产品"
+  there_are_n_product_categories : "共有 <strong class=\"mark\">%{count}个</strong> 产品分类"
+  there_are_n_points : "共有 <strong class=\"mark\">%{count}条</strong> 积分"
+  there_are_n_users : "共有 <strong class=\"mark\">%{count}名</strong> 用户"
+  there_are_n_operators : "共有 <strong class=\"mark\">%{count}名</strong> 管理者"
 
-  success_title : '처리되었습니다'
-  error_title : '죄송합니다'
-  login_page : '로그인 화면'
+  success_title : '处理完成'
+  error_title : '抱歉'
+  login_page : '登录页面'
   delete_confirm: '确定要删除吗?'
   delete_cascade_confirm: "重要提示!!\n 删除此内容会导致包括此内容信息在内的所有数据都会被删除。\n依然要进行删除吗?"
 
-  link_list: '목록으로'
-  link_new: '새로작성'
-  link_show: '상세보기'
+  link_list: '返回列表'
+  link_new: '新建'
+  link_show: '查看详情'
 
   devise:
     confirmations:
@@ -348,12 +398,12 @@ zh-CN:
     currency:
       format:
         delimiter: ! ','
-        format: ! '%u %n'
-        precision: 2
+        format: ! '%n%u'
+        precision: 0
         separator: .
         significant: false
         strip_insignificant_zeros: false
-        unit: CN¥
+        unit: 韩元
     format:
       delimiter: ! ','
       precision: 3
@@ -413,32 +463,39 @@ zh-CN:
       product_category: '产品分类'
       product : '产品'
       product_picture : '产品图片'
-      order: '订购'
+      order: '订单'
       user: '会员'
-      account: '帐户'
-      point : '포인트'
+      account: '结算'
+      point : '积分'
+      contact : '咨询'
+      contact_content : '咨询内容'
       operator : '管理者'
+      notice : '公告'
+      program : '程序'
+      report : '错误报告'
+      faq_category : 'FAQ分类'
       faq : 'FAQ'
     attributes :
       company :
         title : '公司名'
       branch :
-        title : '지점명'
+        title : '分店名'
       admin :
         login_id : '登录账户'
         name : '用户名'
         email : '电子邮件'
+        enable : '显示'
         password : '密码'
-        password_confirmation : ' 密码确认'
+        password_confirmation : '密码确认'
       admin_picture :
         picture : '图片'
       operator :
         login_id : '登录账户'
-        nickname : ' 用户名'
+        nickname : '用户名'
         email : '电子邮件'
         password : '密码'
         password_confirmation : '密码确认'
-        sign_in_count : '登录个数'
+        sign_in_count : '登录次数'
         enable : '使用与否'
         updated_at : '修改日期'
         created_at : '注册日期'
@@ -448,34 +505,73 @@ zh-CN:
         transaction_date : '交易日期'
         cash : '现金'
         credit : '信用卡'
-        point : '포인트'
+        point : '积分'
         updated_at : '修改日期'
         created_at : '注册日期'
+      contact :
+        name: '姓名'
+        email: '电子邮件'
+        title : '标题'
+        enable : '显示'
+        updated_at : '修改日期'
+        created_at : '注册日期'
+      contact_content :
+        content : '内容'
       product_category :
         title : '标题'
-        order_no : '순서'
-        products_count : '해당상품수'
+        order_no : '顺序'
+        products_count : '产品数'
         display : '显示'
+        enable : '显示'
         updated_at : '修改日期'
         created_at : '注册日期'
       product :
         product_category_id: '产品分类'
         title : '标题'
         price : '金额'
-        order_no : '순서'
+        order_no : '顺序'
         display : '显示'
+        enable : '显示'
         updated_at : '修改日期'
         created_at : '注册日期'
       product_picture :
         picture : '图片'
+      program :
+        title : '标题'
+      faq_category :
+        title : '标题'
+        order_no : '顺序'
+        faqs_count : 'FAQ数'
+        enable : '显示'
+        updated_at : '修改日期'
+        created_at : '注册日期'
+      faq :
+        faq_category_id : '分类'
+        title : '标题'
+        order_no : '顺序'
+        enable : '显示'
+        updated_at : '修改日期'
+        created_at : '注册日期'
+      faq_content :
+        content : '内容'
+      notice :
+        title : '标题'
+        enable : '显示'
+        updated_at : '修改日期'
+        created_at : '注册日期'
+      notice_content :
+        content : '内容'
       point :
         user_id : '会员'
-        point : '포인트'
-        point_logs_count : '기록'
+        point : '积分'
+        point_logs_count : '记录'
         updated_at : '修改日期'
         created_at : '注册日期'
       order :
+        enable : '有效'
+        title : '标题'
         user_id : '会员'
+        total_price : '总额'
         original_price : '原价'
         discount : '折扣'
         price : '金额'
@@ -483,6 +579,8 @@ zh-CN:
         transaction_date : '交易日期'
         updated_at : '修改日期'
         created_at : '注册日期'
+      order_content :
+        content : '补充内容（选填）'
       user :
         name : '用户名'
         phone : '电话号码'
@@ -490,6 +588,7 @@ zh-CN:
         birthday : '生日'
         address : '地址'
         display : '显示'
+        enable : '显示'
         updated_at : '修改日期'
         created_at : '注册日期'
     errors:
@@ -497,4 +596,4 @@ zh-CN:
         user :
           attributes :
             login_id :
-              not_found : '相关电子邮箱'
+              not_found : '该电子邮件不存在'

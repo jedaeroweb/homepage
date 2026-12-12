@@ -1,0 +1,65 @@
+# Additional translations at https://github.com/heartcombo/devise/wiki/I18n
+
+ja:
+  devise:
+    confirmations:
+      confirmed: "メールアドレスが確認できました。"
+      send_instructions: "メールアドレスの確認方法を数分以内にメールでお送りします。"
+      send_paranoid_instructions: "メールアドレスが登録されている場合、確認方法を数分以内にメールでお送りします。"
+    failure:
+      already_authenticated: "すでにログインしています。"
+      inactive: "アカウントがまだ有効になっていません。"
+      invalid: "%{authentication_keys}またはパスワードが正しくありません。"
+      locked: "アカウントはロックされています。"
+      last_attempt: "あと1回失敗するとアカウントがロックされます。"
+      not_found_in_database: "%{authentication_keys}またはパスワードが正しくありません。"
+      timeout: "セッションの有効期限が切れました。もう一度ログインしてください。"
+      unauthenticated: "続行するにはログインまたは会員登録が必要です。"
+      unconfirmed: "続行する前にメールアドレスを確認してください。"
+    mailer:
+      confirmation_instructions:
+        subject: "メールアドレス確認のご案内"
+      reset_password_instructions:
+        subject: "パスワード再設定のご案内"
+      unlock_instructions:
+        subject: "アカウントのロック解除のご案内"
+      email_changed:
+        subject: "メールアドレスが変更されました"
+      password_change:
+        subject: "パスワードが変更されました"
+    omniauth_callbacks:
+      failure: "%{kind} アカウントでの認証に失敗しました。理由: \"%{reason}\""
+      success: "%{kind} アカウントで認証しました。"
+    passwords:
+      no_token: "このページにはパスワード再設定メールからのみアクセスできます。メールからアクセスした場合は、URL 全体が正しいか確認してください。"
+      send_instructions: "パスワードの再設定方法を数分以内にメールでお送りします。"
+      send_paranoid_instructions: "メールアドレスが登録されている場合、パスワード再設定用のリンクを数分以内にお送りします。"
+      updated: "パスワードを変更しました。ログインしました。"
+      updated_not_active: "パスワードを変更しました。"
+    registrations:
+      destroyed: "アカウントを削除しました。またのご利用をお待ちしております。"
+      signed_up: "ようこそ! 会員登録が完了しました。"
+      signed_up_but_inactive: "会員登録が完了しました。ただし、アカウントがまだ有効になっていないためログインできません。"
+      signed_up_but_locked: "会員登録が完了しました。ただし、アカウントがロックされているためログインできません。"
+      signed_up_but_unconfirmed: "確認用リンクをメールでお送りしました。リンクを開いてアカウントを有効にしてください。"
+      update_needs_confirmation: "アカウントを更新しましたが、新しいメールアドレスの確認が必要です。メールを確認し、確認用リンクを開いてください。"
+      updated: "アカウントを更新しました。"
+      updated_but_not_signed_in: "アカウントを更新しました。パスワードが変更されたため、もう一度ログインしてください。"
+    sessions:
+      signed_in: "ログインしました。"
+      signed_out: "ログアウトしました。"
+      already_signed_out: "ログアウトしました。"
+    unlocks:
+      send_instructions: "アカウントのロック解除方法を数分以内にメールでお送りします。"
+      send_paranoid_instructions: "アカウントが存在する場合、ロック解除方法を数分以内にメールでお送りします。"
+      unlocked: "アカウントのロックを解除しました。ログインしてください。"
+  errors:
+    messages:
+      already_confirmed: "はすでに確認済みです。ログインしてください"
+      confirmation_period_expired: "は%{period}以内に確認する必要があります。もう一度確認を依頼してください"
+      expired: "の有効期限が切れました。もう一度依頼してください"
+      not_found: "が見つかりません"
+      not_locked: "はロックされていません"
+      not_saved:
+        one: "エラーが1件あるため%{resource}を保存できません:"
+        other: "エラーが%{count}件あるため%{resource}を保存できません:"

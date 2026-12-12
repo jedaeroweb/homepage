@@ -3,8 +3,8 @@ class ReportsController < ApplicationController
   impressionist :actions=>[:show]
   before_action :set_report, only: [:show, :edit, :update, :destroy]
 
-  def initialize(*params)
-    super(*params)
+  # 제목은 언어 설정(set_locale) 이후에 정해야 하므로 initialize가 아닌 before_init에서 설정
+  def before_init
     @controller_name=t('activerecord.models.report')
     @title=@controller_name
   end

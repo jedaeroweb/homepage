@@ -9,7 +9,7 @@
 				<% if contact.errors.any? %>
 					<div id="error_explanation" class="alert alert-danger" role="alert">
 						<button type="button" class="btn-close close" data-bs-dismiss="alert" aria-label="Close"></button>
-						<h2><%= pluralize(contact.errors.count, "개의 문제") %>로 진행할 수 없습니다.</h2>
+						<h2><%= t(:errors_prevent_saving, count: contact.errors.count) %></h2>
 						<ul>
 							<% contact.errors.full_messages.each do |msg| %>
 								<li>
@@ -46,7 +46,7 @@
 				<% end %>
 				<div class="d-grid gap-2">
 					<% disabled = Rails.env.production? %>
-					<%= f.submit "저장", id: "submit-btn", class: "btn btn-lg btn-primary", disabled: disabled %>
+					<%= f.submit t(:save), id: "submit-btn", class: "btn btn-lg btn-primary", disabled: disabled %>
 				</div>
 			<% end %>
 		</div>
@@ -62,6 +62,7 @@
 
 				turnstile.render(el, {
 					sitekey: "<%= ENV['TURNSTILE_SITE_KEY'] %>",
+					language: "<%= I18n.locale.to_s.downcase %>",
 					callback: function () {
 						document.getElementById("submit-btn").disabled = false;
 					}
