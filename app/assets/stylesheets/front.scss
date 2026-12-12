@@ -214,6 +214,7 @@ $footer-height: 120px;
 
 .alert-success {clear:both}
 
+#programCarousel .carousel-indicators {bottom:1em}
 
 // 좌우 화살표: 슬라이드 상자 안쪽 가장자리에 (예전엔 -90px로 본문 밖에 나가 있어 가로 스크롤이 생겼음)
 .carousel-control-prev, .carousel-control-next {background:#999;top:50%;transform:translateY(-50%);width:3rem;height:3rem;border-radius:.75rem}
@@ -290,6 +291,26 @@ $footer-height: 120px;
 .program-shot img {width:100%;margin:0}
 .program-item .program-shot {margin-top:1.5rem}
 .program-item .program-shot img {aspect-ratio:4/3;object-fit:cover;object-position:top}
+
+// 서비스신청 폼 레이아웃: 데스크톱은 [입력 | 요약+버튼], 모바일은 요약 → 입력 → 버튼
+.order-layout {display:grid;gap:1.25rem;grid-template-columns:minmax(0,1fr);grid-template-areas:"summary" "main" "actions";padding-bottom:1.5rem}
+.order-summary {grid-area:summary}
+.order-main {grid-area:main;display:flex;flex-direction:column;gap:1.25rem}
+.order-actions {grid-area:actions}
+@media (min-width: 992px) {
+  .order-layout {grid-template-columns:minmax(0,1fr) 20rem;grid-template-rows:auto 1fr;grid-template-areas:"main summary" "main actions";column-gap:1.5rem}
+  .order-actions {align-self:start}
+}
+.order-summary, .order-section {border-radius:1rem;overflow:hidden}
+.order-summary.card {border-top:4px solid var(--bs-link-color)}
+.order-summary .card-body {padding:1.25rem 1.4rem}
+.order-summary-label {margin:0 0 .35rem;font-size:.85rem;font-weight:600;color:var(--bs-secondary-color)}
+.order-summary-title {margin:0 0 1rem;font-size:1.2rem;font-weight:600;line-height:1.4;color:var(--bs-emphasis-color);word-break:keep-all}
+.order-summary-price {margin:0;padding-top:1rem;border-top:1px solid var(--bs-border-color);font-size:1.6rem;font-weight:700;color:var(--bs-emphasis-color);text-align:right}
+.order-section-header {padding:.85rem 1.25rem;background-color:var(--bs-secondary-bg)}
+.order-section-header h2, .order-section-header label {margin:0;font-size:1.15rem;font-weight:600;color:var(--bs-emphasis-color)}
+.order-section .card-body {padding:1.25rem}
+.order-actions .btn {border-radius:.75rem;font-weight:600}
 
 // 서비스신청 폼: 관련 프로그램 선택 (체크박스를 카드형 토글로)
 .order-programs > summary {list-style:none}

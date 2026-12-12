@@ -153,6 +153,7 @@ zh-CN:
   order_programs_help : "请选择与本次申请（安装、修改等）相关的程序。可多选，也可不选。"
   product_use_program_hint : '开启后，此商品的服务申请表单会显示“相关程序”选择栏。'
   order_request_content : "申请内容"
+  order_submit : "提交申请"
   dashboard_contacts: "咨询概要"
   stat_today_orders: "今日订单"
   stat_month_orders: "本月订单"

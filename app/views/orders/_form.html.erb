@@ -12,24 +12,48 @@
       </ul>
     </div>
   <% end %>
-  <article class="mt-3">
-  <h2><%= t(:service_info) %></h2>
-  <div class="card">
+  <div class="order-layout mt-3">
+  <%# 신청 요약: 데스크톱은 오른쪽, 모바일은 맨 위 %>
+  <aside class="order-summary card">
     <div class="card-body">
-      <p>
-        <%= @product.title %>
-        <%= hidden_field_tag "order[product_ids][]", @product.id %>
-      </p>
-      <p><%= number_to_currency @product.price %></p>
+      <p class="order-summary-label"><%= t(:service_info) %></p>
+      <h2 class="order-summary-title"><%= @product.title %></h2>
+      <%= hidden_field_tag "order[product_ids][]", @product.id %>
+      <p class="order-summary-price"><%= number_to_currency @product.price %></p>
     </div>
-  </div>
-  </article>
+  </aside>
+
+  <div class="order-main">
+  <section class="order-section card">
+    <div class="card-header order-section-header"><h2><%= t(:customer_info) %></h2></div>
+    <div class="card-body">
+      <% if user_signed_in? %>
+        <p class="mb-1">
+          <strong><%= current_user.name %></strong> <span class="text-body-secondary">(<%= current_user.email %>)</span>
+        </p>
+        <div class="form-text mt-0"><%= t(:order_signed_in_notice) %></div>
+      <% else %>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <%= f.label :name, t(:name), class: "form-label" %>
+            <%= f.text_field :name, class: "form-control", required: true, placeholder: t(:name_placeholder) %>
+          </div>
+          <div class="col-md-6">
+            <%= f.label :email, t(:email), class: "form-label" %>
+            <%= f.email_field :email, class: "form-control", required: true, placeholder: "example@email.com" %>
+          </div>
+        </div>
+        <div class="form-text"><%= t(:order_email_help) %></div>
+      <% end %>
+    </div>
+  </section>
+
   <%# 관련 프로그램 칸은 상품의 use_program 이 켜진 경우에만 (관리자 > 상품에서 설정) %>
   <% programs = @product&.use_program? ? selectable_programs.order(:id).includes(:translations) : Program.none %>
   <% if programs.any? %>
   <%# 비필수: 기본은 접힌 상태, 미리 선택된 게 있을 때(?program=, 저장 실패 후 다시 열림)만 펼쳐서 보여준다 %>
   <% selected_count = (order.program_ids & programs.map(&:id)).size %>
-  <details class="order-programs mt-3"<%= ' open' if selected_count.positive? %>>
+  <details class="order-programs"<%= ' open' if selected_count.positive? %>>
     <summary class="order-programs-summary">
       <span class="order-programs-title"><%= t(:order_programs) %></span>
       <span class="badge rounded-pill order-programs-optional"><%= t(:optional) %></span>
@@ -60,69 +84,24 @@
     </div>
   </details>
   <% end %>
-  <article class="mt-3">
-  <h2><%= t(:order_info) %></h2>
-  <div class="card">
+
+  <%= f.fields_for :order_content do |c| %>
+  <section class="order-section card">
+    <div class="card-header order-section-header"><h2><%= c.label :content %></h2></div>
     <div class="card-body">
-      <%# 고객 정보 섹션 %>
-      <% if user_signed_in? %>
-        <div class="card mb-4">
-          <div class="card-header">
-            <%= t(:customer_info) %>
-          </div>
-          <div class="card-body">
-            <p class="mb-0">
-              <strong><%= current_user.name %></strong> (<%= current_user.email %>)
-            </p>
-            <div class="form-text text-muted">
-              <%= t(:order_signed_in_notice) %>
-            </div>
-          </div>
-        </div>
-        </div>
-      <% else %>
-        <div class="card mb-4">
-          <div class="card-header">
-            <%= t(:customer_info) %>
-          </div>
-          <div class="card-body">
-            <div class="form-group mb-3">
-              <%= f.label :name, t(:name), class: "form-label" %>
-              <%= f.text_field :name,
-                               class: "form-control input-lg",
-                               required: true,
-                               placeholder: t(:name_placeholder) %>
-            </div>
-
-            <div class="form-group mb-3">
-              <%= f.label :email, t(:email), class: "form-label" %>
-              <%= f.email_field :email,
-                                class: "form-control input-lg",
-                                required: true,
-                                placeholder: "example@email.com" %>
-              <div class="form-text text-muted">
-                <%= t(:order_email_help) %>
-              </div>
-            </div>
-          </div>
-        </div>
-      <% end %>
-
-      <%= f.fields_for :order_content do |c| %>
-        <div class="form-group">
-          <%= c.label :content ,:class => 'form-label' %>
-          <%= c.text_area :content, :class => 'form-control input-lg', :rows => 7 %>
-        </div>
-      <% end %>
+      <%= c.text_area :content, class: 'form-control', rows: 7 %>
     </div>
-
-  </article>
-  <% if Rails.env.production? %>
-    <div id="turnstile-container" class="mt-3"></div>
+  </section>
   <% end %>
-  <div class="d-grid gap-2 mt-3">
+  </div>
+
+  <div class="order-actions">
+    <% if Rails.env.production? %>
+      <div id="turnstile-container" class="mb-3"></div>
+    <% end %>
     <% disabled = Rails.env.production? %>
-    <%= f.submit t(:save), id: "submit-btn", class: "btn btn-lg btn-primary", disabled: disabled %>
+    <%= f.submit t(:order_submit), id: "submit-btn", class: "btn btn-lg btn-primary w-100", disabled: disabled %>
+  </div>
   </div>
 <% end %>
 <script>

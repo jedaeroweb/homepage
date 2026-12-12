@@ -157,6 +157,7 @@ ja:
   order_programs_help : "インストールや修正など、ご依頼に関係するプログラムを選んでください。複数選択でき、選ばなくてもかまいません。"
   product_use_program_hint : 'オンにすると、この商品の申込フォームに「関連プログラム」の選択欄が表示されます。'
   order_request_content : "ご依頼内容"
+  order_submit : "申し込む"
   dashboard_contacts: "お問い合わせの概要"
   stat_today_orders: "今日の注文"
   stat_month_orders: "今月の注文"

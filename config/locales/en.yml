@@ -153,6 +153,7 @@ en:
   order_programs_help : "Choose the programs this request is about, such as installation or customization. You can choose several, or none."
   product_use_program_hint : 'When on, the order form for this product shows the "Related programs" choice.'
   order_request_content : "Request details"
+  order_submit : "Submit request"
   dashboard_contacts: "Inquiries"
   stat_today_orders: "Orders today"
   stat_month_orders: "Orders this month"
