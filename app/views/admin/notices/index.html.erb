@@ -14,7 +14,7 @@
           <col>
           <col style="width:200px">
           <% if can?(:update, Notice) || can?(:delete, Notice) %>
-            <col<%=manage_width(Notice) %>>
+            <col class="col-manage">
           <% end %>
         </colgroup>
         <thead class="thead-default">
@@ -23,7 +23,7 @@
           <th><%= t(:title,scope:[:activerecord,:attributes,:notice]) %></th>
           <th class="text-right"><%= t(:created_at,scope:[:activerecord,:attributes,:notice]) %></th>
           <% if can?(:update, Notice) || can?(:delete, Notice) %>
-            <th class="text-center"><%= t(:manage) %></th>
+            <th class="col-manage"><%= t(:manage) %></th>
           <% end %>
         </tr>
         </thead>
@@ -41,7 +41,7 @@
               <td class="text-right"><%= notice.impressionist_count(:filter => :ip_address) %></td>
               <td class="text-right"><%= I18n.l notice.created_at.to_date, :format => :long %></td>
               <% if can?(:update, notice) or can?(:delete, notice) %>
-                <td class="text-right">
+                <td class="col-manage">
                   <% if can? :update, notice %>
                     <%= link_to edit_admin_notice_path(notice), :class => "btn btn-secondary" do %>
                       <%= t(:edit) %>

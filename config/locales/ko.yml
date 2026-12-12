@@ -148,6 +148,67 @@ ko:
   there_are_n_orders: "주문이 <strong class=\"mark\">%{count}개</strong> 있습니다"
   there_are_n_products : "상품이 <strong class=\"mark\">%{count}개</strong> 있습니다"
   there_are_n_programs : "프로그램이 <strong class=\"mark\">%{count}개</strong> 있습니다"
+  program_link_github : "GitHub 저장소"
+  program_link_download : "소스 다운로드 (ZIP)"
+  program_overview : "프로그램 소개"
+  dashboard_contacts: "상담 요약"
+  stat_today_orders: "오늘 주문"
+  stat_month_orders: "이번 달 주문"
+  stat_month_amount: "주문 금액 %{amount}"
+  stat_month_paid: "이번 달 결제 금액"
+  stat_paid_hint: "이번 달 주문 기준"
+  stat_unpaid: "결제 대기"
+  stat_outstanding: "미수금 %{amount}"
+  stat_unchecked: "미확인"
+  stat_today_contacts: "오늘 상담"
+  stat_month_contacts: "이번 달 상담"
+  stat_total_contacts: "전체 상담"
+  recent_orders: "최근 주문"
+  recent_contacts: "최근 상담"
+  view_all: "전체 보기"
+  payment_paid: "결제 완료"
+  payment_unpaid: "결제 대기"
+  no_recent: "아직 없습니다."
+  admin_title: "관리자"
+  there_are_n_accounts: "정산이 <strong class=\"mark\">%{count}개</strong> 있습니다"
+  meta_keywords: "무료 홈페이지, 웹사이트, 홈페이지 제작, 반응형 웹, 앱 개발, 유지보수, 오픈소스, 제대로웹"
+  login_info: "로그인 정보"
+  member_info: "회원 정보"
+  browse: "찾아보기"
+  choose_file: "파일 선택"
+  admin_list: "관리자 목록"
+  input_when_changing: "(변경할 때만 입력)"
+  new_contact: "상담 추가"
+  edit_contact: "상담 수정"
+  new_faq: "FAQ 추가"
+  edit_faq: "FAQ 수정"
+  new_faq_category: "FAQ 분류 추가"
+  edit_faq_category: "FAQ 분류 수정"
+  new_notice: "공지사항 추가"
+  edit_notice: "공지사항 수정"
+  new_order: "주문 추가"
+  edit_order: "주문 수정"
+  new_product: "상품 추가"
+  edit_product: "상품 수정"
+  new_product_category: "상품분류 추가"
+  edit_product_category: "상품분류 수정"
+  edit_user: "회원 수정"
+  user_list: "회원 목록"
+  new_program: "프로그램 추가"
+  edit_program: "프로그램 수정"
+  none: "없음"
+  count_unit: "%{count}개"
+  admin_dashboard: "주문 · 결제 요약"
+  message_success_create: " 추가했습니다."
+  message_success_update: " 수정했습니다."
+  message_success_delete: " 삭제했습니다."
+  message_success_destroy: " 삭제했습니다."
+  message_save_failed: "저장하지 못했습니다. 다시 시도해 주세요."
+  program_link_add_hint: "링크를 더 넣으려면 저장한 뒤 수정 화면에서 한 줄씩 추가하세요."
+  faq_content_translation_hint: "번역이 비어 있으면 그 언어에서도 한국어 본문이 보입니다."
+  form_errors:
+    one: "문제가 %{count}개 있어 저장하지 못했습니다."
+    other: "문제가 %{count}개 있어 저장하지 못했습니다."
   there_are_n_product_categories : "상품분류가 <strong class=\"mark\">%{count}개</strong> 있습니다"
   there_are_n_points : "포인트가 <strong class=\"mark\">%{count}개</strong> 있습니다"
   there_are_n_users : "사용자가 <strong class=\"mark\">%{count}명</strong> 있습니다"
@@ -275,6 +336,8 @@ ko:
   errors: &errors
     format: ! '%{attribute} %{message}'
     messages:
+      required: "을(를) 선택해 주세요"
+      record_invalid: "데이터 검증에 실패했습니다: %{errors}"
       accepted: 을(를) 반드시 확인해야 합니다
       blank: 에 내용을 입력해 주세요
       confirmation: 은(는) 서로 일치해야 합니다
@@ -383,6 +446,7 @@ ko:
       <<: *errors
   activerecord:
     models:
+      product_picture : '상품 이미지'
       product_category: '상품분류'
       product: '상품'
       order: '주문'
@@ -405,6 +469,7 @@ ko:
       branch :
         title : '지점명'
       admin :
+        login_id : '아이디'
         name : '이름'
         email : '이메일'
         enable : '보임'
@@ -429,6 +494,7 @@ ko:
         updated_at : '수정일시'
         created_at : '생성일시'
       product :
+        description : '설명'
         product_category_id: '상품분류'
         title : '상품명'
         price : '가격'
@@ -445,6 +511,8 @@ ko:
         created_at : '작성일'
         updated_at : '수정일'
       program_content :
+        content : '내용'
+      product_content :
         content : '내용'
       program_picture :
         picture : '이미지(다크/기본)'
@@ -471,6 +539,7 @@ ko:
       faq_content :
         content : '내용'
       notice :
+        content : '내용'
         title : '제목'
         enable : '보임'
         updated_at : '수정일'
@@ -484,6 +553,11 @@ ko:
         updated_at : '수정일시'
         created_at : '생성일시'
       order :
+        original_price : '정가'
+        discount : '할인'
+        price : '가격'
+        payment : '결제금액'
+        transaction_date : '거래일'
         enable : '유효'
         title : '제목'
         user_id : '주문자'

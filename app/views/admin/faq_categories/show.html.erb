@@ -9,7 +9,7 @@
         <div class="card-body">
           <dl>
             <dt><%= t(:faqs_count, scope: [:activerecord, :attributes, :faq_category]) %></dt>
-            <dd><%=  @faq_category.faqs_count.to_s + '개' %></dd>
+            <dd><%= t(:count_unit, count: @faq_category.faqs_count) %></dd>
             <dt><%= t(:created_at, scope: [:activerecord, :attributes, :faq_category]) %></dt>
             <dd><%= I18n.l @faq_category.created_at.to_date, :format => :long %></dd>
             <dt><%= t(:updated_at, scope: [:activerecord, :attributes, :faq_category]) %></dt>

@@ -15,7 +15,7 @@
           <col>
           <col>
           <% if can?(:update, FaqCategory) || can?(:delete, FaqCategory) %>
-            <col<%= manage_width(FaqCategory) %>>
+            <col class="col-manage">
           <% end %>
         </colgroup>
         <thead class="thead-default">
@@ -25,7 +25,7 @@
           <th class="text-right"><%= t(:faqs_count, scope: [:activerecord, :attributes, :faq_category]) %></th>
           <th class="text-right"><%= t(:updated_at, scope: [:activerecord, :attributes, :faq_category]) %></th>
           <% if can?(:update, FaqCategory) || can?(:delete, FaqCategory) %>
-            <th class="text-center"><%= t(:manage) %></th>
+            <th class="col-manage"><%= t(:manage) %></th>
           <% end %>
         </tr>
         </thead>
@@ -52,12 +52,12 @@
                 <% if faq_category.faqs_count.zero? %>
                   <%=t(:none) %>
                 <% else %>
-                  <%=link_to faq_category.faqs_count.to_s+'개',admin_faqs_path(:faq_category_id=>faq_category) %>
+                  <%=link_to t(:count_unit, count: faq_category.faqs_count),admin_faqs_path(:faq_category_id=>faq_category) %>
                 <% end  %>
               </td>
               <td class="text-right"><%= I18n.l faq_category.created_at.to_date, :format => :long %></td>
               <% if can?(:update, faq_category) or can?(:delete, faq_category) %>
-                <td class="text-right">
+                <td class="col-manage">
                   <% if can? :update, faq_category %>
                     <%= link_to edit_admin_faq_category_path(faq_category), :class => "btn btn-secondary" do %>
                       <%= t(:edit) %>

@@ -38,7 +38,7 @@ class Admin::FaqCategoriesController < Admin::AdminController
         format.html { redirect_to admin_faq_category_path(@faq_category), notice:  t(:faq_category, scope: [:activerecord, :models])+t(:message_success_create) }
         format.json { render json: @faq_category, status: :created, location: @faq_category }
       else
-        format.html { render :new }
+        format.html { render :new, status: :unprocessable_entity }
         format.json { render json: @faq_category.errors, status: :unprocessable_entity }
       end
     end
@@ -52,7 +52,7 @@ class Admin::FaqCategoriesController < Admin::AdminController
         format.html { redirect_to admin_faq_category_path(@faq_category), notice:  t(:faq_category, scope: [:activerecord, :models])+t(:message_success_update) }
         format.json { render :show, status: :ok, location: @faq_category }
       else
-        format.html { render :edit }
+        format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @faq_category.errors, status: :unprocessable_entity }
       end
     end

@@ -7,7 +7,7 @@
         <div class="program-text">
           <h2><%= link_to program.title, program_path(program) %></h2>
           <p><%= raw program.description %></p>
-          <%= render 'programs/links', program: program %>
+          <%= render 'programs/links', program: program, icons: true %>
         </div>
         <% if (program_picture = program.program_pictures.first) %>
           <%= render 'programs/picture', program_picture: program_picture, version: nil, figure_class: 'program-shot' %>

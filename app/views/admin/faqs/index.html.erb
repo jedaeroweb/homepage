@@ -15,7 +15,7 @@
           <col>
           <col>
           <% if can?(:update, Faq) || can?(:delete, Faq) %>
-            <col<%=manage_width(Faq) %>>
+            <col class="col-manage">
           <% end %>
         </colgroup>
         <thead class="thead-default">
@@ -24,7 +24,7 @@
           <th><%= t(:title,scope:[:activerecord,:attributes,:faq]) %></th>
           <th class="text-right"><%= t(:updated_at,scope:[:activerecord,:attributes,:faq]) %></th>
           <% if can?(:update, Faq) || can?(:delete, Faq) %>
-            <th class="text-center"><%= t(:manage) %></th>
+            <th class="col-manage"><%= t(:manage) %></th>
           <% end %>
         </tr>
         </thead>
@@ -49,7 +49,7 @@
               <td><%= link_to faq.title,admin_faq_path(faq) %></td>
               <td class="text-right"><%= I18n.l faq.created_at.to_date, :format => :long %></td>
               <% if can?(:update, faq) or can?(:delete, faq) %>
-                <td class="text-right">
+                <td class="col-manage">
                   <% if can? :update, faq %>
                     <%= link_to edit_admin_faq_path(faq), :class => "btn btn-secondary" do %>
                       <%= t(:edit) %>

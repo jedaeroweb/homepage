@@ -10,8 +10,8 @@
           <dl>
             <dt><%= t(:price, scope: [:activerecord, :attributes, :product]) %></dt>
             <dd><%= number_to_currency @product.price %></dd>
-            <dt><%= t(:discount, scope: [:activerecord, :attributes, :product]) %></dt>
-            <dd><%= number_to_currency @product.discount %></dd>
+            <dt><%= t(:description, scope: [:activerecord, :attributes, :product]) %></dt>
+            <dd><%= @product.description %></dd>
             <dt><%= t(:created_at, scope: [:activerecord, :attributes, :product]) %></dt>
             <dd><%= I18n.l @product.created_at.to_date, :format => :long %></dd>
             <dt><%= t(:updated_at, scope: [:activerecord, :attributes, :product]) %></dt>

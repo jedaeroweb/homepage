@@ -15,6 +15,10 @@
 
 @use "bootstrap/scss/bootstrap" as *;
 @use "fancybox";
+@use "footer_controls";
+
+$admin-sidebar-width: 232px;
+$admin-topbar-height: 70px;  // 헤더와 사이드바 브랜드 영역 높이를 같게 (아래 구분선이 한 줄로 이어지게)
 
 @font-face {
 	font-family: 'Nanum Gothic';
@@ -92,11 +96,35 @@ mark, rp, rt, ruby, summary, time {display:inline;}
 .modal-header {background:#37474f;color:#fff}
 .modal-header * {color:#eee}
 .modal-body,.modal-footer {background:#eee}
+// 목록 머리줄: 라이트 모드는 흰 바탕 + 진한 글자 (다크 모드는 아래 color-mode(dark)에서 secondary-bg)
 .thead-default th {
-	background-color: #868e96;
-	color: #fff;
+	background-color: var(--bs-body-bg);
+	color: var(--bs-emphasis-color);
 	font-weight:600;
+	border-bottom: 2px solid var(--bs-border-color);
+	white-space: nowrap;
 }
+
+// 관리(수정/삭제) 칸: 버튼 폭만큼만 차지하고 오른쪽에 붙는다.
+// width:1% + nowrap 이라 고정 폭 없이 언어별 버튼 글자 길이(수정/Edit/編集/修改)에 맞춰 자동으로 늘고 준다.
+.col-manage {width:1%;white-space:nowrap;text-align:right !important}
+td.col-manage {vertical-align:middle}
+td.col-manage .btn {padding:.25rem .65rem;font-size:.875rem;border-radius:.375rem}
+td.col-manage .btn + .btn {margin-left:.25rem}
+
+// Bootstrap 4 시절 정렬 클래스(뷰에 남아 있음)를 BS5에서도 동작하게
+.text-right {text-align:right !important}
+.text-left {text-align:left !important}
+
+// 프로그램 스크린샷: 라이트용 이미지가 있으면 현재 테마에 맞는 쪽만 보인다 (programs/_picture, front.scss와 같은 규칙)
+.img-light {display:block}
+.img-dark {display:none}
+[data-bs-theme="dark"] .img-light {display:none}
+[data-bs-theme="dark"] .img-dark {display:block}
+.admin-program-thumb {margin:0}
+.admin-program-thumb img {max-width:100px;max-height:60px;width:auto}
+// 목록의 오른쪽 정렬 칸(날짜·개수·금액)은 줄바꿈하지 않는다 ("2026년 12월 12일 (토)"가 두 줄로 꺾이던 것)
+.table th.text-right, .table td.text-right, .table th.text-end, .table td.text-end {white-space:nowrap}
 
 .close {
 	position:absolute;
@@ -173,6 +201,103 @@ footer address {margin:0;padding:0;}
 footer a,footer a:visited {color:rgba(var(--bs-link-color-rgb),1)}
 footer a:hover {text-decoration:none;}
 
+// 관리자 사이드바: md 이상은 고정 폭 세로 메뉴(화면 높이에 붙어 있음), 모바일은 위쪽 가로 메뉴
+.admin-sidebar {
+  // 헤더/푸터와 같은 Bootstrap 테마 변수를 써서 라이트/다크 모두 화면과 어울리게
+  display:flex;flex-direction:column;gap:.75rem;padding:0 .75rem 1rem;
+  background-color:var(--bs-body-bg);color:var(--bs-body-color);border-right:1px solid var(--bs-border-color);
+}
+// 브랜드 영역: 헤더(.admin-header-inner, 최소 64px)와 높이·아래 구분선을 맞춘다
+.admin-brand {display:flex;align-items:center;gap:.65rem;min-height:$admin-topbar-height;margin:0 -.75rem;padding:.75rem 1.25rem;
+  color:var(--bs-emphasis-color) !important;text-decoration:none;border-bottom:1px solid var(--bs-border-color)}
+.admin-brand:hover {color:var(--bs-emphasis-color) !important}
+.admin-brand-mark {display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:0 0 auto;border-radius:10px;background-color:var(--bs-primary);color:#fff}
+.admin-brand-text {display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.admin-brand-text strong {font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.admin-brand-text small {font-size:.75rem;color:var(--bs-secondary-color)}
+.admin-nav {display:flex;flex-direction:column;gap:.25rem;margin:0;padding:0;list-style:none}
+// 메뉴: 헤더의 알약 탭과 같은 톤 (기본 회색 글자, 마우스 올리면 옅은 배경, 활성은 파란 계열)
+.admin-nav-link {position:relative;display:flex;align-items:center;gap:.75rem;padding:.6rem .75rem;border-radius:.5rem;
+  color:var(--bs-secondary-color) !important;font-size:.95rem;font-weight:500;text-decoration:none;transition:background-color .15s,color .15s}
+.admin-nav-link:hover {background-color:var(--bs-tertiary-bg);color:var(--bs-emphasis-color) !important}
+.admin-nav-link.active {background-color:var(--bs-primary-bg-subtle);color:var(--bs-primary-text-emphasis) !important;font-weight:600}
+.admin-nav-link.active::before {content:"";position:absolute;left:-.75rem;top:.5rem;bottom:.5rem;width:3px;border-radius:0 3px 3px 0;background-color:var(--bs-primary)}
+.admin-nav-icon {flex:0 0 auto}
+.admin-nav-link.active .admin-nav-icon {color:var(--bs-primary)}
+.admin-nav-label {flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.admin-nav-badge {flex:0 0 auto;font-size:.7rem;line-height:1;padding:.3em .55em}
+
+@media (min-width: 768px) {
+  .admin-sidebar {flex:0 0 $admin-sidebar-width;width:$admin-sidebar-width;position:sticky;top:0;height:100vh;overflow-y:auto}
+  .admin-body {min-width:0}
+}
+@media (max-width: 767.98px) {
+  // 모바일: 사이드바(위) + 본문을 세로로 쌓고, 본문이 남은 높이를 채워 푸터가 바닥에 붙게
+  .admin-shell {flex-direction:column;flex-wrap:nowrap}
+  .admin-shell > .admin-body {flex:1 0 auto}
+  .admin-sidebar {padding:.5rem .75rem;gap:.5rem;border-right:0;border-bottom:1px solid var(--bs-border-color)}
+  .admin-brand {min-height:0;margin:0;padding:.25rem;border-bottom:0}
+  .admin-nav {flex-direction:row;overflow-x:auto;gap:.25rem;padding-bottom:.25rem;scrollbar-width:none}
+  .admin-nav::-webkit-scrollbar {display:none}  // 가로 스크롤은 되지만 스크롤바는 숨김
+  .admin-nav-link {padding:.45rem .7rem;font-size:.9rem;gap:.4rem}
+  .admin-nav-link.active::before {left:.5rem;right:.5rem;top:auto;bottom:0;width:auto;height:3px;border-radius:3px 3px 0 0}
+}
+
+// 관리자 홈 대시보드
+.admin-dashboard .dashboard-section-head {display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.admin-dashboard .dashboard-section-head h2 {margin:0;font-size:1.35rem;font-weight:700;color:var(--bs-emphasis-color)}
+.admin-dashboard .dashboard-more {font-size:.9rem;color:var(--bs-secondary-color) !important;text-decoration:none}
+.admin-dashboard .dashboard-more:hover {color:var(--bs-link-color) !important}
+.stat-tile {display:flex;flex-direction:column;gap:.25rem;height:100%;padding:1rem 1.1rem;border:1px solid var(--bs-border-color);border-radius:.75rem;
+  background-color:var(--bs-body-bg);box-shadow:0 1px 2px rgba(0,0,0,.04);text-decoration:none;color:var(--bs-body-color)}
+.stat-label {font-size:.85rem;color:var(--bs-secondary-color)}
+.stat-value {font-size:1.5rem;line-height:1.25;font-weight:700;color:var(--bs-emphasis-color);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stat-sub {font-size:.8rem;color:var(--bs-secondary-color);text-decoration:none}
+a.stat-sub:hover {text-decoration:underline}
+.stat-tile-link {transition:border-color .15s, box-shadow .15s}
+.stat-tile-link:hover {border-color:var(--bs-primary);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.stat-tile-danger {border-color:var(--bs-danger-border-subtle);background-color:var(--bs-danger-bg-subtle)}
+.stat-tile-danger .stat-value, .stat-tile-danger .stat-label {color:var(--bs-danger-text-emphasis)}
+.stat-tile-warning {border-color:var(--bs-warning-border-subtle);background-color:var(--bs-warning-bg-subtle)}
+.stat-tile-warning .stat-value {color:var(--bs-warning-text-emphasis)}
+.dashboard-card {border-radius:.75rem;overflow:hidden}
+.dashboard-card .card-header {margin:0;padding:.85rem 1rem;font-size:1rem;font-weight:600;background-color:var(--bs-body-bg)}
+.dashboard-card .card-body {background-color:var(--bs-body-bg)}
+.dashboard-row {display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 1rem}
+.dashboard-row-main {display:flex;align-items:center;flex-wrap:wrap;gap:.25rem .5rem;min-width:0}
+.dashboard-row-main a {color:var(--bs-emphasis-color);text-decoration:none}
+.dashboard-row-main a:hover {color:var(--bs-link-color)}
+.dashboard-row-side {display:flex;align-items:center;gap:.5rem;flex:0 0 auto}
+.dashboard-amount {font-variant-numeric:tabular-nums;font-weight:600}
+
+// 화면 높이 꽉 채우기: 내용이 짧으면 푸터가 화면 맨 아래, 넘치면 그 아래로 (스크롤 없음)
+.admin-shell {min-height:100vh}
+.admin-body {display:flex;flex-direction:column}
+// 사이드바가 옆에 있을 때(md 이상)만 오른쪽 칸을 화면 높이로. 모바일은 사이드바가 위에 쌓이므로 shell 높이로 충분
+@media (min-width: 768px) { .admin-body {min-height:100vh} }
+.admin-body > #mom {flex:1 0 auto;float:none}
+// 예전 방식(음수 margin + min-height:100vh, 아래 미디어쿼리)은 flex에서는 필요 없고 높이를 넘치게 만든다
+.admin-body > #mom, .admin-login-body > #mom {margin-top:0;margin-bottom:0;min-height:0}
+.admin-body > #mom > #main, .admin-login-body > #mom > #main {padding-top:0;padding-bottom:0}
+// 오른쪽 칸의 좌우 여백을 상쇄해 푸터 배경이 칸 끝까지 닿게 (헤더 .row와 같은 방식)
+.admin-body > .site-footer {margin-left:calc(var(--bs-gutter-x) * -.5);margin-right:calc(var(--bs-gutter-x) * -.5)}
+.admin-login-body {display:flex;flex-direction:column;min-height:100vh}
+.admin-login-body > #mom {flex:1 0 auto;float:none}
+
+// 관리자 푸터: 메인 사이트 푸터(front.scss .site-footer)와 같은 모양
+.site-footer {flex-shrink:0;margin:0;font-size:14px;color:var(--bs-secondary-color);background-color:var(--bs-secondary-bg);border-top:1px solid var(--bs-border-color)}
+// 관리자 오른쪽 칸은 화면보다 좁으므로 container 최대폭이 칸을 넘지 않게
+.site-footer .container {max-width:min(100%, 1320px)}
+// 한 줄: 왼쪽 테마 버튼, 오른쪽 주소 (좁으면 줄바꿈)
+.site-footer-inner {display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1rem;padding-top:.75rem;padding-bottom:.75rem}
+.site-footer-controls {display:flex;align-items:center;gap:.75rem}
+.site-footer-info {text-align:right;line-height:1.5}
+.site-footer address {margin:0;white-space:nowrap}
+.site-footer address .sep {margin:0 .5rem;opacity:.5}
+@media (max-width: 575.98px) { .site-footer address {white-space:normal} }
+.site-footer .site-footer-brand {font-weight:bold;color:var(--bs-emphasis-color)}
+.site-footer .site-footer-brand:hover {color:var(--bs-link-color)}
+
 .alert-success {clear:both}
 
 h1, .h1, h2, .h2, h3, .h3 {
@@ -186,52 +311,39 @@ h1, .h1, h2, .h2, h3, .h3 {
 #top-menu li a {text-decoration: none;vertical-align: bottom;}
 #top-menu li a i {text-align: center;vertical-align: bottom;margin-right:5px}
 
-#main-menu h1 {text-align: center}
-#main-menu h1 a {color:#ccc}
-#main-menu h1 a:hover {color:#fff;text-decoration: none}
-#main-menu {background:#333;margin:0;padding:0}
-#main-menu  .nav > li > a:focus {
-	background-color: #333;
-}
 
-#main-menu a i {
-	float: left;
-	font-size: 24px;
-	margin-right: 10px;
-	width: 24px;
-	text-align: center;
-}
 
-#main-menu .nav-link {
-	display: block;
-	width: 100%;
-	padding: 10px 0 10px 20px;
-	color: #cfd8dc;
-	line-height: 26px;
-	font-weight: 500;
-	font-size:1.2em;
-	text-decoration: none;
-	vertical-align: bottom;
-}
 
-#main-menu .nav-link:hover {
-	color:#666
-}
 
-#main-menu .nav-link:active {
-	color:#fff
-}
 
-#main-menu .nav-item {width:100%}
-// 미확인 주문/상담 수: 아이콘 오른쪽 위에 겹쳐 표시 (좁은 사이드바에서도 보이게)
-#main-menu .nav-link {position:relative}
-#main-menu .admin-menu-badge {position:absolute;top:4px;left:36px;font-size:.6em;line-height:1;padding:.3em .5em;box-shadow:0 0 0 2px #333}
-#main-menu li.active .admin-menu-badge {box-shadow:0 0 0 2px #eee}
-#main-menu li.active a {background:#eee}
-#main-menu .active>.nav-link {color:#333}
 .hidden-title {text-indent: -9999px}
 
 .sub-nav {position:relative;margin-top:15px}
+
+// 관리자 상단: 왼쪽 서브메뉴, 오른쪽 사이트 링크/관리자/로그아웃 (한 줄, 좁으면 줄바꿈)
+.admin-header {height:auto !important;background-color:var(--bs-body-bg) !important;border-bottom:1px solid var(--bs-border-color);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.admin-header-inner {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem 1.5rem;min-height:calc(#{$admin-topbar-height} - 1px);padding-top:.75rem;padding-bottom:.75rem}
+.admin-header-nav {flex:1 1 auto;min-width:0}
+.admin-header-nav > .col-12 {padding:0}
+.admin-header-nav .sub-nav {margin:0;background-color:transparent}  // 다크모드 "header nav" 배경 덮어쓰기
+.admin-header-nav .nav-pills {gap:.375rem;flex-wrap:wrap}
+.admin-header-nav .nav-pills .nav-link {display:inline-flex;align-items:center;gap:.375rem;padding:.45rem .95rem;border-radius:999px;font-size:.95rem;font-weight:500;color:var(--bs-secondary-color);transition:background-color .15s,color .15s}
+.admin-header-nav .nav-pills .nav-link:hover {background-color:var(--bs-tertiary-bg);color:var(--bs-emphasis-color)}
+.admin-header-nav .nav-pills .nav-link.active {background-color:var(--bs-primary);color:#fff}
+.admin-header-nav .nav-pills .nav-link.active .badge {box-shadow:0 0 0 2px var(--bs-primary)}
+
+// 예전 #top-menu(absolute, 고정 높이) 규칙 무력화
+#top-menu.admin-user-menu {position:static;top:auto;right:auto;height:auto;z-index:auto}
+.admin-user-menu {display:flex;align-items:center;gap:.75rem;flex:0 0 auto;margin-left:auto}
+.admin-header-link {display:inline-flex;align-items:center;gap:.35rem;font-size:.9rem;color:var(--bs-secondary-color) !important;text-decoration:none}
+.admin-header-link:hover {color:var(--bs-link-color) !important}
+.admin-header-divider {width:1px;height:24px;background-color:var(--bs-border-color)}
+.admin-user {display:inline-flex;align-items:center;gap:.5rem;font-size:.95rem;font-weight:500;color:var(--bs-emphasis-color)}
+.admin-avatar {width:32px;height:32px;border-radius:50%;object-fit:cover;flex:0 0 auto}
+.admin-avatar-initial {display:inline-flex;align-items:center;justify-content:center;background-color:var(--bs-primary-bg-subtle);color:var(--bs-primary-text-emphasis);font-size:.9rem;font-weight:700}
+.admin-logout {display:inline-flex;align-items:center;gap:.35rem;border-radius:999px;padding:.3rem .8rem}
+a.admin-logout, a.admin-logout:visited {color:var(--bs-secondary-color)}
+a.admin-logout:hover {color:#fff}
 
 
 
@@ -247,7 +359,6 @@ h1, .h1, h2, .h2, h3, .h3 {
 
 
 @media (max-width: 991px) {
-	#main-menu h1 {margin-top:10px;margin-bottom:10px}
 	#top-menu nav ul li.nav-item {display:block;width:50%;margin:0;padding:0}
 	#top-menu {top:1px}
 	#admin-info img {display:none}
@@ -256,10 +367,6 @@ h1, .h1, h2, .h2, h3, .h3 {
 @media all and (min-width: 992px) {
 	html,body {font-size:18px}
 	header {position: relative}
-	#main-menu h1 {margin-top:20px}
-	#main-menu nav {margin-top:50px}
-	#main-menu {min-height:100%}
-	#main-menu li a {border-top-left-radius:20px;border-bottom-left-radius:20px}
 }
 
 @media (min-width: 992px) and (max-width: 1199px) {
@@ -335,7 +442,6 @@ h1, .h1, h2, .h2, h3, .h3 {
 	}
 
 	#top-menu a {color:#ccc}
-	#main-menu li.active a {background-color:  var(--bs-body-bg);color:#fff}
 	#faqList dt.on a {background:#ccc}
 	.page-header h1, .page-header h2 {color: var(--bs-body-color)}
 	header,footer,.jumbotron,.media,.card-body,aside article,#faqList dt a.title,.modal-body, .modal-footer,.sl_content_header,.thead-default th,.breadcrumb,.box_content, header nav,.menu_back,,#faqList dd {background-color:var(--bs-secondary-bg)}
@@ -344,25 +450,7 @@ h1, .h1, h2, .h2, h3, .h3 {
 }
 
 @include color-mode(light) {
-	a {
-		color: #666
-	}
-	a:hover {
-		color: #333
-	}
-	a:visited {
-		color: #666
-	}
-	a:active {
-		color: #000
-	}
-
-	footer a,footer a:visited {color:#333}
-	footer a:hover {text-decoration:none;}
-
-	header a {color:#333}
-	header a:visited {color:#333}
+	// 링크는 Bootstrap 기본 링크 색(파란색)을 쓴다 (예전에는 모든 링크를 회색 #666으로 덮어 버튼·목록 링크가 잘 안 보였음)
 	.nav-tabs .nav-link.active, .nav-tabs .nav-item.show .nav-link,.nav-tabs {border-color:#ccc}
 	.nav-tabs .nav-link.active, .nav-tabs .nav-item.show .nav-link {border-bottom-color:#f1f1f1}
-	a.btn-primary,a.btn-primary:visited {color:#fff}
 }

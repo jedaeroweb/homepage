@@ -16,6 +16,32 @@ class Order < ApplicationRecord
   has_many :accounts, :through => :accounts_orders
   has_one :order_content, dependent: :destroy
 
+  # 주문 금액 = 주문상품 가격 합계(없으면 orders.price) - 할인. 사이트 주문은 가격이 orders_products에만 들어간다.
+  AMOUNT_SQL = "(COALESCE((SELECT SUM(op.price) FROM orders_products op WHERE op.order_id = orders.id), orders.price) - orders.discount)".freeze
+
+  # 결제 대기: 받은 금액(payment)이 없거나 주문 금액보다 적은 주문
+  scope :unpaid, -> { where(Arel.sql("orders.payment <= 0 OR orders.payment < #{AMOUNT_SQL}")) }
+  scope :with_amount, -> { select(Arel.sql("orders.*, #{AMOUNT_SQL} AS amount_value")) }
+
+  def self.total_amount
+    sum(Arel.sql(AMOUNT_SQL))
+  end
+
+  def self.outstanding_amount
+    sum(Arel.sql("CASE WHEN #{AMOUNT_SQL} > orders.payment THEN #{AMOUNT_SQL} - orders.payment ELSE 0 END"))
+  end
+
+  def amount
+    return amount_value.to_i if has_attribute?(:amount_value)
+
+    products_total = orders_products.sum(:price)
+    (products_total.positive? ? products_total : price.to_i) - discount.to_i
+  end
+
+  def paid?
+    payment.to_i.positive? && payment.to_i >= amount
+  end
+
   accepts_nested_attributes_for :order_content, allow_destroy: true, reject_if: proc { |attrs| attrs['content'].blank? }
 
   private

@@ -53,7 +53,7 @@ class Admin::FaqsController < Admin::AdminController
         format.html { redirect_to admin_faq_path(@faq), notice: t(:faq, scope: [:activerecord, :models])+t(:message_success_create) }
         format.json { render json: @faq, status: :created, location: @faq }
       else
-        format.html { render :new }
+        format.html { render :new, status: :unprocessable_entity }
         format.json { render json: @faq.errors, status: :unprocessable_entity }
       end
     end
@@ -67,7 +67,7 @@ class Admin::FaqsController < Admin::AdminController
         format.html { redirect_to admin_faq_path(@faq), notice: t(:faq, scope: [:activerecord, :models])+t(:message_success_update) }
         format.json { render :show, status: :ok, location: @faq }
       else
-        format.html { render :edit }
+        format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @faq.errors, status: :unprocessable_entity }
       end
     end
@@ -92,6 +92,6 @@ class Admin::FaqsController < Admin::AdminController
 
   # Never trust parameters from the scary internet, only allow the white list through.
   def faq_params
-    params.require(:faq).permit(:faq_category_id, :title, :enable, faq_content_attributes: [:id, :content])
+    params.require(:faq).permit(:faq_category_id, :title, :enable, :content, :content_en, :content_ja, :content_zh_cn)
   end
 end

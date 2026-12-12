@@ -1,48 +1,40 @@
-<aside id="main-menu" class="col-12 col-md-3 col-lg-2 col-xl-1">
-  <h1 class="col-12"><%= link_to t(:service_name), admin_root_path %></h1>
-  <nav>
-    <ul class="nav">
-
-      <li class="nav-item
-            <% if ['admin/products','admin/product_categories'].include?(params[:controller]) %> active
-            <% end %>">
-        <%= link_to admin_products_path, :class => "nav-link" do %>
-          <i class="material-icons">shopping_cart</i><span><%= t(:product, scope: [:activerecord, :models]) %></span>
-        <% end %>
-      </li>
-      <li class="nav-item
-            <% if ['admin/programs'].include?(params[:controller]) %> active
-            <% end %>">
-        <%= link_to admin_programs_path, :class => "nav-link" do %>
-          <i class="material-icons">apps</i><span><%= t(:program, scope: [:activerecord, :models]) %></span>
-        <% end %>
-      </li>
-      <li class="nav-item
-            <% if ['admin/orders','admin/contacts'].include?(params[:controller]) %> active
-            <% end %>">
-        <%= link_to admin_orders_path, :class => "nav-link" do %>
-          <i class="material-icons">shopping_cart</i><span><%= t(:order, scope: [:activerecord, :models]) %></span>
-          <%= admin_count_badge(admin_unchecked_counts[:total], class: 'admin-menu-badge',
-                                title: "#{t(:order, scope: [:activerecord, :models])} #{admin_unchecked_counts[:orders]} · #{t(:contact, scope: [:activerecord, :models])} #{admin_unchecked_counts[:contacts]}") %>
-        <% end %>
-      </li>
-      <li class="nav-item
-            <% if ['admin/users','admin/companies','admin/user_point_logs'].include?(params[:controller]) %> active
-            <% end %>">
-        <%= link_to admin_users_path, :class => "nav-link" do %>
-          <i class="material-icons">person</i><span><%= t(:user, scope: [:activerecord, :models]) %></span>
-        <% end %>
-      </li>
-
-      <li class="nav-item
-            <% if ['admin/notices','admin/faq_categories','admin/faqs','admin/reviews','admin/reservations','admin/questions','admin/answers'].include?(params[:controller]) %> active
-            <% end %>">
-        <%= link_to admin_notices_path, :class => "nav-link" do %>
-          <i class="material-icons">people</i><span><%= t(:menu_community) %></span>
-        <% end %>
-      </li>
-
+<%# 관리자 사이드바. 메뉴마다 해당 컨트롤러들에 있으면 활성 표시 %>
+<%
+  counts = admin_unchecked_counts
+  menus = [
+    { label: t(:product, scope: [:activerecord, :models]), icon: :package, path: admin_products_path,
+      controllers: %w[admin/products admin/product_categories] },
+    { label: t(:program, scope: [:activerecord, :models]), icon: :app_window, path: admin_programs_path,
+      controllers: %w[admin/programs] },
+    { label: t(:order, scope: [:activerecord, :models]), icon: :receipt, path: admin_orders_path,
+      controllers: %w[admin/orders admin/contacts], badge: counts[:total],
+      badge_title: "#{t(:order, scope: [:activerecord, :models])} #{counts[:orders]} · #{t(:contact, scope: [:activerecord, :models])} #{counts[:contacts]}" },
+    { label: t(:user, scope: [:activerecord, :models]), icon: :users, path: admin_users_path,
+      controllers: %w[admin/users] },
+    { label: t(:menu_community), icon: :messages_square, path: admin_notices_path,
+      controllers: %w[admin/notices admin/faqs admin/faq_categories] }
+  ]
+%>
+<aside id="admin-sidebar" class="col-12 col-md-auto admin-sidebar">
+  <%= link_to admin_root_path, class: 'admin-brand' do %>
+    <span class="admin-brand-mark"><%= lucide_icon(:layout_dashboard, size: 20) %></span>
+    <span class="admin-brand-text">
+      <strong><%= t(:service_name) %></strong>
+      <small><%= t(:admin_title) %></small>
+    </span>
+  <% end %>
+  <nav aria-label="<%= t(:admin_title) %>">
+    <ul class="admin-nav">
+      <% menus.each do |menu| %>
+        <% active = menu[:controllers].include?(params[:controller]) %>
+        <li>
+          <%= link_to menu[:path], class: "admin-nav-link#{' active' if active}", 'aria-current': (active ? 'page' : nil) do %>
+            <%= lucide_icon(menu[:icon], size: 20, css: 'admin-nav-icon') %>
+            <span class="admin-nav-label"><%= menu[:label] %></span>
+            <%= admin_count_badge(menu[:badge], class: 'admin-nav-badge', title: menu[:badge_title]) if menu[:badge] %>
+          <% end %>
+        </li>
+      <% end %>
     </ul>
   </nav>
 </aside>
-

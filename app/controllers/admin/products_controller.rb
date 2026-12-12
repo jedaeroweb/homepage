@@ -35,11 +35,13 @@ class Admin::ProductsController < Admin::AdminController
 
   # GET /Products/new
   def new
-    @product = Product.new
+    @product = Product.new(product_category_id: params[:product_category_id])
+    @product.build_product_content
   end
 
   # GET /Products/1/edit
   def edit
+    @product.build_product_content unless @product.product_content
   end
 
   # POST /Products
@@ -52,9 +54,8 @@ class Admin::ProductsController < Admin::AdminController
         format.html { redirect_to admin_product_path(@product), notice: 'product was successfully created.' }
         format.json { render :show, status: :created, location: @product }
       else
-        @product.product_pictures.build
-
-        format.html { render :new }
+        @product.build_product_content unless @product.product_content
+        format.html { render :new, status: :unprocessable_entity }
         format.json { render json: @product.errors, status: :unprocessable_entity }
       end
     end
@@ -68,11 +69,9 @@ class Admin::ProductsController < Admin::AdminController
         format.html { redirect_to admin_product_path(@product), notice: 'product was successfully updated.' }
         format.json { render :show, status: :ok, location: @order }
       else
-        unless @product.product_pictures.present?
-          @product.product_pictures.build
-        end
+        @product.build_product_content unless @product.product_content
 
-        format.html { render :edit }
+        format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @product.errors, status: :unprocessable_entity }
       end
     end
@@ -97,6 +96,6 @@ class Admin::ProductsController < Admin::AdminController
 
   # Only allow a list of trusted parameters through.
   def product_params
-    params.require(:product).permit(:company_id, :product_category_id, :title, :content, :price, :discount, :enable, speciality_category_ids: [], product_pictures_attributes: [:id, :picture])
+    params.require(:product).permit(:product_category_id, :title, :description, :price, :enable, product_content_attributes: [:id, :content])
   end
 end

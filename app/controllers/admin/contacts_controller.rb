@@ -42,7 +42,7 @@ class Admin::ContactsController < Admin::AdminController
         format.html { redirect_to admin_contact_path(@contact), notice:  t(:contact, scope: [:activerecord, :models])+t(:message_success_create) }
         format.json { render :show, status: :created, location: @contact }
       else
-        format.html { render :new }
+        format.html { render :new, status: :unprocessable_entity }
         format.json { render json: @contact.errors, status: :unprocessable_entity }
       end
     end
@@ -56,7 +56,7 @@ class Admin::ContactsController < Admin::AdminController
         format.html { redirect_to admin_contact_path(@contact), notice:  t(:contact, scope: [:activerecord, :models])+t(:message_success_update) }
         format.json { render :show, status: :ok, location: @contact }
       else
-        format.html { render :edit }
+        format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @contact.errors, status: :unprocessable_entity }
       end
     end

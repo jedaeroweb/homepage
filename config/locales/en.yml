@@ -114,22 +114,22 @@ en:
   login_first : "Please log in first"
   no_exists_order : "no exists order"
 
-  add : "add"
-  edit : "edit"
-  delete : "delete"
-  manage : 'manage'
+  add : "Add"
+  edit : "Edit"
+  delete : "Delete"
+  manage : 'Manage'
 
   email: 'E-mail'
   password : "password"
   login_p_email : "insert email, please"
   login_p_password : "insert password, please"
-  login : "login"
-  logout : "logout"
+  login : "Log in"
+  logout : "Log out"
   remember_me : "remember me"
   new_user: 'New user'
   delete_user: 'Cancel membership'
 
-  all : 'all'
+  all : 'All'
   today : 'today'
   week : 'week'
   year : 'year'
@@ -143,6 +143,74 @@ en:
   there_are_n_orders: "There are <strong class=\"mark\">%{count}</strong> orders"
   there_are_n_products : "There are <strong class=\"mark\">%{count}</strong> products"
   there_are_n_programs : "There are <strong class=\"mark\">%{count}</strong> programs"
+  program_link_github : "GitHub repository"
+  program_link_download : "Download source (ZIP)"
+  program_overview : "About this program"
+  dashboard_contacts: "Inquiries"
+  stat_today_orders: "Orders today"
+  stat_month_orders: "Orders this month"
+  stat_month_amount: "Total %{amount}"
+  stat_month_paid: "Paid this month"
+  stat_paid_hint: "For orders placed this month"
+  stat_unpaid: "Awaiting payment"
+  stat_outstanding: "Outstanding %{amount}"
+  stat_unchecked: "Unread"
+  stat_today_contacts: "Inquiries today"
+  stat_month_contacts: "Inquiries this month"
+  stat_total_contacts: "All inquiries"
+  recent_orders: "Recent orders"
+  recent_contacts: "Recent inquiries"
+  view_all: "View all"
+  payment_paid: "Paid"
+  payment_unpaid: "Awaiting payment"
+  no_recent: "Nothing yet."
+  admin_title: "Admin"
+  display: "Visible"
+  hidden: "Hidden"
+  menu_community: "Community"
+  jedaeroweb: "Jedaeroweb"
+  login_title: "Log in"
+  there_are_n_contacts: "There are <strong class=\"mark\">%{count}</strong> inquiries"
+  there_are_n_faq_categories: "There are <strong class=\"mark\">%{count}</strong> FAQ categories"
+  there_are_n_faqs: "There are <strong class=\"mark\">%{count}</strong> FAQs"
+  there_are_n_notices: "There are <strong class=\"mark\">%{count}</strong> notices"
+  login_info: "Login info"
+  member_info: "Member info"
+  browse: "Browse"
+  choose_file: "Choose file"
+  admin_list: "Admins"
+  input_when_changing: "(only when changing)"
+  new_contact: "New inquiry"
+  edit_contact: "Edit inquiry"
+  new_faq: "New FAQ"
+  edit_faq: "Edit FAQ"
+  new_faq_category: "New FAQ category"
+  edit_faq_category: "Edit FAQ category"
+  new_notice: "New notice"
+  edit_notice: "Edit notice"
+  new_order: "New order"
+  edit_order: "Edit order"
+  new_product: "New product"
+  edit_product: "Edit product"
+  new_product_category: "New product category"
+  edit_product_category: "Edit product category"
+  edit_user: "Edit user"
+  user_list: "Users"
+  new_program: "New program"
+  edit_program: "Edit program"
+  none: "None"
+  count_unit: "%{count}"
+  admin_dashboard: "Orders & payments"
+  message_success_create: " was created."
+  message_success_update: " was updated."
+  message_success_delete: " was deleted."
+  message_success_destroy: " was deleted."
+  message_save_failed: "Could not save. Please try again."
+  program_link_add_hint: "To add more links, save first and then add them one row at a time on the edit page."
+  faq_content_translation_hint: "If a translation is empty, the Korean content is shown in that language."
+  form_errors:
+    one: "%{count} error prevented this from being saved."
+    other: "%{count} errors prevented this from being saved."
   there_are_n_product_categories : "There are <strong class=\"mark\">%{count}</strong> product categories"
   there_are_n_points : "There are <strong class=\"mark\">%{count}</strong> points"
   there_are_n_users : "There are <strong class=\"mark\">%{count}</strong> users"
@@ -154,7 +222,7 @@ en:
   delete_confirm: 'Are you sure you want to delete this?'
   delete_cascade_confirm: "Serious warning!!\nDeleting this item also deletes all data that contains its information.\nDo you still want to continue?"
 
-  link_list: 'go list'
+  link_list: 'Back to list'
   link_new: 'new'
   link_show: 'show detail'
 
@@ -399,6 +467,7 @@ en:
       branch :
         title : 'Branch name'
       admin :
+        current_password : 'Current password'
         login_id : 'ID'
         name : 'Name'
         email : 'Email'
@@ -443,6 +512,7 @@ en:
         updated_at : 'Updated at'
         created_at : 'Created at'
       product :
+        description : 'Description'
         product_category_id: 'Product category'
         title : 'Product name'
         price : 'Price'
@@ -459,6 +529,8 @@ en:
         created_at : 'Created at'
         updated_at : 'Updated at'
       program_content :
+        content : 'Content'
+      product_content :
         content : 'Content'
       program_picture :
         picture : 'Image (dark/default)'
@@ -485,6 +557,7 @@ en:
       faq_content :
         content : 'Content'
       notice :
+        content : 'Content'
         title : 'Title'
         enable : 'Visible'
         updated_at : 'Updated'

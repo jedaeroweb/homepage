@@ -20,7 +20,7 @@ module ApplicationHelper
   def switch_locale_url(code)
     # 홈은 언어별 전용 주소(/en, /ja, /ch)가 canonical.
     # 기본 언어(ko)는 /?locale=ko 로 보내야 세션 언어가 바뀐 뒤 / 로 301 이동한다.
-    if controller_name == 'home' && action_name == 'index' && code != I18n.default_locale.to_s
+    if controller_path == 'home' && action_name == 'index' && code != I18n.default_locale.to_s
       return localized_home_path(code)
     end
 
@@ -34,6 +34,12 @@ module ApplicationHelper
       contacts = Contact.where(enable: true).unchecked.count
       { orders: orders, contacts: contacts, total: orders + contacts }
     end
+  end
+
+  # 원화 금액: 한국어는 "12,000원", 다른 언어는 "₩12,000"
+  def won(amount)
+    number = number_with_delimiter(amount.to_i)
+    I18n.locale.to_s == 'ko' ? "#{number}원" : "₩#{number}"
   end
 
   def admin_count_badge(count, **options)
@@ -52,7 +58,19 @@ module ApplicationHelper
     moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
     languages: '<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',
     check: '<path d="M20 6 9 17l-5-5"/>',
-    chevron_up: '<path d="m18 15-6-6-6 6"/>'
+    chevron_up: '<path d="m18 15-6-6-6 6"/>',
+    log_in: '<path d="m10 17 5-5-5-5"/><path d="M15 12H3"/><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>',
+    log_out: '<path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>',
+    # 관리자 사이드바
+    layout_dashboard: '<rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>',
+    package: '<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/>',
+    app_window: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 4v4"/><path d="M2 8h20"/><path d="M6 4v4"/>',
+    receipt: '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/>',
+    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    messages_square: '<path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/>',
+    external_link: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+    github: '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',
+    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>'
   }.freeze
 
   def lucide_icon(name, size: 18, css: nil)
@@ -106,14 +124,6 @@ module ApplicationHelper
       return t(:use)
     else
       return t(:not_use)
-    end
-  end
-
-  def manage_width(model)
-    if can?(:delete, model) and can?(:update, model)
-      return ' style=width:170px;'
-    else
-      return ' style=width:90px'
     end
   end
 

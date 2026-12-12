@@ -1,7 +1,7 @@
 <%= form_with(model: [:admin, program], local: true, multipart: true) do |form| %>
   <% if program.errors.any? %>
     <div id="error_explanation" class="alert alert-danger">
-      <h2><%= pluralize(program.errors.count, "개의 문제") %>로 진행할 수 없습니다.</h2>
+      <h2 class="h5"><%= t(:form_errors, count: program.errors.count) %></h2>
       <ul>
         <% program.errors.full_messages.each do |msg| %>
           <li><%= msg %></li>
@@ -98,7 +98,7 @@
           <% end %>
         </div>
       <% end %>
-      <p class="text-muted small mb-0">링크를 더 넣으려면 저장한 뒤 수정 화면에서 한 줄씩 추가하세요.</p>
+      <p class="text-muted small mb-0"><%= t(:program_link_add_hint) %></p>
     </div>
   </div>
 

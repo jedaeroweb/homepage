@@ -7,7 +7,7 @@ class Admin::OrdersController < Admin::AdminController
     params[:per_page] = 10 unless params[:per_page].present?
 
     @order_count = Order.count
-    @orders = Order.page(params[:page]).per(params[:per_page]).order('id desc')
+    @orders = Order.with_amount.page(params[:page]).per(params[:per_page]).order('id desc')
 
     respond_to do |format|
       format.html # index.html.erb
@@ -42,7 +42,7 @@ class Admin::OrdersController < Admin::AdminController
         format.html { redirect_to new_admin_order_path, notice: t(:order, scope: [:activerecord, :models])+t(:message_success_update) }
         format.json { render :show, status: :ok, location: @order }
       else
-        format.html { render :edit }
+        format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @order.errors, status: :unprocessable_entity }
       end
     end

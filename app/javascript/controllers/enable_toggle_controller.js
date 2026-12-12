@@ -3,7 +3,7 @@ import { Controller } from "@hotwired/stimulus"
 // 관리자 목록의 "보임" 스위치. 바꾸는 즉시 서버에 저장하고, 실패하면 원래대로 돌린다.
 export default class extends Controller {
   static targets = ["input", "label"]
-  static values = { url: String, shown: String, hidden: String }
+  static values = { url: String, shown: String, hidden: String, error: String }
 
   async toggle() {
     const input = this.inputTarget
@@ -21,7 +21,7 @@ export default class extends Controller {
       this.render(data.enable)
     } catch (error) {
       this.render(!enable)
-      alert("저장하지 못했습니다. 다시 시도해 주세요.")
+      alert(this.errorValue)
     } finally {
       input.disabled = false
     }

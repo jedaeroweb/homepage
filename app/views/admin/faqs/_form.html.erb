@@ -2,7 +2,7 @@
   <% if faq.errors.any? %>
     <div id="error_explanation" class="alert alert-danger">
       <a href="#" class="close" data-dismiss="alert">&times;</a>
-      <h2><%= pluralize(faq.errors.count, "개의 문제") %>로 진행할 수 없습니다.</h2>
+      <h2 class="h5"><%= t(:form_errors, count: faq.errors.count) %></h2>
       <ul>
         <% faq.errors.full_messages.each do |msg| %>
           <li>
@@ -31,12 +31,18 @@
         <%= form.label :title %>
         <%= form.text_field :title, :class => "form-control", :required => "required" %>
       </div>
-      <%= form.fields_for :faq_content do |c| %>
-        <div class="form-group">
-          <%= c.label :content %>
-          <%= c.text_area :content, :id => "sl_content", :class => 'form-control', :required => "required", :rows => 10 %>
+      <%# 본문: 한국어(기본) + 언어별 번역. 번역이 비면 그 언어에서도 한국어 본문이 보인다 (Faq#localized_content) %>
+      <% site_languages.each do |lang| %>
+        <% field = lang[:code] == I18n.default_locale.to_s ? :content : Faq::TRANSLATED_CONTENT[lang[:code]] %>
+        <% next unless field %>
+        <div class="form-group mb-3">
+          <%= form.label field, class: 'd-flex align-items-center gap-2' do %>
+            <%= t(:content, scope: [:activerecord, :attributes, :faq_content]) %> <%= flag_icon(lang) %> <%= lang[:label] %>
+          <% end %>
+          <%= form.rich_text_area field %>
         </div>
       <% end %>
+      <p class="text-muted small"><%= t(:faq_content_translation_hint) %></p>
       <div class="form-group">
         <%= form.label :enable %>
         <%= form.check_box :enable %>

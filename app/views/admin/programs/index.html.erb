@@ -14,7 +14,7 @@
       <col style="width:100px">
       <col style="width:180px">
       <% if can?(:update, Program) || can?(:delete, Program) %>
-        <col<%= manage_width(Program) %>>
+        <col class="col-manage">
       <% end %>
     </colgroup>
     <thead class="thead-default">
@@ -25,7 +25,7 @@
       <th class="text-end"><%= t(:program_link, scope: [:activerecord, :models]) %></th>
       <th class="text-end"><%= t(:created_at, scope: [:activerecord, :attributes, :program]) %></th>
       <% if can?(:update, Program) || can?(:delete, Program) %>
-        <th class="text-center"><%= t(:manage) %></th>
+        <th class="col-manage"><%= t(:manage) %></th>
       <% end %>
     </tr>
     </thead>
@@ -36,7 +36,7 @@
           <td><%= render 'admin/shared/enable_switch', record: program, url: toggle_enable_admin_program_path(program) %></td>
           <td>
             <% if (program_picture = program.program_pictures.first) %>
-              <%= image_tag program_picture.picture.small_thumb.url, alt: program.title, style: 'max-width:100px;max-height:60px' %>
+              <%= render 'programs/picture', program_picture: program_picture, figure_class: 'admin-program-thumb' %>
             <% end %>
           </td>
           <td>
@@ -46,7 +46,7 @@
           <td class="text-end"><%= program.program_links.size %></td>
           <td class="text-end"><%= I18n.l program.created_at.to_date, :format => :long %></td>
           <% if can?(:update, program) or can?(:delete, program) %>
-            <td class="text-end">
+            <td class="col-manage">
               <% if can? :update, program %>
                 <%= link_to t(:edit), edit_admin_program_path(program), :class => "btn btn-secondary" %>
               <% end %>

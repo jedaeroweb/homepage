@@ -1,53 +1,56 @@
-<header class="row">
-  <div class="col-12">
-    <% if ['admin/ads','admin/biddings','admin/accepted_biddings'].include?(params[:controller]) %>
-    <%= render 'admin/ads/nav' %>
-    <% end %>
-    <% if ['admin/blogs','admin/blog_categories'].include?(params[:controller]) %>
-      <%= render 'admin/blogs/nav' %>
-    <% end %>
-    <% if ['admin/products','admin/product_categories'].include?(params[:controller]) %>
-      <%= render 'admin/products/nav' %>
-    <% end %>
-    <% if ['admin/orders','admin/payments','admin/contacts'].include?(params[:controller]) %>
-      <%= render 'admin/orders/nav' %>
-    <% end %>
-    <% if ['admin/notices','admin/questions','admin/answers','admin/faq_categories','admin/faqs','admin/reviews','admin/reservations'].include?(params[:controller]) %>
-      <%= render 'admin/notices/nav' %>
-    <% end %>
-    <% if ['admin/slides','admin/settings'].include?(params[:controller]) %>
-      <%= render 'admin/settings/nav' %>
-    <% end %>
-    <% if ['admin/users','admin/companies','admin/user_point_logs'].include?(params[:controller]) %>
-      <%= render 'admin/users/nav' %>
-    <% end %>
-    <% if ['admin/simulations','admin/simulation_pictures','admin/simulation_blueprints','admin/simulation_materials','admin/user_simulation_materials','admin/simulation_categories'].include?(params[:controller]) %>
-      <%= render 'admin/simulations/nav' %>
-    <% end %>
-    <% if ['admin/admins','admin/addresses','admin/specialities','admin/speciality_categories','admin/materials','admin/sizes','admin/address_levels','admin/charge_points'].include?(params[:controller]) %>
-      <%= render 'admin/admins/nav' %>
-    <% end %>
-    <ul id="top-menu">
-      <% if admin_signed_in? %>
-        <li id="admin-info">
-            <% if current_admin.admin_picture.present? %>
-              <%= image_tag(current_admin.admin_picture.picture.small_thumb.url, { :height => 50, :width => 50 }) %>
-            <% end %>
-            <span class="text-dark"><%= current_admin.name %></span>
-        </li>
-        <li>
-          <%= link_to destroy_admin_session_path, :id => "p_logout", :method => :delete do %>
-            <i class="material-icons" style="font-size:35px;vertical-align:middle">highlight_off</i><span><%= t(:logout) %></span>
-          <% end %>
-        </li>
-      <% else %>
-        <li>
-          <%= link_to new_admin_session_path do %>
-            <i class="material-icons">login</i><span><%= t(:login) %></span>
-          <% end %>
-        </li>
+<header class="row admin-header">
+  <div class="col-12 admin-header-inner">
+    <div class="admin-header-nav">
+      <% if ['admin/ads','admin/biddings','admin/accepted_biddings'].include?(params[:controller]) %>
+      <%= render 'admin/ads/nav' %>
       <% end %>
-    </ul>
+      <% if ['admin/blogs','admin/blog_categories'].include?(params[:controller]) %>
+        <%= render 'admin/blogs/nav' %>
+      <% end %>
+      <% if ['admin/products','admin/product_categories'].include?(params[:controller]) %>
+        <%= render 'admin/products/nav' %>
+      <% end %>
+      <% if ['admin/orders','admin/payments','admin/contacts'].include?(params[:controller]) %>
+        <%= render 'admin/orders/nav' %>
+      <% end %>
+      <% if ['admin/notices','admin/questions','admin/answers','admin/faq_categories','admin/faqs','admin/reviews','admin/reservations'].include?(params[:controller]) %>
+        <%= render 'admin/notices/nav' %>
+      <% end %>
+      <% if ['admin/slides','admin/settings'].include?(params[:controller]) %>
+        <%= render 'admin/settings/nav' %>
+      <% end %>
+      <% if ['admin/users','admin/companies','admin/user_point_logs'].include?(params[:controller]) %>
+        <%= render 'admin/users/nav' %>
+      <% end %>
+      <% if ['admin/simulations','admin/simulation_pictures','admin/simulation_blueprints','admin/simulation_materials','admin/user_simulation_materials','admin/simulation_categories'].include?(params[:controller]) %>
+        <%= render 'admin/simulations/nav' %>
+      <% end %>
+      <% if ['admin/admins','admin/addresses','admin/specialities','admin/speciality_categories','admin/materials','admin/sizes','admin/address_levels','admin/charge_points'].include?(params[:controller]) %>
+        <%= render 'admin/admins/nav' %>
+      <% end %>
+    </div>
+    <div id="top-menu" class="admin-user-menu">
+      <%= link_to root_path, class: 'admin-header-link', target: '_blank', rel: 'noopener', title: t(:service_name) do %>
+        <%= lucide_icon(:external_link, size: 16) %><span class="d-none d-xl-inline"><%= t(:service_name) %></span>
+      <% end %>
+      <% if admin_signed_in? %>
+        <span class="admin-header-divider" aria-hidden="true"></span>
+        <span id="admin-info" class="admin-user">
+          <% if current_admin.admin_picture.present? %>
+            <%= image_tag(current_admin.admin_picture.picture.small_thumb.url, class: 'admin-avatar', alt: '') %>
+          <% else %>
+            <span class="admin-avatar admin-avatar-initial" aria-hidden="true"><%= current_admin.name.to_s.first %></span>
+          <% end %>
+          <span class="admin-user-name d-none d-md-inline"><%= current_admin.name %></span>
+        </span>
+        <%= link_to destroy_admin_session_path, id: 'p_logout', method: :delete, class: 'btn btn-sm btn-outline-secondary admin-logout' do %>
+          <%= lucide_icon(:log_out, size: 16) %><span class="d-none d-lg-inline"><%= t(:logout) %></span>
+        <% end %>
+      <% else %>
+        <%= link_to new_admin_session_path, class: 'btn btn-sm btn-outline-secondary admin-logout' do %>
+          <%= lucide_icon(:log_in, size: 16) %><span><%= t(:login) %></span>
+        <% end %>
+      <% end %>
+    </div>
   </div>
 </header>
-

@@ -9,7 +9,7 @@
         <div class="card-body">
           <dl>
             <dt><%= t(:content, scope: [:activerecord, :attributes, :faq_content]) %></dt>
-            <dd><%= simple_format @faq.faq_content.content %></dd>
+            <dd><%= @faq.localized_content %></dd>
             <dt><%= t(:created_at, scope: [:activerecord, :attributes, :product]) %></dt>
             <dd><%= I18n.l @faq.created_at.to_date, :format => :long %></dd>
             <dt><%= t(:updated_at, scope: [:activerecord, :attributes, :product]) %></dt>

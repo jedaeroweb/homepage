@@ -36,7 +36,7 @@ class Admin::ProgramsController < Admin::AdminController
 
     respond_to do |format|
       if @program.save
-        format.html { redirect_to [:admin, @program], notice: '프로그램을 추가했습니다.' }
+        format.html { redirect_to [:admin, @program], notice: t(:program, scope: [:activerecord, :models]) + t(:message_success_create) }
         format.json { render :show, status: :created, location: [:admin, @program] }
       else
         build_form_fields
@@ -50,7 +50,7 @@ class Admin::ProgramsController < Admin::AdminController
   def update
     respond_to do |format|
       if @program.update(program_params)
-        format.html { redirect_to [:admin, @program], notice: '프로그램을 수정했습니다.' }
+        format.html { redirect_to [:admin, @program], notice: t(:program, scope: [:activerecord, :models]) + t(:message_success_update) }
         format.json { render :show, status: :ok, location: [:admin, @program] }
       else
         build_form_fields

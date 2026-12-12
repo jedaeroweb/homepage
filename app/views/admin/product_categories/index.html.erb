@@ -13,7 +13,7 @@
       <col>
       <col style="width:200px">
       <% if can?(:update, ProductCategory) || can?(:delete, ProductCategory) %>
-        <col<%= manage_width(ProductCategory) %>>
+        <col class="col-manage">
       <% end %>
     </colgroup>
     <thead class="thead-default">
@@ -23,7 +23,7 @@
       <th class="text-right"><%= t(:products_count, scope: [:activerecord, :attributes, :product_category]) %></th>
       <th class="text-right"><%= t(:updated_at, scope: [:activerecord, :attributes, :product_category]) %></th>
       <% if can?(:update, ProductCategory) || can?(:delete, ProductCategory) %>
-        <th class="text-center"><%= t(:manage) %></th>
+        <th class="col-manage"><%= t(:manage) %></th>
       <% end %>
     </tr>
     </thead>
@@ -39,12 +39,12 @@
             <% if product_category.products_count.zero? %>
               <%= t(:none) %>
             <% else %>
-              <%= link_to product_category.products_count.to_s + '개', admin_products_path(:product_category_id => product_category) %>
+              <%= link_to t(:count_unit, count: product_category.products_count), admin_products_path(:product_category_id => product_category) %>
             <% end %>
           </td>
           <td class="text-right"><%= I18n.l product_category.created_at.to_date, :format => :long %></td>
           <% if can?(:update, product_category) or can?(:delete, product_category) %>
-            <td class="text-right">
+            <td class="col-manage">
               <% if can? :update, product_category %>
                 <%= link_to edit_admin_product_category_path(product_category), :class => "btn btn-secondary" do %>
                   <%= t(:edit) %>

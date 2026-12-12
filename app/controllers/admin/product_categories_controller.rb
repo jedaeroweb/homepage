@@ -37,7 +37,7 @@ class Admin::ProductCategoriesController < Admin::AdminController
         format.html { redirect_to admin_product_categories_path, notice: t(:product_category, scope: [:activerecord, :models])+t(:message_success_create) }
         format.json { render :show, status: :created, location: @product_category }
       else
-        format.html { render :new }
+        format.html { render :new, status: :unprocessable_entity }
         format.json { render json: @product_category.errors, status: :unprocessable_entity }
       end
     end
@@ -51,7 +51,7 @@ class Admin::ProductCategoriesController < Admin::AdminController
         format.html { redirect_to admin_product_category_path(@product_category), notice: t(:product_category, scope: [:activerecord, :models])+t(:message_success_update) }
         format.json { render :show, status: :ok, location: @product_category }
       else
-        format.html { render :edit }
+        format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @product_category.errors, status: :unprocessable_entity }
       end
     end

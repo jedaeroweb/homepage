@@ -1,11 +1,20 @@
-<%# 체험(service) 링크는 버튼, 저장소/다운로드는 글자 링크 %>
+<%# 체험(service) 링크는 버튼. 저장소/다운로드는 기본 글자 링크, icons: true(목록)면 아이콘 + 툴팁 %>
+<% icons = local_assigns.fetch(:icons, false) %>
+<% icon_links = { ProgramLinkCategory::REPOSITORY => [:github, :program_link_github],
+                  ProgramLinkCategory::DOWNLOAD => [:download, :program_link_download] } %>
 <% links = program.program_links.sort_by { |link| [link.program_link_category_id, link.id] } %>
 <% if links.any? %>
   <ul class="program-links">
     <% links.each do |link| %>
       <li>
-        <%= link_to link.title.strip, link.link, target: '_blank', rel: 'noopener',
-                    class: ('btn btn-primary' if link.program_link_category_id == ProgramLinkCategory::SERVICE) %>
+        <% if icons && (icon, label_key = icon_links[link.program_link_category_id]) %>
+          <%= link_to lucide_icon(icon, size: 20), link.link, target: '_blank', rel: 'noopener',
+                      class: 'program-link-icon', title: t(label_key), 'aria-label': t(label_key),
+                      data: { controller: 'tooltip' } %>
+        <% else %>
+          <%= link_to link.title.strip, link.link, target: '_blank', rel: 'noopener',
+                      class: ('btn btn-primary' if link.program_link_category_id == ProgramLinkCategory::SERVICE) %>
+        <% end %>
       </li>
     <% end %>
   </ul>

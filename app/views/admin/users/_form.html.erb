@@ -2,7 +2,7 @@
   <% if user.errors.any? %>
     <div id="error_explanation" class="alert alert-danger">
       <a href="#" class="close" data-dismiss="alert">&times;</a>
-      <h2><%= pluralize(user.errors.count, "개의 문제") %>로 진행할 수 없습니다.</h2>
+      <h2 class="h5"><%= t(:form_errors, count: user.errors.count) %></h2>
       <ul>
         <% user.errors.full_messages.each do |msg| %>
           <li>

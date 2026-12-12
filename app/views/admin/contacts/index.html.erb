@@ -13,7 +13,7 @@
           <col>
           <col style="width:200px">
           <% if can?(:update, Contact) || can?(:delete, Contact) %>
-            <col<%=manage_width(Contact) %>>
+            <col class="col-manage">
           <% end %>
         </colgroup>
         <thead class="thead-default">
@@ -21,7 +21,7 @@
           <th><%= t(:title,scope:[:activerecord,:attributes,:contact]) %></th>
           <th class="text-right"><%= t(:created_at,scope:[:activerecord,:attributes,:contact]) %></th>
           <% if can?(:update, Contact) || can?(:delete, Contact) %>
-            <th class="text-center"><%= t(:manage) %></th>
+            <th class="col-manage"><%= t(:manage) %></th>
           <% end %>
         </tr>
         </thead>
@@ -35,7 +35,7 @@
               </td>
               <td class="text-right"><%= I18n.l contact.created_at.to_date, :format => :long %></td>
               <% if can?(:update, contact) or can?(:delete, contact) %>
-                <td class="text-right">
+                <td class="col-manage">
                   <% if can? :update, contact %>
                     <%= link_to edit_admin_contact_path(contact), :class => "btn btn-secondary" do %>
                       <%= t(:edit) %>

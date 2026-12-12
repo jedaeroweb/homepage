@@ -38,7 +38,7 @@
             <div class="row g-3">
               <% @program.program_pictures.each do |program_picture| %>
                 <div class="col-6 col-lg-3">
-                  <%= image_tag program_picture.picture.medium_thumb.url, class: 'img-fluid', alt: program_picture.caption.to_s %>
+                  <%= render 'programs/picture', program_picture: program_picture, version: :medium_thumb, figure_class: 'm-0' %>
                   <% if program_picture.caption.present? %><div class="small text-muted"><%= program_picture.caption %></div><% end %>
                 </div>
               <% end %>

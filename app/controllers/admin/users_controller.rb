@@ -57,7 +57,7 @@ class Admin::UsersController < Admin::AdminController
         format.html { redirect_to admin_user_path(@user), notice: t(:user, scope: [:activerecord, :models])+t(:message_success_create) }
         format.json { render :show, status: :created, location: @user }
       else
-        format.html { render :new }
+        format.html { render :new, status: :unprocessable_entity }
         format.json { render json: @user.errors, status: :unprocessable_entity }
       end
     end
@@ -71,7 +71,7 @@ class Admin::UsersController < Admin::AdminController
         format.html { redirect_to admin_user_path(@user), notice: t(:user, scope: [:activerecord, :models])+t(:message_success_update) }
         format.json { render :show, status: :ok, location: @user }
       else
-        format.html { render :edit }
+        format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @user.errors, status: :unprocessable_entity }
       end
     end

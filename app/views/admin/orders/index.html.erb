@@ -15,7 +15,7 @@
           <col style="width:100px">
           <col style="width:210px">
           <% if can?(:update, Order) || can?(:delete, Order) %>
-            <col<%=manage_width(Order) %>>
+            <col class="col-manage">
           <% end %>
         </colgroup>
         <thead class="thead-default">
@@ -25,7 +25,7 @@
           <th><%= t(:total_price,scope:[:activerecord,:attributes,:order]) %></th>
           <th class="text-right"><%= t(:created_at,scope:[:activerecord,:attributes,:order]) %></th>
           <% if can?(:update, Order) || can?(:delete, Order) %>
-            <th class="text-center"><%= t(:manage) %></th>
+            <th class="col-manage"><%= t(:manage) %></th>
           <% end %>
         </tr>
         </thead>
@@ -43,10 +43,10 @@
                 <% unless order.checked? %><span class="badge text-bg-danger me-1">N</span><% end %>
                 <%= link_to order.title, admin_order_path(order), class: ('fw-bold' unless order.checked?) %>
               </td>
-              <td></td>
+              <td><%= won(order.amount) %></td>
               <td class="text-right"><%= I18n.l order.created_at.to_date, :format => :long %></td>
               <% if can?(:update, order) or can?(:delete, order) %>
-                <td class="text-right">
+                <td class="col-manage">
                   <% if can? :update, order %>
                     <%= link_to edit_admin_order_path(order), :class => "btn btn-secondary" do %>
                       <%= t(:edit) %>

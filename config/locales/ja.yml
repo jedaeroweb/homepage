@@ -147,6 +147,66 @@ ja:
   there_are_n_orders: "注文が<strong class=\"mark\">%{count}件</strong>あります"
   there_are_n_products : "商品が<strong class=\"mark\">%{count}件</strong>あります"
   there_are_n_programs : "プログラムが<strong class=\"mark\">%{count}件</strong>あります"
+  program_link_github : "GitHubリポジトリ"
+  program_link_download : "ソースをダウンロード (ZIP)"
+  program_overview : "プログラム紹介"
+  dashboard_contacts: "お問い合わせの概要"
+  stat_today_orders: "今日の注文"
+  stat_month_orders: "今月の注文"
+  stat_month_amount: "注文額 %{amount}"
+  stat_month_paid: "今月の決済額"
+  stat_paid_hint: "今月の注文分"
+  stat_unpaid: "決済待ち"
+  stat_outstanding: "未収金 %{amount}"
+  stat_unchecked: "未確認"
+  stat_today_contacts: "今日のお問い合わせ"
+  stat_month_contacts: "今月のお問い合わせ"
+  stat_total_contacts: "全お問い合わせ"
+  recent_orders: "最近の注文"
+  recent_contacts: "最近のお問い合わせ"
+  view_all: "すべて表示"
+  payment_paid: "決済済み"
+  payment_unpaid: "決済待ち"
+  no_recent: "まだありません。"
+  admin_title: "管理画面"
+  there_are_n_accounts: "精算が<strong class=\"mark\">%{count}件</strong>あります"
+  login_info: "ログイン情報"
+  member_info: "会員情報"
+  browse: "参照"
+  choose_file: "ファイルを選択"
+  admin_list: "管理者一覧"
+  input_when_changing: "(変更時のみ入力)"
+  new_contact: "お問い合わせ追加"
+  edit_contact: "お問い合わせ編集"
+  new_faq: "FAQ追加"
+  edit_faq: "FAQ編集"
+  new_faq_category: "FAQ分類追加"
+  edit_faq_category: "FAQ分類編集"
+  new_notice: "お知らせ追加"
+  edit_notice: "お知らせ編集"
+  new_order: "注文追加"
+  edit_order: "注文編集"
+  new_product: "商品追加"
+  edit_product: "商品編集"
+  new_product_category: "商品分類追加"
+  edit_product_category: "商品分類編集"
+  edit_user: "会員編集"
+  user_list: "会員一覧"
+  new_program: "プログラム追加"
+  edit_program: "プログラム編集"
+  none: "なし"
+  count_unit: "%{count}件"
+  admin_dashboard: "注文・決済の概要"
+  message_success_create: "を追加しました。"
+  message_success_update: "を更新しました。"
+  message_success_delete: "を削除しました。"
+  message_success_destroy: "を削除しました。"
+  message_save_failed: "保存できませんでした。もう一度お試しください。"
+  program_link_add_hint: "リンクを追加するには、保存後に編集画面で1行ずつ追加してください。"
+  faq_content_translation_hint: "翻訳が空の場合、その言語でも韓国語の本文が表示されます。"
+  form_errors:
+    one: "%{count}件のエラーがあるため保存できませんでした。"
+    other: "%{count}件のエラーがあるため保存できませんでした。"
   there_are_n_product_categories : "商品分類が<strong class=\"mark\">%{count}件</strong>あります"
   there_are_n_points : "ポイントが<strong class=\"mark\">%{count}件</strong>あります"
   there_are_n_users : "ユーザーが<strong class=\"mark\">%{count}人</strong>います"
@@ -274,6 +334,8 @@ ja:
   errors: &errors
     format: '%{attribute}%{message}'
     messages:
+      required: "を選択してください"
+      record_invalid: "バリデーションに失敗しました: %{errors}"
       accepted: を受諾してください
       blank: を入力してください
       confirmation: と一致しません
@@ -381,6 +443,7 @@ ja:
       <<: *errors
   activerecord:
     models:
+      product_picture : '商品画像'
       product_category: '商品分類'
       product: '商品'
       order: '注文'
@@ -403,6 +466,8 @@ ja:
       branch :
         title : '支店名'
       admin :
+        login_id : 'ID'
+        current_password : '現在のパスワード'
         name : '名前'
         email : 'メールアドレス'
         enable : '表示'
@@ -427,6 +492,7 @@ ja:
         updated_at : '更新日時'
         created_at : '作成日時'
       product :
+        description : '説明'
         product_category_id: '商品分類'
         title : '商品名'
         price : '価格'
@@ -443,6 +509,8 @@ ja:
         created_at : '作成日'
         updated_at : '更新日'
       program_content :
+        content : '内容'
+      product_content :
         content : '内容'
       program_picture :
         picture : '画像(ダーク/基本)'
@@ -469,6 +537,7 @@ ja:
       faq_content :
         content : '内容'
       notice :
+        content : '内容'
         title : 'タイトル'
         enable : '表示'
         updated_at : '更新日'
@@ -482,6 +551,11 @@ ja:
         updated_at : '更新日時'
         created_at : '作成日時'
       order :
+        original_price : '定価'
+        discount : '割引'
+        price : '価格'
+        payment : '支払額'
+        transaction_date : '取引日'
         enable : '有効'
         title : 'タイトル'
         user_id : '注文者'

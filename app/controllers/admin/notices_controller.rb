@@ -23,7 +23,6 @@ class Admin::NoticesController < Admin::AdminController
   # GET /notices/complete
   def new
     @notice = Notice.new
-    @notice.build_notice_content
   end
 
   # GET /notices/1/edit
@@ -40,9 +39,7 @@ class Admin::NoticesController < Admin::AdminController
         format.html { redirect_to [:admin, @notice], notice: t(:notice, scope: [:activerecord, :models])+t(:message_success_create) }
         format.json { render :show, status: :created, location: @notice }
       else
-        @notice.build_notice_content
-
-        format.html { render action: 'new' }
+        format.html { render :new, status: :unprocessable_entity }
         format.json { render json: @notice.errors, status: :unprocessable_entity }
       end
     end
@@ -56,7 +53,7 @@ class Admin::NoticesController < Admin::AdminController
         format.html { redirect_to [:admin, @notice], notice: t(:notice, scope: [:activerecord, :models])+t(:message_success_update) }
         format.json { render :show, status: :ok, location: @notice }
       else
-        format.html { render action: 'edit' }
+        format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @notice.errors, status: :unprocessable_entity }
       end
     end
@@ -81,6 +78,6 @@ class Admin::NoticesController < Admin::AdminController
 
   # Never trust parameters from the scary internet, only allow the white list through.
   def notice_params
-    params.require(:notice).permit(:title, :popup, :enable, notice_content_attributes: [:content])
+    params.require(:notice).permit(:title, :popup, :enable, :content)
   end
 end

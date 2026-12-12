@@ -12,8 +12,6 @@
             <dd><%= @user.email %></dd>
             <dt><%= t(:phone, scope: [:activerecord, :attributes, :user]) %></dt>
             <dd><%= @user.phone %></dd>
-            <dt><%= t(:point, scope: [:activerecord, :attributes, :user]) %></dt>
-            <dd><%= @user.point %>P</dd>
             <dt><%= t(:created_at, scope: [:activerecord, :attributes, :user]) %></dt>
             <dd><%= I18n.l @user.created_at.to_date, :format => :long %></dd>
             <dt><%= t(:updated_at, scope: [:activerecord, :attributes, :user]) %></dt>

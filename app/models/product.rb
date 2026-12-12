@@ -8,4 +8,5 @@ class Product < ApplicationRecord
   has_one :product_picture, dependent: :destroy
   has_one :product_content, dependent: :destroy
   accepts_nested_attributes_for :product_picture, :allow_destroy => true
+  accepts_nested_attributes_for :product_content, :update_only => true
 end

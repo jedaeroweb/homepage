@@ -143,6 +143,74 @@ zh-CN:
   there_are_n_orders : "共有 <strong class=\"mark\">%{count}条</strong> 订单"
   there_are_n_products : "共有 <strong class=\"mark\">%{count}个</strong> 产品"
   there_are_n_programs : "共有 <strong class=\"mark\">%{count}个</strong> 程序"
+  program_link_github : "GitHub 仓库"
+  program_link_download : "下载源代码 (ZIP)"
+  program_overview : "程序介绍"
+  dashboard_contacts: "咨询概要"
+  stat_today_orders: "今日订单"
+  stat_month_orders: "本月订单"
+  stat_month_amount: "订单金额 %{amount}"
+  stat_month_paid: "本月付款金额"
+  stat_paid_hint: "按本月订单计算"
+  stat_unpaid: "待付款"
+  stat_outstanding: "未收款 %{amount}"
+  stat_unchecked: "未查看"
+  stat_today_contacts: "今日咨询"
+  stat_month_contacts: "本月咨询"
+  stat_total_contacts: "全部咨询"
+  recent_orders: "最近订单"
+  recent_contacts: "最近咨询"
+  view_all: "查看全部"
+  payment_paid: "已付款"
+  payment_unpaid: "待付款"
+  no_recent: "暂无数据。"
+  admin_title: "管理后台"
+  display: "显示"
+  hidden: "隐藏"
+  menu_community: "社区"
+  jedaeroweb: "Jedaeroweb"
+  login_title: "登录"
+  there_are_n_contacts: "共有 <strong class=\"mark\">%{count}条</strong> 咨询"
+  there_are_n_faq_categories: "共有 <strong class=\"mark\">%{count}个</strong> FAQ分类"
+  there_are_n_faqs: "共有 <strong class=\"mark\">%{count}条</strong> FAQ"
+  there_are_n_notices: "共有 <strong class=\"mark\">%{count}条</strong> 公告"
+  login_info: "登录信息"
+  member_info: "会员信息"
+  browse: "浏览"
+  choose_file: "选择文件"
+  admin_list: "管理员列表"
+  input_when_changing: "(仅在修改时填写)"
+  new_contact: "新建咨询"
+  edit_contact: "修改咨询"
+  new_faq: "新建FAQ"
+  edit_faq: "修改FAQ"
+  new_faq_category: "新建FAQ分类"
+  edit_faq_category: "修改FAQ分类"
+  new_notice: "新建公告"
+  edit_notice: "修改公告"
+  new_order: "新建订单"
+  edit_order: "修改订单"
+  new_product: "新建产品"
+  edit_product: "修改产品"
+  new_product_category: "新建产品分类"
+  edit_product_category: "修改产品分类"
+  edit_user: "修改会员"
+  user_list: "会员列表"
+  new_program: "新建程序"
+  edit_program: "修改程序"
+  none: "无"
+  count_unit: "%{count}个"
+  admin_dashboard: "订单与付款概要"
+  message_success_create: "已添加。"
+  message_success_update: "已修改。"
+  message_success_delete: "已删除。"
+  message_success_destroy: "已删除。"
+  message_save_failed: "保存失败，请重试。"
+  program_link_add_hint: "如需添加更多链接，请先保存，然后在修改页面逐行添加。"
+  faq_content_translation_hint: "如果翻译为空，该语言下也会显示韩语内容。"
+  form_errors:
+    one: "有 %{count} 个错误，无法保存。"
+    other: "有 %{count} 个错误，无法保存。"
   there_are_n_product_categories : "共有 <strong class=\"mark\">%{count}个</strong> 产品分类"
   there_are_n_points : "共有 <strong class=\"mark\">%{count}条</strong> 积分"
   there_are_n_users : "共有 <strong class=\"mark\">%{count}名</strong> 用户"
@@ -362,6 +430,8 @@ zh-CN:
   errors: &errors
     format: ! '%{attribute} %{message}'
     messages:
+      required: "必须选择"
+      record_invalid: "验证失败: %{errors}"
       accepted: 必须是可被接受的
       blank: 不能为空字符
       confirmation: 与确认值不匹配
@@ -484,6 +554,7 @@ zh-CN:
       branch :
         title : '分店名'
       admin :
+        current_password : '当前密码'
         login_id : '登录账户'
         name : '用户名'
         email : '电子邮件'
@@ -529,6 +600,7 @@ zh-CN:
         updated_at : '修改日期'
         created_at : '注册日期'
       product :
+        description : '说明'
         product_category_id: '产品分类'
         title : '标题'
         price : '金额'
@@ -546,6 +618,8 @@ zh-CN:
         created_at : '创建日期'
         updated_at : '修改日期'
       program_content :
+        content : '内容'
+      product_content :
         content : '内容'
       program_picture :
         picture : '图片(深色/默认)'
@@ -572,6 +646,7 @@ zh-CN:
       faq_content :
         content : '内容'
       notice :
+        content : '内容'
         title : '标题'
         enable : '显示'
         updated_at : '修改日期'

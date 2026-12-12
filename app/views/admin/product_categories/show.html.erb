@@ -6,7 +6,7 @@
         <div class="card-body">
           <dl>
             <dt><%= t(:products_count, scope: [:activerecord, :attributes, :product_category]) %></dt>
-            <dd><%=  @product_category.products_count.to_s + '개' %></dd>
+            <dd><%= t(:count_unit, count: @product_category.products_count) %></dd>
             <dt><%= t(:created_at, scope: [:activerecord, :attributes, :product_category]) %></dt>
             <dd><%= I18n.l @product_category.created_at.to_date, :format => :long %></dd>
             <dt><%= t(:updated_at, scope: [:activerecord, :attributes, :product_category]) %></dt>

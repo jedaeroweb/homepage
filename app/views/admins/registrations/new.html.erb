@@ -8,7 +8,7 @@
           <%= render :partial => 'layouts/notice', :locals => { :errors => resource.errors, :notice => notice, :alert => alert } %>
         </div>
         <article>
-          <h3>로그인 정보</h3>
+          <h3><%= t(:login_info) %></h3>
           <div class="card">
             <div class="card-body">
               <div class="form-group col-12">
@@ -30,7 +30,7 @@
           </div>
         </article>
         <article>
-          <h3>회원 정보</h3>
+          <h3><%= t(:member_info) %></h3>
           <div class="card">
             <div class="card-body">
               <div class="form-group col-12">
@@ -73,7 +73,7 @@
           </div>
         <% end %>
         <div class="form-actions">
-          <%= f.submit :class => "btn btn-lg btn-block btn-primary", :'data-toggle' => "tooltip", :'data-placement' => "top", :title => t(:membership) %>
+          <%= f.submit :class => "btn btn-lg btn-block btn-primary", :'data-toggle' => "tooltip", :'data-placement' => "top", :title => t(:add) %>
         </div>
       <% end %>
     </section>

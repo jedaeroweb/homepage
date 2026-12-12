@@ -15,7 +15,7 @@
       <col style="width:200px">
       <col style="width:200px">
       <% if can?(:update, User) || can?(:delete, User) %>
-        <col<%= manage_width(User) %>>
+        <col class="col-manage">
       <% end %>
     </colgroup>
     <thead class="thead-default">
@@ -27,7 +27,7 @@
       <th class="text-right"><%= t(:updated_at, scope: [:activerecord, :attributes, :user]) %></th>
       <th class="text-right"><%= t(:created_at, scope: [:activerecord, :attributes, :user]) %></th>
       <% if can?(:update, User) || can?(:delete, User) %>
-        <th class="text-center"><%= t(:manage) %></th>
+        <th class="col-manage"><%= t(:manage) %></th>
       <% end %>
     </tr>
     </thead>
@@ -55,7 +55,7 @@
           <td class="text-right"><%= I18n.l user.updated_at.to_date, :format => :long %></td>
           <td class="text-right"><%= I18n.l user.created_at.to_date, :format => :long %></td>
           <% if can?(:update, user) or can?(:delete, user) %>
-            <td class="text-right">
+            <td class="col-manage">
               <% if can? :update, user %>
                 <%= link_to edit_admin_user_path(user), :class => "btn btn-secondary" do %>
                   <%= t(:edit) %>

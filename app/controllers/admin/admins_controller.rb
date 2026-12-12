@@ -69,7 +69,7 @@ class Admin::AdminsController < Admin::AdminController
         format.html { redirect_to admin_admin_path(@admin), notice: t(:admin, scope: [:activerecord, :models])+t(:message_success_update) }
         format.json { render :show, status: :ok, location: @admin }
       else
-        format.html { render :edit }
+        format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @admin.errors, status: :unprocessable_entity }
       end
     end

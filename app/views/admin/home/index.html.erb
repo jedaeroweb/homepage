@@ -1,9 +1,126 @@
-<section id="admin-home" class="col-12">
-  <div class="row">
-    <h2 class="col-12">주문, 결제 요약</h2>
-  </div>
-  <div class="row">
-    <div class="col-12">
+<%# 관리자 홈: 왼쪽 주문·결제 요약, 오른쪽 상담 요약 (좁은 화면에서는 위아래) %>
+<% os = @order_stats; cs = @contact_stats %>
+<section id="admin-home" class="admin-dashboard">
+  <div class="row g-4">
+
+    <%# ---------- 주문 · 결제 ---------- %>
+    <div class="col-12 col-xl-7">
+      <div class="dashboard-section-head">
+        <h2><%= t(:admin_dashboard) %></h2>
+        <%= link_to t(:view_all), admin_orders_path, class: 'dashboard-more' %>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-6">
+          <div class="stat-tile">
+            <span class="stat-label"><%= t(:stat_today_orders) %></span>
+            <strong class="stat-value"><%= t(:count_unit, count: os[:today]) %></strong>
+            <% if os[:unchecked].positive? %>
+              <%= link_to admin_orders_path, class: 'stat-sub text-danger' do %>
+                <%= t(:stat_unchecked) %> <%= t(:count_unit, count: os[:unchecked]) %>
+              <% end %>
+            <% end %>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="stat-tile">
+            <span class="stat-label"><%= t(:stat_month_orders) %></span>
+            <strong class="stat-value"><%= t(:count_unit, count: os[:month]) %></strong>
+            <span class="stat-sub"><%= t(:stat_month_amount, amount: won(os[:month_amount])) %></span>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="stat-tile">
+            <span class="stat-label"><%= t(:stat_month_paid) %></span>
+            <strong class="stat-value"><%= won(os[:month_paid]) %></strong>
+            <span class="stat-sub"><%= t(:stat_paid_hint) %></span>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="stat-tile<%= ' stat-tile-warning' if os[:unpaid].positive? %>">
+            <span class="stat-label"><%= t(:stat_unpaid) %></span>
+            <strong class="stat-value"><%= t(:count_unit, count: os[:unpaid]) %></strong>
+            <span class="stat-sub"><%= t(:stat_outstanding, amount: won(os[:outstanding])) %></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card dashboard-card">
+        <h3 class="card-header"><%= t(:recent_orders) %></h3>
+        <% if @recent_orders.any? %>
+          <ul class="list-group list-group-flush">
+            <% @recent_orders.each do |order| %>
+              <li class="list-group-item dashboard-row">
+                <div class="dashboard-row-main">
+                  <% unless order.checked? %><span class="badge text-bg-danger">N</span><% end %>
+                  <%= link_to order.title, admin_order_path(order), class: ('fw-bold' unless order.checked?) %>
+                  <small class="text-body-secondary"><%= order.user&.name %> · <%= l(order.created_at.to_date, format: :long) %></small>
+                </div>
+                <div class="dashboard-row-side">
+                  <span class="dashboard-amount"><%= won(order.amount) %></span>
+                  <% if order.paid? %>
+                    <span class="badge rounded-pill text-bg-success"><%= t(:payment_paid) %></span>
+                  <% else %>
+                    <span class="badge rounded-pill text-bg-warning"><%= t(:payment_unpaid) %></span>
+                  <% end %>
+                </div>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <div class="card-body text-body-secondary"><%= t(:no_recent) %></div>
+        <% end %>
+      </div>
     </div>
+
+    <%# ---------- 상담 ---------- %>
+    <div class="col-12 col-xl-5">
+      <div class="dashboard-section-head">
+        <h2><%= t(:dashboard_contacts) %></h2>
+        <%= link_to t(:view_all), admin_contacts_path, class: 'dashboard-more' %>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-4">
+          <%= link_to admin_contacts_path, class: "stat-tile stat-tile-link#{' stat-tile-danger' if cs[:unchecked].positive?}" do %>
+            <span class="stat-label"><%= t(:stat_unchecked) %></span>
+            <strong class="stat-value"><%= t(:count_unit, count: cs[:unchecked]) %></strong>
+          <% end %>
+        </div>
+        <div class="col-4">
+          <div class="stat-tile">
+            <span class="stat-label"><%= t(:stat_month_contacts) %></span>
+            <strong class="stat-value"><%= t(:count_unit, count: cs[:month]) %></strong>
+            <span class="stat-sub"><%= t(:stat_today_contacts) %> <%= t(:count_unit, count: cs[:today]) %></span>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="stat-tile">
+            <span class="stat-label"><%= t(:stat_total_contacts) %></span>
+            <strong class="stat-value"><%= t(:count_unit, count: cs[:total]) %></strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="card dashboard-card">
+        <h3 class="card-header"><%= t(:recent_contacts) %></h3>
+        <% if @recent_contacts.any? %>
+          <ul class="list-group list-group-flush">
+            <% @recent_contacts.each do |contact| %>
+              <li class="list-group-item dashboard-row">
+                <div class="dashboard-row-main">
+                  <% unless contact.checked? %><span class="badge text-bg-danger">N</span><% end %>
+                  <%= link_to contact.title, admin_contact_path(contact), class: ('fw-bold' unless contact.checked?) %>
+                  <small class="text-body-secondary"><%= contact.name %> · <%= l(contact.created_at.to_date, format: :long) %></small>
+                </div>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <div class="card-body text-body-secondary"><%= t(:no_recent) %></div>
+        <% end %>
+      </div>
+    </div>
+
   </div>
 </section>
