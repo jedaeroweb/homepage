@@ -208,10 +208,10 @@ $footer-height: 120px;
 
 // public/images/flag.png: 50x30 국기 3장(한국/미국/중국)이 세로로 붙은 스프라이트
 .flag-icon {display:inline-block;flex:0 0 auto;width:20px;height:12px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.12);
-  background:url('/images/flag.png') no-repeat 0 0;background-size:20px 36px}
-.flag-en {background:url('/images/flag_gb.svg') no-repeat center / cover}  // 영어는 영국 국기 (스프라이트에는 미국 국기뿐)
+  background:url('../images/flag.png') no-repeat 0 0;background-size:20px 36px}
+.flag-en {background:url('../images/flag_gb.svg') no-repeat center / cover}  // 영어는 영국 국기 (스프라이트에는 미국 국기뿐)
 .flag-zh-CN {background-position:0 -24px}
-.flag-ja {background:url('/images/flag_jp.svg') no-repeat center / cover}
+.flag-ja {background:url('../images/flag_jp.svg') no-repeat center / cover}
 
 .site-footer-info {text-align:center;line-height:1.7}
 .site-footer-links {font-weight:bold;margin-bottom:.15rem}
