@@ -15,9 +15,9 @@
     <%# 오른쪽: 링크 + 사업자 정보 %>
     <div class="site-footer-info">
       <nav class="site-footer-links" aria-label="<%= t(:sitemap) %>">
-        <%= link_to t(:sitemap), sitemap_index_path %>
+        <%= link_to t(:sitemap), sitemap_index_path, class: ('active' if controller_name == 'sitemap'), 'aria-current': ('page' if controller_name == 'sitemap') %>
         <span aria-hidden="true">·</span>
-        <%= link_to t(:menu_contact), contacts_path %>
+        <%= link_to t(:menu_contact), contacts_path, class: ('active' if controller_name == 'contacts'), 'aria-current': ('page' if controller_name == 'contacts') %>
       </nav>
       <address>
         <%= link_to t(:service_name), t(:site_full_url), class: 'site-footer-brand' %>

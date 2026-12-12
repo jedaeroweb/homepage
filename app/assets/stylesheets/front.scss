@@ -154,9 +154,14 @@ header a:hover {text-decoration:none}
 }
 
 header nav a {font-size:17px; text-decoration:none; text-transform:capitalize}
-header .nav > li > a {color:var(--bs-body-color);transition:color .15s}
-header .nav > li > a:hover, header .nav > li > a:focus {color:var(--bs-link-color)}
-header .nav > li.active > a {color:var(--bs-link-color);font-weight:bold}
+// 메뉴 링크 = 사이트 이름과 같은 파랑, 현재 메뉴 = 굵게 + 하늘색(--nav-active-color, 테마별 값은 아래 color-mode)
+:root, [data-bs-theme] {--nav-active-color:#38bdf8}
+header .nav > li > a {color:var(--bs-link-color);transition:color .15s}
+header .nav > li > a:hover, header .nav > li > a:focus {color:var(--nav-active-color)}
+header .nav > li.active > a {color:var(--nav-active-color);font-weight:bold}
+header .dropdown-menu li > a {color:var(--bs-link-color);text-decoration:none}
+header .dropdown-menu li > a:hover, header .dropdown-menu li > a:focus {color:var(--nav-active-color)}
+header .dropdown-menu li.active > a {color:var(--nav-active-color);font-weight:bold}
 
 // 서비스신청: 둥근 버튼 (두 테마 공통)
 header .nav > li.red > a, header .nav > li.red > a:focus {background-color:$cta-bg;color:#fff;border-radius:6px;font-weight:bold}
@@ -186,13 +191,14 @@ $footer-height: 120px;
 
 
 .site-footer-info {text-align:center;line-height:1.7}
-.site-footer-links {font-weight:bold;margin-bottom:.15rem}
-.site-footer-links a {color:var(--bs-emphasis-color)}
-.site-footer-links a:hover {color:var(--bs-link-color)}
+.site-footer-links {margin-bottom:.15rem}
+.site-footer-links a, .site-footer-brand, .site-footer address a {color:var(--bs-link-color);text-decoration:none}
+.site-footer-links a:hover, .site-footer-brand:hover, .site-footer address a:hover {color:var(--nav-active-color)}
+.site-footer-links a.active {color:var(--nav-active-color);font-weight:bold}
 .site-footer-links span {margin:0 .5rem;color:var(--bs-secondary-color)}
 .site-footer address {margin:0}
 .site-footer address .sep {margin:0 .5rem;opacity:.5}
-.site-footer-brand {font-weight:bold;color:var(--bs-emphasis-color)}
+.site-footer-brand {font-weight:bold}
 .site-footer address small {font-size:13px}
 
 @media (min-width: 768px) {
@@ -209,14 +215,18 @@ $footer-height: 120px;
 .alert-success {clear:both}
 
 
-.carousel-control-prev, .carousel-control-next { background : #999;top:45%;width:70px ;height:70px;border-radius: 15px}
-.carousel-control-prev { left: -90px }
-.carousel-control-next { right: -90px }
+// 좌우 화살표: 슬라이드 상자 안쪽 가장자리에 (예전엔 -90px로 본문 밖에 나가 있어 가로 스크롤이 생겼음)
+.carousel-control-prev, .carousel-control-next {background:#999;top:50%;transform:translateY(-50%);width:3rem;height:3rem;border-radius:.75rem}
+.carousel-control-prev {left:.75rem}
+.carousel-control-next {right:.75rem}
+.carousel-control-prev-icon, .carousel-control-next-icon {width:1.5rem;height:1.5rem}
+// 화살표가 보이는 md 이상에서는 슬라이드 내용이 화살표 밑에 깔리지 않게 좌우 여백
+@media (min-width: 768px) {#programCarousel .carousel-item > .media {padding-left:4.75rem !important;padding-right:4.75rem !important}}
 .carousel-indicators [data-bs-target] {height:10px}
 
 .page-header {float:left;width:100%;margin:1rem 0;padding-bottom:7px;border-bottom:1px solid var(--bs-border-color)}
 .page-header h2 {float:left;margin-top:0.5rem;margin-bottom:0.5rem;font-weight:bold;text-transform: capitalize}
-.page-header .breadcrumb  {float:right;margin:0;padding:0.5rem 1rem;background-color:#fff ;border-radius:0.5rem }
+.page-header .breadcrumb  {float:right;margin:0;padding:0.5rem 1rem;background-color:var(--bs-secondary-bg);border-radius:0.5rem }
 
 
 .media {background-color: var(--bs-secondary-bg)}
@@ -265,8 +275,8 @@ $footer-height: 120px;
 @media (prefers-reduced-motion: reduce) {.program-item, .program-item:hover {transition:none;transform:none}}
 @media (min-width: 768px) {.program-item {padding:2rem 2.25rem}}
 .program-item h2 {font-size:1.5rem;font-weight:bold;line-height:1.35;margin-bottom:.5rem;word-break:keep-all;overflow-wrap:anywhere}
-.program-item h2 a {color:var(--bs-emphasis-color)}
-.program-item:hover h2 a {color:var(--bs-link-color)}
+.program-item h2 a {color:var(--bs-link-color)}
+.program-item:hover h2 a {color:var(--nav-active-color)}
 .program-item p {max-width:36em;line-height:1.7;margin-bottom:1.25rem;color:var(--bs-secondary-color);word-break:keep-all}
 
 .program-links {display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem;list-style:none;margin:0;padding:0}
@@ -425,26 +435,32 @@ $footer-height: 120px;
 
 
 @include color-mode(light) {
-  // Light palette: cool grey page, white surfaces, slate text.
-  // Every text/background pair below is at least WCAG AA (4.5:1).
-  --bs-body-bg: #f3f5f8;
-  --bs-body-color: #1e293b;
-  --bs-body-color-rgb: 30, 41, 59;
-  --bs-emphasis-color: #0f172a;
-  --bs-secondary-color: #475569;
-  --bs-secondary-bg: #ffffff;
-  --bs-tertiary-bg: #e9edf2;
-  --bs-border-color: #dbe1e8;
-  --bs-link-color: #0a58ca;
-  --bs-link-color-rgb: 10, 88, 202;
-  --bs-link-hover-color: #084298;
-  --bs-link-hover-color-rgb: 8, 66, 152;
+  // Light palette: 순백 대신 단계가 있는 부드러운 회청색
+  //   페이지 #eef1f5 < 카드·헤더 #f8f9fb(순백 아님, 눈부심 줄임) / 푸터 #e7ebf0, 입력칸 #fcfcfd
+  // 대비(WCAG, 가장 어두운 바탕 기준): 본문 #1f2937 12.3:1, 보조 #4b5563 6.3:1, 링크 #2c5282 6.7:1, 현재 메뉴 #2b6c99 4.7:1
+  --bs-body-bg: #eef1f5;
+  --bs-body-color: #1f2937;
+  --bs-body-color-rgb: 31, 41, 55;
+  --bs-emphasis-color: #111827;
+  --bs-secondary-color: #4b5563;
+  --bs-secondary-bg: #f8f9fb;
+  --bs-tertiary-bg: #e6eaf0;
+  --bs-border-color: #dce1e8;
+  --bs-link-color: #2c5282;
+  --nav-active-color: #2b6c99;
+  --bs-link-color-rgb: 44, 82, 130;
+  --bs-link-hover-color: #1e3a5f;
+  --bs-link-hover-color-rgb: 30, 58, 95;
+  --bs-primary: #2c5282;
+  --bs-primary-rgb: 44, 82, 130;
+  --bs-primary-bg-subtle: #eaf0f7;
+  --bs-primary-text-emphasis: #1e3a5f;
   --bs-danger-rgb: 201, 42, 58;
-  --bs-heading-color: #0f172a;
+  --bs-heading-color: #111827;
 
-  $light-surface: #ffffff;
-  $light-border: #dbe1e8;
-  $light-shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 1px 3px rgba(15, 23, 42, .08);
+  $light-surface: #f8f9fb;
+  $light-border: #dce1e8;
+  $light-shadow: 0 1px 2px rgba(17, 24, 39, .04), 0 2px 6px rgba(17, 24, 39, .04);
 
   body {
     color: var(--bs-body-color);
@@ -454,11 +470,11 @@ $footer-height: 120px;
   // header
   header {
     background-color: $light-surface;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, .06);
+    box-shadow: 0 1px 4px rgba(17, 24, 39, .05);
   }
-  .nav-pills {--bs-nav-pills-link-active-bg: #0a58ca}
-  .btn-primary {--bs-btn-bg: #0a58ca; --bs-btn-border-color: #0a58ca; --bs-btn-hover-bg: #084298; --bs-btn-hover-border-color: #084298; --bs-btn-active-bg: #073a85; --bs-btn-active-border-color: #073a85}
-  .dropdown-menu {border-color: $light-border; box-shadow: 0 6px 16px rgba(15, 23, 42, .12)}
+  .nav-pills {--bs-nav-pills-link-active-bg: #2c5282}
+  .btn-primary {--bs-btn-bg: #2c5282; --bs-btn-border-color: #2c5282; --bs-btn-hover-bg: #234473; --bs-btn-hover-border-color: #234473; --bs-btn-active-bg: #1e3a5f; --bs-btn-active-border-color: #1e3a5f; --bs-btn-disabled-bg: #2c5282; --bs-btn-disabled-border-color: #2c5282}
+  .dropdown-menu {border-color: $light-border; box-shadow: 0 6px 16px rgba(17, 24, 39, .1)}
 
   // page header
   .page-header h1, .page-header h2 {color: var(--bs-emphasis-color)}
@@ -478,30 +494,32 @@ $footer-height: 120px;
   .carousel-control-prev, .carousel-control-next {background: rgba(30, 41, 59, .7); opacity: 1}
   .carousel-control-prev:hover, .carousel-control-next:hover {background: rgba(30, 41, 59, .9)}
   .carousel-indicators [data-bs-target] {background-color: #94a3b8; opacity: 1}
-  .carousel-indicators .active {background-color: #0a58ca}
+  .carousel-indicators .active {background-color: #2c5282}
 
   // footer
-  // parcel_sorter_web 푸터와 같은 stone 톤
-  .site-footer {background-color: #f5f5f4; color: #57534e; border-top-color: #e7e5e4}
-  .footer-theme-toggle, .footer-lang-toggle {background-color: #fff; border-color: #d6d3d1; color: #44403c}
-  .footer-theme-toggle:hover, .footer-lang-toggle:hover {background-color: #f5f5f4}
-  .theme-icon-moon {color: #44403c}
-  .site-footer-links a, .site-footer-brand, .site-footer address a {color: #44403c}
-  .site-footer-links a:hover, .site-footer-brand:hover, .site-footer address a:hover {color: #b45309}
-  .site-footer-links span {color: #a8a29e}
-  .footer-lang-menu {border-color: #e7e5e4}
-  .footer-lang-menu .dropdown-item {color: #44403c}
-  .footer-lang-menu .dropdown-item:hover, .footer-lang-menu .dropdown-item.active {background-color: #f5f5f4; color: #1c1917}
+  // 바탕보다 한 단계 진한 중립 회색 (글자 #4b5563 6.8:1)
+  .site-footer {background-color: #e7ebf0; color: #4b5563; border-top-color: #dce1e8}
+  .footer-theme-toggle, .footer-lang-toggle {background-color: #f8f9fb; border-color: #d3d9e0; color: #374151}
+  .footer-theme-toggle:hover, .footer-lang-toggle:hover {background-color: #eef1f5}
+  .theme-icon-moon {color: #374151}
+  .site-footer-links span {color: #9ca3af}
+  .footer-lang-menu {border-color: #e2e6ea}
+  .footer-lang-menu .dropdown-item {color: #374151}
+  .footer-lang-menu .dropdown-item:hover, .footer-lang-menu .dropdown-item.active {background-color: #eef1f5; color: #111827}
 
   // FAQ
   #faqList dt {border-color: $light-border}
   #faqList dt a.title {background: $light-surface; color: var(--bs-body-color); text-decoration: none; transition: background-color .15s}
-  #faqList dt a.title:hover {background: #f8fafc; color: #0a58ca}
+  #faqList dt a.title:hover {background: #f1f4f8; color: #2c5282}
   #faqList dt.on {margin-bottom: 0; border-bottom: none; border-right: 1px solid $light-border}
-  #faqList dt.on a.title, #faqList dt.on a.title:hover {background: #e7f0fd; color: #084298; font-weight: bold; box-shadow: inset 4px 0 0 #0a58ca}
-  #faqList dd {background: $light-surface; color: var(--bs-body-color); border: 1px solid $light-border; border-top: none; border-left: none; box-shadow: inset 4px 0 0 #0a58ca}
+  #faqList dt.on a.title, #faqList dt.on a.title:hover {background: #eaf0f7; color: #1e3a5f; font-weight: bold; box-shadow: inset 4px 0 0 #2c5282}
+  #faqList dd {background: $light-surface; color: var(--bs-body-color); border: 1px solid $light-border; border-top: none; border-left: none; box-shadow: inset 4px 0 0 #2c5282}
+
+  // 입력칸은 카드보다 살짝 밝게 해서 입력 영역이 구분되게
+  .form-control, .form-select {background-color: #fcfcfd; border-color: #d3d9e0}
+  .form-control:focus, .form-select:focus {background-color: #fff}
 
   // misc
   .modal-body, .modal-footer {background: $light-surface}
-  .modal-header {background: #1e293b}
+  .modal-header {background: #1f2937}
 }
