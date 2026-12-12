@@ -7,6 +7,8 @@ class Program < ActiveRecord::Base
   has_many :program_categories, :through => :program_categories_programs
   has_many :program_links, dependent: :destroy
   has_many :program_pictures, dependent: :destroy
+  has_many :orders_programs, dependent: :destroy
+  has_many :orders, through: :orders_programs
   has_one :program_content, :foreign_key => :id, :dependent => :destroy
   # 관리자 폼: 새 항목은 필수값이 비어 있으면 무시한다
   accepts_nested_attributes_for :program_content, :allow_destroy => true,

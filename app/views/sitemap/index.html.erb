@@ -1,10 +1,68 @@
 <% breadcrumb :sitemap %>
-<section id="section_sitemap" class="row">
-  <h2 class="col-12 no-display-title"><%= t(:sitemap) %></h2>
-  <article class="col-12">
-    <h3><%= t(:main_menu) %></h3>
-    <ul>
-      <li><%= link_to t(:report, scope: [:activerecord, :models]), reports_path %></li>
-    </ul>
-  </article>
+<%# 메인 메뉴 구조(소개 / 프로그램 / 고객지원 / 서비스신청)를 카드로, 각 카드에 하위 페이지 목록 %>
+<section id="section_sitemap" class="sitemap">
+  <h2 class="no-display-title"><%= t(:sitemap) %></h2>
+  <p class="sitemap-lead"><%= t(:sitemap_lead) %></p>
+
+  <div class="sitemap-home">
+    <%= link_to localized_home_path, class: 'sitemap-home-link' do %>
+      <%= lucide_icon(:house, size: 20) %><span><%= t(:home) %></span>
+    <% end %>
+  </div>
+
+  <div class="sitemap-grid">
+    <article class="sitemap-card">
+      <h3><%= link_to intro_path do %><span class="sitemap-icon"><%= lucide_icon(:info, size: 20) %></span><%= t(:menu_intro) %><% end %></h3>
+      <ul class="sitemap-list">
+        <li><%= link_to t(:submenu_intro1), intro_path %></li>
+        <li><%= link_to t(:submenu_intro2), intro_service_path %></li>
+      </ul>
+    </article>
+
+    <article class="sitemap-card">
+      <h3><%= link_to programs_path do %><span class="sitemap-icon"><%= lucide_icon(:app_window, size: 20) %></span><%= t(:menu_program) %><% end %></h3>
+      <ul class="sitemap-list">
+        <% @programs.each do |program| %>
+          <li><%= link_to program.title, program_path(program) %></li>
+        <% end %>
+      </ul>
+    </article>
+
+    <article class="sitemap-card">
+      <h3><%= link_to faqs_path do %><span class="sitemap-icon"><%= lucide_icon(:life_buoy, size: 20) %></span><%= t(:menu_support) %><% end %></h3>
+      <ul class="sitemap-list">
+        <li>
+          <%= link_to t(:menu_faq), faqs_path %>
+          <% if @faq_categories.any? %>
+            <ul class="sitemap-sublist">
+              <% @faq_categories.each do |faq_category| %>
+                <li><%= link_to faq_category.title, faqs_path(faq_category_id: faq_category.id) %></li>
+              <% end %>
+            </ul>
+          <% end %>
+        </li>
+        <li><%= link_to t(:menu_contact), contacts_path %></li>
+        <li><%= link_to t(:menu_report), reports_path %></li>
+      </ul>
+    </article>
+
+    <article class="sitemap-card sitemap-card-cta">
+      <h3><%= link_to orders_path do %><span class="sitemap-icon"><%= lucide_icon(:receipt, size: 20) %></span><%= t(:menu_order) %><% end %></h3>
+      <ul class="sitemap-list">
+        <% @product_categories.each do |product_category| %>
+          <li>
+            <%= link_to product_category.title, orders_path(product_category: product_category) %>
+            <% products = product_category.products.select(&:enable) %>
+            <% if products.any? %>
+              <ul class="sitemap-sublist">
+                <% products.sort_by(&:id).each do |product| %>
+                  <li><%= link_to product.title, orders_path(product: product) %></li>
+                <% end %>
+              </ul>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    </article>
+  </div>
 </section>

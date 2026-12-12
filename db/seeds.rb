@@ -20,9 +20,9 @@ ProductCategory.create!(id: 2, title: '제대로웹 프로그램 수정, 커스�
 ProductCategory.create!(id: 3, title: '웹,앱 제작, 유지보수',product_category_content_attributes: {content: '새로운 웹 또는 앱 프로그램 제작, 기존에 가지고 있는 프로그램 유지보수'})
 ProductCategory.create!(id: 4, title: '서버관련',product_category_content_attributes: {content: '서버 설치,설정, 이전등의 작업'})
 
-Product.create!(id: 1, product_category_id: 1, title: '기본 제대로웹 프로그램 설치, 설정', price: 550000)
+Product.create!(id: 1, product_category_id: 1, title: '기본 제대로웹 프로그램 설치, 설정', price: 550000, use_program: true)
 
-Product.create!(id: 2, product_category_id: 2, title: '제대로웹 프로그램 맞춤 수정', price: 950000)
+Product.create!(id: 2, product_category_id: 2, title: '제대로웹 프로그램 맞춤 수정', price: 950000, use_program: true)
 
 Product.create!(id: 3, product_category_id: 3, title: '문제점개선', price: 300000)
 Product.create!(id: 4, product_category_id: 3, title: '속도개선', price: 300000)

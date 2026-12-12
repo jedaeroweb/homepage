@@ -146,6 +146,13 @@ zh-CN:
   program_link_github : "GitHub 仓库"
   program_link_download : "下载源代码 (ZIP)"
   program_overview : "程序介绍"
+  sitemap_lead : "一览正确网的所有页面。"
+  order_programs : "相关程序"
+  optional : "可选"
+  order_programs_selected : "已选 %{count} 个"
+  order_programs_help : "请选择与本次申请（安装、修改等）相关的程序。可多选，也可不选。"
+  product_use_program_hint : '开启后，此商品的服务申请表单会显示“相关程序”选择栏。'
+  order_request_content : "申请内容"
   dashboard_contacts: "咨询概要"
   stat_today_orders: "今日订单"
   stat_month_orders: "本月订单"
@@ -600,6 +607,7 @@ zh-CN:
         updated_at : '修改日期'
         created_at : '注册日期'
       product :
+        use_program : '相关程序选择'
         description : '说明'
         product_category_id: '产品分类'
         title : '标题'

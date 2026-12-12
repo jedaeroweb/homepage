@@ -7,7 +7,7 @@ class Admin::OrdersController < Admin::AdminController
     params[:per_page] = 10 unless params[:per_page].present?
 
     @order_count = Order.count
-    @orders = Order.with_amount.page(params[:page]).per(params[:per_page]).order('id desc')
+    @orders = Order.with_amount.includes(programs: :translations).page(params[:page]).per(params[:per_page]).order('id desc')
 
     respond_to do |format|
       format.html # index.html.erb

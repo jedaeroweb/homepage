@@ -146,6 +146,13 @@ en:
   program_link_github : "GitHub repository"
   program_link_download : "Download source (ZIP)"
   program_overview : "About this program"
+  sitemap_lead : "All pages of Jedaeroweb at a glance."
+  order_programs : "Related programs"
+  optional : "Optional"
+  order_programs_selected : "%{count} selected"
+  order_programs_help : "Choose the programs this request is about, such as installation or customization. You can choose several, or none."
+  product_use_program_hint : 'When on, the order form for this product shows the "Related programs" choice.'
+  order_request_content : "Request details"
   dashboard_contacts: "Inquiries"
   stat_today_orders: "Orders today"
   stat_month_orders: "Orders this month"
@@ -512,6 +519,7 @@ en:
         updated_at : 'Updated at'
         created_at : 'Created at'
       product :
+        use_program : 'Program selection'
         description : 'Description'
         product_category_id: 'Product category'
         title : 'Product name'

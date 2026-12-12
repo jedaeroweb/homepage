@@ -1,31 +1,78 @@
-<section id="show-order" class="col-12">
+<% amount = @order.amount %>
+<section id="show-order" class="col-12 admin-order-show">
   <div class="row">
     <%= render :partial => 'layouts/notice', :locals => {:notice => notice, :alert => alert } %>
   </div>
-  <div class="row">
-    <div class="col-12">
-      <article class="card">
-        <h3 class="card-header"><%=@order.title %></h3>
-        <div class="card-body">
-          <dl>
-            <dt><%= t(:title, scope: [:activerecord, :attributes, :product]) %></dt>
-            <dd><% @order.products.each do |product| %>
-                <%= product.title %><br>
-              <% end %></dd>
-            <dt><%= t(:created_at, scope: [:activerecord, :attributes, :order]) %></dt>
-            <dd><%= I18n.l @order.created_at.to_date, :format => :long %></dd>
-            <dt><%= t(:updated_at, scope: [:activerecord, :attributes, :order]) %></dt>
-            <dd><%= I18n.l @order.updated_at.to_date, :format => :long %></dd>
-          </dl>
-        </div>
-      </article>
+  <article class="card mb-3">
+    <h3 class="card-header h5 d-flex flex-wrap align-items-center gap-2">
+      <span><%= @order.title %></span>
+      <% if @order.paid? %>
+        <span class="badge text-bg-success"><%= t(:payment_paid) %></span>
+      <% else %>
+        <span class="badge text-bg-warning"><%= t(:payment_unpaid) %></span>
+      <% end %>
+    </h3>
+    <div class="card-body">
+      <dl class="row mb-0 admin-dl">
+        <dt class="col-sm-3"><%= t(:user_id, scope: [:activerecord, :attributes, :order]) %></dt>
+        <dd class="col-sm-9">
+          <% if @order.user %>
+            <%= link_to @order.user.name.presence || @order.user.email, admin_user_path(@order.user) %>
+            <span class="text-body-secondary">(<%= mail_to @order.user.email %>)</span>
+          <% end %>
+        </dd>
+
+        <dt class="col-sm-3"><%= t(:product, scope: [:activerecord, :models]) %></dt>
+        <dd class="col-sm-9">
+          <% if @order.orders_products.any? %>
+            <ul class="list-unstyled mb-0">
+              <% @order.orders_products.includes(:product).each do |orders_product| %>
+                <li><%= orders_product.product&.title %> <span class="text-body-secondary">· <%= won(orders_product.price) %></span></li>
+              <% end %>
+            </ul>
+          <% else %>
+            <span class="text-body-secondary"><%= t(:none) %></span>
+          <% end %>
+        </dd>
+
+        <%# 관련 프로그램은 비필수: 고른 경우에만 표시 %>
+        <% if @order.programs.any? %>
+          <dt class="col-sm-3"><%= t(:program, scope: [:activerecord, :models]) %></dt>
+          <dd class="col-sm-9">
+            <div class="d-flex flex-wrap gap-2">
+              <% @order.programs.order(:id).each do |program| %>
+                <%= link_to program.title, admin_program_path(program), class: 'badge rounded-pill text-bg-light border admin-program-pill' %>
+              <% end %>
+            </div>
+          </dd>
+        <% end %>
+
+        <dt class="col-sm-3"><%= t(:total_price, scope: [:activerecord, :attributes, :order]) %></dt>
+        <dd class="col-sm-9"><strong><%= won(amount) %></strong></dd>
+
+        <dt class="col-sm-3"><%= t(:payment, scope: [:activerecord, :attributes, :order]) %></dt>
+        <dd class="col-sm-9"><%= won(@order.payment) %></dd>
+
+        <dt class="col-sm-3"><%= t(:created_at, scope: [:activerecord, :attributes, :order]) %></dt>
+        <dd class="col-sm-9"><%= I18n.l @order.created_at.to_date, :format => :long %></dd>
+      </dl>
     </div>
-  </div>
-  <div class="row">
-    <div class="col-12 col-xl-6">
-      <%= link_to t(:link_list), admin_orders_path, class: 'btn btn-secondary' %>
+  </article>
+
+  <article class="card mb-3">
+    <h3 class="card-header h6 mb-0"><%= t(:order_request_content) %></h3>
+    <div class="card-body">
+      <% if @order.order_content&.content.present? %>
+        <%= simple_format(@order.order_content.content) %>
+      <% else %>
+        <span class="text-body-secondary"><%= t(:none) %></span>
+      <% end %>
     </div>
-    <div class="col-12 col-xl-6 text-right">
+  </article>
+
+  <div class="d-flex flex-wrap justify-content-between gap-2">
+    <%= link_to t(:link_list), admin_orders_path, class: 'btn btn-secondary' %>
+    <div class="d-flex gap-2">
       <%= link_to t(:edit), edit_admin_order_path(@order), class: 'btn btn-secondary' %>
       <%= link_to t(:delete), admin_order_path(@order), :method => :delete, :data => { :confirm => t(:delete_confirm) }, class: 'btn btn-danger' %>
     </div>

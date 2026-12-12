@@ -291,6 +291,59 @@ $footer-height: 120px;
 .program-item .program-shot {margin-top:1.5rem}
 .program-item .program-shot img {aspect-ratio:4/3;object-fit:cover;object-position:top}
 
+// 서비스신청 폼: 관련 프로그램 선택 (체크박스를 카드형 토글로)
+.order-programs > summary {list-style:none}
+.order-programs > summary::-webkit-details-marker {display:none}
+.order-programs-summary {display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.85rem 1.1rem;border:1px dashed var(--bs-border-color);border-radius:.75rem;background-color:var(--bs-secondary-bg);cursor:pointer;transition:border-color .15s}
+.order-programs-summary:hover, .order-programs-summary:focus-visible {border-color:var(--bs-link-color)}
+.order-programs-title {font-size:1.15rem;font-weight:600;color:var(--bs-emphasis-color)}
+.order-programs-optional {background-color:var(--bs-tertiary-bg);color:var(--bs-secondary-color);font-weight:500}
+.order-programs-count {color:var(--bs-link-color);font-weight:600;font-size:.95rem}
+.order-programs-caret {margin-left:auto;width:.6rem;height:.6rem;border-right:2px solid var(--bs-secondary-color);border-bottom:2px solid var(--bs-secondary-color);transform:rotate(45deg);transition:transform .15s}
+.order-programs[open] > .order-programs-summary {border-style:solid;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.order-programs[open] .order-programs-caret {transform:rotate(-135deg)}
+.order-programs > .card {border-top:0;border-top-left-radius:0;border-top-right-radius:0}
+.order-program-options {display:grid;gap:.75rem;grid-template-columns:1fr}
+@media (min-width: 768px) {.order-program-options {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width: 1200px) {.order-program-options {grid-template-columns:repeat(3,minmax(0,1fr))}}
+.order-program-option {position:relative;display:flex}
+.order-program-label {display:flex;gap:.75rem;align-items:flex-start;width:100%;padding:.85rem 1rem;border:1px solid var(--bs-border-color);border-radius:.75rem;background-color:var(--bs-body-bg);cursor:pointer;transition:border-color .15s,background-color .15s}
+.order-program-label:hover {border-color:var(--bs-link-color)}
+.order-program-check {flex:none;width:1.25rem;height:1.25rem;margin-top:.15rem;border:2px solid var(--bs-border-color);border-radius:.35rem;background:var(--bs-secondary-bg) center/.85rem no-repeat}
+.order-program-text {display:flex;flex-direction:column;gap:.2rem;min-width:0;word-break:keep-all}
+.order-program-text strong {color:var(--bs-emphasis-color);font-weight:600}
+.order-program-text small {color:var(--bs-secondary-color);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.btn-check:checked + .order-program-label {border-color:var(--bs-link-color);background-color:var(--bs-primary-bg-subtle)}
+.btn-check:checked + .order-program-label .order-program-check {border-color:var(--bs-link-color);background-color:var(--bs-link-color);background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M20 6 9 17l-5-5'/%3e%3c/svg%3e")}
+.btn-check:focus-visible + .order-program-label {outline:2px solid var(--bs-link-color);outline-offset:2px}
+
+// 사이트맵: 메인 메뉴별 카드 + 하위 페이지 목록
+.sitemap {padding-bottom:1.5rem}
+.sitemap-lead {margin:0 0 1.25rem;color:var(--bs-secondary-color)}
+.sitemap-home {margin-bottom:1.25rem}
+.sitemap-home-link {display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border:1px solid var(--bs-border-color);border-radius:2rem;background-color:var(--bs-secondary-bg);color:var(--bs-link-color);font-weight:bold;text-decoration:none}
+.sitemap-home-link:hover {color:var(--nav-active-color);border-color:var(--nav-active-color)}
+.sitemap-grid {display:grid;gap:1.25rem;grid-template-columns:1fr;align-items:start}
+@media (min-width: 768px) {.sitemap-grid {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width: 1200px) {.sitemap-grid {grid-template-columns:repeat(4,minmax(0,1fr))}}
+// 영어 메뉴 이름이 소문자로 저장돼 있어(intro, company …) 헤더처럼 첫 글자를 대문자로
+.sitemap-card h3, .sitemap-home-link {text-transform:capitalize}
+.sitemap-list > li > a {display:inline-block}
+.sitemap-list > li > a::first-letter {text-transform:uppercase}
+.sitemap-card {padding:1.25rem 1.5rem 1.5rem;background-color:var(--bs-secondary-bg);border:1px solid var(--bs-border-color);border-radius:1rem}
+.sitemap-card h3 {margin:0 0 1rem;padding-bottom:.85rem;border-bottom:1px solid var(--bs-border-color);font-size:1.2rem;font-weight:bold}
+.sitemap-card h3 a {display:flex;align-items:center;gap:.6rem;color:var(--bs-emphasis-color);text-decoration:none}
+.sitemap-card h3 a:hover {color:var(--nav-active-color)}
+.sitemap-icon {display:inline-flex;align-items:center;justify-content:center;width:2.25rem;height:2.25rem;flex:none;border-radius:.6rem;background-color:var(--bs-primary-bg-subtle);color:var(--bs-link-color)}
+.sitemap-card-cta .sitemap-icon {background-color:rgba(194,37,92,.12);color:$cta-bg}
+.sitemap-list, .sitemap-sublist {list-style:none;margin:0;padding:0}
+.sitemap-list > li {padding:.35rem 0;line-height:1.5;word-break:keep-all}
+.sitemap-list > li > a {color:var(--bs-link-color);text-decoration:none}
+.sitemap-list a:hover {color:var(--nav-active-color);text-decoration:underline}
+.sitemap-sublist {margin:.35rem 0 .15rem .25rem;padding-left:.85rem;border-left:2px solid var(--bs-border-color);font-size:.92rem}
+.sitemap-sublist li {padding:.2rem 0}
+.sitemap-sublist a {color:var(--bs-secondary-color);text-decoration:none}
+
 // 프로그램 상세: 제목·설명·링크(hero) → 브라우저 창 모양 스크린샷 → 소개 카드 → 목록으로
 .program-page {padding-bottom:1rem}
 .program-hero {padding:1rem 0 2rem;border-bottom:1px solid var(--bs-border-color)}

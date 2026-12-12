@@ -116,6 +116,13 @@ td.col-manage .btn + .btn {margin-left:.25rem}
 .text-right {text-align:right !important}
 .text-left {text-align:left !important}
 
+// 주문에 연결된 프로그램 표시
+.admin-order-programs {display:flex;flex-wrap:wrap;gap:.25rem;margin-top:.35rem}
+.admin-program-pill {font-weight:500;color:var(--bs-body-color) !important;background-color:var(--bs-tertiary-bg) !important;text-decoration:none}
+a.admin-program-pill:hover {color:var(--bs-link-color) !important}
+.admin-dl dt {font-weight:600;color:var(--bs-secondary-color)}
+.admin-dl dd {margin-bottom:.75rem}
+
 // 프로그램 스크린샷: 라이트용 이미지가 있으면 현재 테마에 맞는 쪽만 보인다 (programs/_picture, front.scss와 같은 규칙)
 .img-light {display:block}
 .img-dark {display:none}

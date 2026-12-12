@@ -13,6 +13,8 @@ class Order < ApplicationRecord
   has_many :accounts_orders, dependent: :destroy
   has_many :orders_products, dependent: :destroy
   has_many :products, :through => :orders_products
+  has_many :orders_programs, dependent: :destroy, inverse_of: :order
+  has_many :programs, :through => :orders_programs
   has_many :accounts, :through => :accounts_orders
   has_one :order_content, dependent: :destroy
 

@@ -12,7 +12,7 @@
         <colgroup>
           <col style="width:120px">
           <col>
-          <col style="width:100px">
+          <col style="width:140px">
           <col style="width:210px">
           <% if can?(:update, Order) || can?(:delete, Order) %>
             <col class="col-manage">
@@ -22,7 +22,7 @@
         <tr>
           <th class="text-center"><%= t(:enable,scope:[:activerecord,:attributes,:order]) %></th>
           <th><%= t(:title,scope:[:activerecord,:attributes,:order]) %></th>
-          <th><%= t(:total_price,scope:[:activerecord,:attributes,:order]) %></th>
+          <th class="text-right"><%= t(:total_price,scope:[:activerecord,:attributes,:order]) %></th>
           <th class="text-right"><%= t(:created_at,scope:[:activerecord,:attributes,:order]) %></th>
           <% if can?(:update, Order) || can?(:delete, Order) %>
             <th class="col-manage"><%= t(:manage) %></th>
@@ -42,8 +42,15 @@
               <td>
                 <% unless order.checked? %><span class="badge text-bg-danger me-1">N</span><% end %>
                 <%= link_to order.title, admin_order_path(order), class: ('fw-bold' unless order.checked?) %>
+                <% if order.programs.any? %>
+                  <div class="admin-order-programs">
+                    <% order.programs.each do |program| %>
+                      <span class="badge rounded-pill text-bg-light border admin-program-pill"><%= program.title %></span>
+                    <% end %>
+                  </div>
+                <% end %>
               </td>
-              <td><%= won(order.amount) %></td>
+              <td class="text-right"><%= won(order.amount) %></td>
               <td class="text-right"><%= I18n.l order.created_at.to_date, :format => :long %></td>
               <% if can?(:update, order) or can?(:delete, order) %>
                 <td class="col-manage">

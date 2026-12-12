@@ -96,6 +96,6 @@ class Admin::ProductsController < Admin::AdminController
 
   # Only allow a list of trusted parameters through.
   def product_params
-    params.require(:product).permit(:product_category_id, :title, :description, :price, :enable, product_content_attributes: [:id, :content])
+    params.require(:product).permit(:product_category_id, :title, :description, :price, :enable, :use_program, product_content_attributes: [:id, :content])
   end
 end

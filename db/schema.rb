@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_12_000003) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_13_000002) do
   create_table "accounts", force: :cascade do |t|
     t.integer "account_category_id", null: false
     t.integer "user_id"
@@ -212,6 +212,16 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_12_000003) do
     t.index ["product_id"], name: "index_orders_products_on_product_id"
   end
 
+  create_table "orders_programs", force: :cascade do |t|
+    t.integer "order_id", null: false
+    t.integer "program_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["order_id", "program_id"], name: "index_orders_programs_on_order_id_and_program_id", unique: true
+    t.index ["order_id"], name: "index_orders_programs_on_order_id"
+    t.index ["program_id"], name: "index_orders_programs_on_program_id"
+  end
+
   create_table "product_categories", force: :cascade do |t|
     t.string "title"
     t.integer "order_no", default: 0, null: false
@@ -297,6 +307,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_12_000003) do
     t.boolean "enable", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "use_program", default: false, null: false
     t.index ["product_category_id"], name: "index_products_on_product_category_id"
   end
 
@@ -514,4 +525,6 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_12_000003) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "orders_programs", "orders"
+  add_foreign_key "orders_programs", "programs"
 end

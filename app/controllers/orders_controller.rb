@@ -39,6 +39,8 @@ class OrdersController < ApplicationController
   def new
     @order = Order.new
     @order.build_order_content
+    # 프로그램 상세 등에서 ?program=ID 로 들어오면 미리 선택
+    @order.program_ids = selectable_programs.where(id: params[:program]).ids if params[:program].present? && @product.use_program?
   end
 
   # GET /orders/1/edit
@@ -53,6 +55,7 @@ class OrdersController < ApplicationController
       unless verify_turnstile
         @order = Order.new
         @order.build_order_content
+        @order.program_ids = selectable_programs.where(id: Array(params.dig(:order, :program_ids))).ids
         flash.now[:alert] = t(:robot_blocked)
         render :new, status: :unprocessable_entity and return
       end
@@ -61,6 +64,8 @@ class OrdersController < ApplicationController
     # 주문 자체 파라미터 추출(클라이언트가 보낸 user_id는 사용하지 않음)
     order_attrs = order_params.to_h.deep_symbolize_keys.except(:user_id)
     product_ids = order_attrs.delete(:product_ids)
+    # 선택한 프로그램: 공개(보임) 프로그램만, 빈 값/중복 제거
+    program_ids = selectable_programs.where(id: Array(order_attrs.delete(:program_ids)).reject(&:blank?)).ids
 
     ActiveRecord::Base.transaction do
       # 로그인한 경우: 폼의 name/email은 무시하고 현재 사용자에 연결
@@ -76,6 +81,7 @@ class OrdersController < ApplicationController
 
         if email.blank?
           @order = Order.new(order_attrs)
+          @order.program_ids = program_ids
           @order.errors.add(:base, t(:email_required))
           return render :new, status: :unprocessable_entity
         end
@@ -94,6 +100,7 @@ class OrdersController < ApplicationController
       # 4) 주문 생성 + user 연결
       @order = Order.new(order_attrs)
       @order.user = user
+      program_ids.each { |program_id| @order.orders_programs.build(program_id: program_id) }
 
       count = Array(product_ids).size
 
@@ -123,6 +130,7 @@ class OrdersController < ApplicationController
 
     rescue ActiveRecord::RecordInvalid => e
       @order ||= Order.new(order_attrs)
+      @order.build_order_content unless @order.order_content
       @order.errors.add(:base, e.record.errors.full_messages.to_sentence)
       render :new, status: :unprocessable_entity
     end
@@ -165,7 +173,7 @@ class OrdersController < ApplicationController
   def order_params
     # 주의: user_id는 서버에서만 설정합니다(스푸핑 방지).
     params.require(:order).permit(
-      :user_id, :transaction_date, :price, :discount, :payment, product_ids: [], order_content_attributes: [:id, :content]
+      :user_id, :transaction_date, :price, :discount, :payment, product_ids: [], program_ids: [], order_content_attributes: [:id, :content]
     )
   end
 
@@ -190,6 +198,12 @@ class OrdersController < ApplicationController
 
     category_id ? orders_url(product_category: category_id) : orders_url
   end
+
+  # 신청 폼에서 고를 수 있는 프로그램: 상품이 use_program 일 때만, 공개 중인 것만
+  def selectable_programs
+    @product&.use_program? ? Program.visible : Program.none
+  end
+  helper_method :selectable_programs
 
   def set_controller_name
     @controller_name = t(:menu_order)

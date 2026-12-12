@@ -40,6 +40,11 @@
         <%= form.check_box :enable, class: 'form-check-input' %>
         <%= form.label :enable, class: 'form-check-label' %>
       </div>
+      <div class="form-check form-switch mt-2">
+        <%= form.check_box :use_program, class: 'form-check-input' %>
+        <%= form.label :use_program, class: 'form-check-label' %>
+        <div class="form-text"><%= t(:product_use_program_hint) %></div>
+      </div>
     </div>
   </div>
   <%= form.submit :class => 'btn btn-primary btn-block btn-lg' %>

@@ -24,6 +24,42 @@
     </div>
   </div>
   </article>
+  <%# 관련 프로그램 칸은 상품의 use_program 이 켜진 경우에만 (관리자 > 상품에서 설정) %>
+  <% programs = @product&.use_program? ? selectable_programs.order(:id).includes(:translations) : Program.none %>
+  <% if programs.any? %>
+  <%# 비필수: 기본은 접힌 상태, 미리 선택된 게 있을 때(?program=, 저장 실패 후 다시 열림)만 펼쳐서 보여준다 %>
+  <% selected_count = (order.program_ids & programs.map(&:id)).size %>
+  <details class="order-programs mt-3"<%= ' open' if selected_count.positive? %>>
+    <summary class="order-programs-summary">
+      <span class="order-programs-title"><%= t(:order_programs) %></span>
+      <span class="badge rounded-pill order-programs-optional"><%= t(:optional) %></span>
+      <span class="order-programs-count" data-order-programs-count><%= t(:order_programs_selected, count: selected_count) if selected_count.positive? %></span>
+      <span class="order-programs-caret" aria-hidden="true"></span>
+    </summary>
+    <div class="card">
+      <div class="card-body">
+        <p class="form-text mt-0 mb-3"><%= t(:order_programs_help) %></p>
+        <%# 아무것도 고르지 않아도 program_ids가 넘어가도록 빈 값 %>
+        <%= hidden_field_tag 'order[program_ids][]', '', id: nil %>
+        <div class="order-program-options">
+          <% programs.each do |program| %>
+            <% field_id = "order_program_#{program.id}" %>
+            <div class="order-program-option">
+              <%= check_box_tag 'order[program_ids][]', program.id, order.program_ids.include?(program.id), id: field_id, class: 'btn-check', autocomplete: 'off' %>
+              <label class="order-program-label" for="<%= field_id %>">
+                <span class="order-program-check" aria-hidden="true"></span>
+                <span class="order-program-text">
+                  <strong><%= program.title %></strong>
+                  <% if program.description.present? %><small><%= strip_tags(program.description) %></small><% end %>
+                </span>
+              </label>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </details>
+  <% end %>
   <article class="mt-3">
   <h2><%= t(:order_info) %></h2>
   <div class="card">
@@ -89,6 +125,19 @@
     <%= f.submit t(:save), id: "submit-btn", class: "btn btn-lg btn-primary", disabled: disabled %>
   </div>
 <% end %>
+<script>
+  // 관련 프로그램 선택 개수를 접힌 제목 옆에 표시
+  (function () {
+    const box = document.querySelector('details.order-programs');
+    if (!box) return;
+    const label = box.querySelector('[data-order-programs-count]');
+    const texts = <%= raw({ one: t(:order_programs_selected, count: 1), other: t(:order_programs_selected, count: 99) }.to_json) %>;
+    box.addEventListener('change', function () {
+      const n = box.querySelectorAll('input.btn-check:checked').length;
+      label.textContent = n ? (n === 1 ? texts.one : texts.other.replace('99', n)) : '';
+    });
+  })();
+</script>
 <% if Rails.env.production? %>
   <script>
       window.turnstileLoaded = function () {

@@ -150,6 +150,13 @@ ja:
   program_link_github : "GitHubリポジトリ"
   program_link_download : "ソースをダウンロード (ZIP)"
   program_overview : "プログラム紹介"
+  sitemap_lead : "Jedaerowebのすべてのページを一覧で確認できます。"
+  order_programs : "関連プログラム"
+  optional : "任意"
+  order_programs_selected : "%{count}件選択"
+  order_programs_help : "インストールや修正など、ご依頼に関係するプログラムを選んでください。複数選択でき、選ばなくてもかまいません。"
+  product_use_program_hint : 'オンにすると、この商品の申込フォームに「関連プログラム」の選択欄が表示されます。'
+  order_request_content : "ご依頼内容"
   dashboard_contacts: "お問い合わせの概要"
   stat_today_orders: "今日の注文"
   stat_month_orders: "今月の注文"
@@ -492,6 +499,7 @@ ja:
         updated_at : '更新日時'
         created_at : '作成日時'
       product :
+        use_program : '関連プログラム選択'
         description : '説明'
         product_category_id: '商品分類'
         title : '商品名'
