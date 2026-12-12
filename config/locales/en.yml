@@ -142,6 +142,7 @@ en:
   there_are_n_accounts: "There are <strong class=\"mark\">%{count}</strong> settlements"
   there_are_n_orders: "There are <strong class=\"mark\">%{count}</strong> orders"
   there_are_n_products : "There are <strong class=\"mark\">%{count}</strong> products"
+  there_are_n_programs : "There are <strong class=\"mark\">%{count}</strong> programs"
   there_are_n_product_categories : "There are <strong class=\"mark\">%{count}</strong> product categories"
   there_are_n_points : "There are <strong class=\"mark\">%{count}</strong> points"
   there_are_n_users : "There are <strong class=\"mark\">%{count}</strong> users"
@@ -387,6 +388,8 @@ en:
       operator : 'Operator'
       notice : 'Notice'
       program : 'Program'
+      program_picture : 'Screenshot'
+      program_link : 'Link'
       report : 'Error report'
       faq_category : 'FAQ category'
       faq : 'FAQ'
@@ -451,6 +454,20 @@ en:
         picture : 'Image'
       program :
         title : 'Title'
+        description : 'Description'
+        enable : 'Visible'
+        created_at : 'Created at'
+        updated_at : 'Updated at'
+      program_content :
+        content : 'Content'
+      program_picture :
+        picture : 'Image (dark/default)'
+        light_picture : 'Image (light)'
+        caption : 'Caption'
+      program_link :
+        program_link_category_id : 'Type'
+        title : 'Title'
+        link : 'URL'
       faq_category :
         title : 'Title'
         order_no : 'Order'

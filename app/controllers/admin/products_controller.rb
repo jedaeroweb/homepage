@@ -1,14 +1,13 @@
 class Admin::ProductsController < Admin::AdminController
-  before_action :set_product, only: [:show, :edit, :update, :destroy]
+  include AdminEnableToggle
+  before_action :set_product, only: [:show, :edit, :update, :destroy, :toggle_enable]
 
   # GET /Products
   # GET /Products.json
   def index
     params[:per_page] = 10 unless params[:per_page].present?
 
-    category_condition = {enable: true}
-
-    @product_categories = ProductCategory.where(category_condition)
+    @product_categories = ProductCategory.order(:id)
 
     if params[:category].present?
       @product_category = ProductCategory.find(params[:category])

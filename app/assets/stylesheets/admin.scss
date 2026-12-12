@@ -223,6 +223,10 @@ h1, .h1, h2, .h2, h3, .h3 {
 }
 
 #main-menu .nav-item {width:100%}
+// 미확인 주문/상담 수: 아이콘 오른쪽 위에 겹쳐 표시 (좁은 사이드바에서도 보이게)
+#main-menu .nav-link {position:relative}
+#main-menu .admin-menu-badge {position:absolute;top:4px;left:36px;font-size:.6em;line-height:1;padding:.3em .5em;box-shadow:0 0 0 2px #333}
+#main-menu li.active .admin-menu-badge {box-shadow:0 0 0 2px #eee}
 #main-menu li.active a {background:#eee}
 #main-menu .active>.nav-link {color:#333}
 .hidden-title {text-indent: -9999px}

@@ -142,6 +142,7 @@ zh-CN:
   there_are_n_accounts : "共有 <strong class=\"mark\">%{count}条</strong> 结算记录"
   there_are_n_orders : "共有 <strong class=\"mark\">%{count}条</strong> 订单"
   there_are_n_products : "共有 <strong class=\"mark\">%{count}个</strong> 产品"
+  there_are_n_programs : "共有 <strong class=\"mark\">%{count}个</strong> 程序"
   there_are_n_product_categories : "共有 <strong class=\"mark\">%{count}个</strong> 产品分类"
   there_are_n_points : "共有 <strong class=\"mark\">%{count}条</strong> 积分"
   there_are_n_users : "共有 <strong class=\"mark\">%{count}名</strong> 用户"
@@ -472,6 +473,8 @@ zh-CN:
       operator : '管理者'
       notice : '公告'
       program : '程序'
+      program_picture : '截图'
+      program_link : '链接'
       report : '错误报告'
       faq_category : 'FAQ分类'
       faq : 'FAQ'
@@ -538,6 +541,20 @@ zh-CN:
         picture : '图片'
       program :
         title : '标题'
+        description : '说明'
+        enable : '显示'
+        created_at : '创建日期'
+        updated_at : '修改日期'
+      program_content :
+        content : '内容'
+      program_picture :
+        picture : '图片(深色/默认)'
+        light_picture : '图片(浅色)'
+        caption : '说明'
+      program_link :
+        program_link_category_id : '类型'
+        title : '标题'
+        link : '网址'
       faq_category :
         title : '标题'
         order_no : '顺序'

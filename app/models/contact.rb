@@ -1,4 +1,5 @@
 class Contact < ApplicationRecord
+  include AdminCheckable
   validates_presence_of :title, :email, :name
   validates :contact_content, :presence => true
   belongs_to :user, counter_cache: true

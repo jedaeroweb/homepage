@@ -6,12 +6,11 @@ class OrdersController < ApplicationController
   # GET /orders
   # GET /orders.json
   def index
-    condition={enable: true}
     @meta_url = orders_canonical_url
 
+    # 숨김 상품/분류는 목록에서 빠지고, 직접 주소로 들어오면 404
     if params[:product].present?
-      condition[:id]=params[:product]
-      @product = Product.where(condition).first
+      @product = Product.visible.find(params[:product])
       if @product
         @title = @product.title
         @meta_description = ActionController::Base.helpers.strip_tags(@product.product_content&.content.to_s).presence
@@ -19,15 +18,14 @@ class OrdersController < ApplicationController
       end
     else
       if params[:product_category].present?
-        condition[:product_category_id]=params[:product_category]
-        @products = Product.where(condition)
-        category = ProductCategory.find_by(id: params[:product_category])
+        category = ProductCategory.visible.find(params[:product_category])
+        @products = category.products.where(enable: true)
         if category
           @title = category.title
           @meta_description = ActionController::Base.helpers.strip_tags(category.product_category_content&.content.to_s).presence
         end
       else
-        @product_categories = ProductCategory.where(condition)
+        @product_categories = ProductCategory.visible
       end
     end
   end
@@ -108,7 +106,7 @@ class OrdersController < ApplicationController
 
 
       Array(product_ids).each do |pid|
-        product = Product.find(pid)
+        product = Product.visible.find(pid)
 
         @order.orders_products.build(
           product: product,
@@ -176,9 +174,9 @@ class OrdersController < ApplicationController
       params[:product].presence ||
       Array(params.dig(:order, :product_ids)).first
 
-    @product = Product.find(product_id)
+    @product = Product.visible.find(product_id)
   rescue ActiveRecord::RecordNotFound, ArgumentError
-    redirect_to products_path, alert: t(:product_not_found)
+    redirect_to orders_path, alert: t(:product_not_found)
   end
 
   # 상품 단건 페이지는 해당 카테고리 페이지를 canonical로 지정

@@ -18,6 +18,7 @@ class Admin::OrdersController < Admin::AdminController
   # GET /orders/1
   # GET /orders/1.json
   def show
+    @order.mark_checked!
   end
 
   # GET /orders/complete

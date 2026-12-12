@@ -32,18 +32,7 @@
       <% @product_categories.each_with_index do |product_category, index| %>
         <tr>
           <td>
-            <div class="form-check form-switch">
-              <input
-                class="form-check-input"
-                type="checkbox"
-                id="notice_display<%= index %>"
-                value="<%= product_category.id %>"
-                <% if product_category.enable %> checked <% end %>
-              >
-              <label class="form-check-label" for="notice_display<%= index %>">
-                <% if product_category.enable %> <%= t(:display) %> <% else %> <%= t(:hidden) %> <% end %>
-              </label>
-            </div>
+            <%= render 'admin/shared/enable_switch', record: product_category, url: toggle_enable_admin_product_category_path(product_category) %>
           </td>
           <td><%= link_to product_category.title, admin_product_category_path(product_category) %></td>
           <td class="text-right">

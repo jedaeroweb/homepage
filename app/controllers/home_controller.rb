@@ -10,7 +10,7 @@ class HomeController < ApplicationController
 
   def feed
     @programs = Program.where(:enable=>true).order(id: :desc).limit(50)
-    @products = Product.where(:enable=>true).order(id: :desc).limit(50)
+    @products = Product.visible.order(id: :desc).limit(50)
     respond_to do |format|
       format.rss { render :layout => false }
     end

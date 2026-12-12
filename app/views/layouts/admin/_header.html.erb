@@ -9,10 +9,10 @@
     <% if ['admin/products','admin/product_categories'].include?(params[:controller]) %>
       <%= render 'admin/products/nav' %>
     <% end %>
-    <% if ['admin/orders','admin/payments'].include?(params[:controller]) %>
+    <% if ['admin/orders','admin/payments','admin/contacts'].include?(params[:controller]) %>
       <%= render 'admin/orders/nav' %>
     <% end %>
-    <% if ['admin/notices','admin/contacts','admin/questions','admin/answers','admin/faq_categories','admin/faqs','admin/reviews','admin/reservations'].include?(params[:controller]) %>
+    <% if ['admin/notices','admin/questions','admin/answers','admin/faq_categories','admin/faqs','admin/reviews','admin/reservations'].include?(params[:controller]) %>
       <%= render 'admin/notices/nav' %>
     <% end %>
     <% if ['admin/slides','admin/settings'].include?(params[:controller]) %>

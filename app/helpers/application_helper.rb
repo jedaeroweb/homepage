@@ -27,6 +27,21 @@ module ApplicationHelper
     url_for(request.query_parameters.symbolize_keys.except(:locale).merge(locale: code, only_path: true))
   end
 
+  # 관리자 메뉴 배지: 아직 확인 안 한 주문/상담 수 (상담은 관리자 목록에 나오는 것만)
+  def admin_unchecked_counts
+    @admin_unchecked_counts ||= begin
+      orders = Order.unchecked.count
+      contacts = Contact.where(enable: true).unchecked.count
+      { orders: orders, contacts: contacts, total: orders + contacts }
+    end
+  end
+
+  def admin_count_badge(count, **options)
+    return if count.to_i.zero?
+    tag.span(count > 99 ? '99+' : count, class: "badge rounded-pill text-bg-danger #{options[:class]}".strip,
+             title: options[:title])
+  end
+
   def flag_icon(lang)
     tag.span(class: "flag-icon flag-#{lang[:code]}", 'aria-hidden': true)
   end

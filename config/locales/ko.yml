@@ -147,6 +147,7 @@ ko:
   not_insert : '미입력'
   there_are_n_orders: "주문이 <strong class=\"mark\">%{count}개</strong> 있습니다"
   there_are_n_products : "상품이 <strong class=\"mark\">%{count}개</strong> 있습니다"
+  there_are_n_programs : "프로그램이 <strong class=\"mark\">%{count}개</strong> 있습니다"
   there_are_n_product_categories : "상품분류가 <strong class=\"mark\">%{count}개</strong> 있습니다"
   there_are_n_points : "포인트가 <strong class=\"mark\">%{count}개</strong> 있습니다"
   there_are_n_users : "사용자가 <strong class=\"mark\">%{count}명</strong> 있습니다"
@@ -393,6 +394,8 @@ ko:
       operator : '관리자'
       notice : '공지사항'
       program : '프로그램'
+      program_picture : '스크린샷'
+      program_link : '링크'
       report : '오류보고'
       faq_category : 'FAQ 분류'
       faq : 'FAQ'
@@ -437,6 +440,20 @@ ko:
         picture : '이미지'
       program :
         title : '제목'
+        description : '설명'
+        enable : '보임'
+        created_at : '작성일'
+        updated_at : '수정일'
+      program_content :
+        content : '내용'
+      program_picture :
+        picture : '이미지(다크/기본)'
+        light_picture : '이미지(라이트)'
+        caption : '설명'
+      program_link :
+        program_link_category_id : '종류'
+        title : '제목'
+        link : '주소'
       faq_category :
         title : '제목'
         order_no : '순서'

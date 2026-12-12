@@ -60,18 +60,7 @@
       <% @products.each_with_index do |product, index| %>
         <tr>
           <td>
-            <div class="form-check form-switch">
-              <input
-                class="form-check-input"
-                type="checkbox"
-                id="notice_display<%= index %>"
-                value="<%= product.id %>"
-                <% if product.enable %> checked <% end %>
-              >
-              <label class="form-check-label" for="notice_display<%= index %>">
-                <% if product.enable %> <%= t(:display) %> <% else %> <%= t(:hidden) %> <% end %>
-              </label>
-            </div>
+            <%= render 'admin/shared/enable_switch', record: product, url: toggle_enable_admin_product_path(product) %>
           </td>
           <td><%= link_to product.title, admin_product_path(product) %></td>
           <td><%=product.product_category.title %></td>

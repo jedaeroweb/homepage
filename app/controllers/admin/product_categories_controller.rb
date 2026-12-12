@@ -1,5 +1,6 @@
 class Admin::ProductCategoriesController < Admin::AdminController
-  before_action :set_product_category, only: [:show, :edit, :update, :destroy]
+  include AdminEnableToggle
+  before_action :set_product_category, only: [:show, :edit, :update, :destroy, :toggle_enable]
 
   # GET /product_categories
   # GET /product_categories.json

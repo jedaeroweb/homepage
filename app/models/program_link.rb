@@ -1,7 +1,7 @@
 class ProgramLink< ActiveRecord::Base
   translates :title
-  validates_presence_of :program_id, :program_link_category_id
-  validates :program_id, :numericality => { :only_integer => true }
+  # program_id 대신 program을 검사해야 프로그램과 함께 새로 만들 때(nested) 통과한다
+  validates_presence_of :program, :program_link_category_id
   belongs_to :program_link_category
-  belongs_to :program
+  belongs_to :program, inverse_of: :program_links
 end

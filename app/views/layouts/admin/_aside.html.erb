@@ -11,10 +11,19 @@
         <% end %>
       </li>
       <li class="nav-item
-            <% if ['admin/orders'].include?(params[:controller]) %> active
+            <% if ['admin/programs'].include?(params[:controller]) %> active
+            <% end %>">
+        <%= link_to admin_programs_path, :class => "nav-link" do %>
+          <i class="material-icons">apps</i><span><%= t(:program, scope: [:activerecord, :models]) %></span>
+        <% end %>
+      </li>
+      <li class="nav-item
+            <% if ['admin/orders','admin/contacts'].include?(params[:controller]) %> active
             <% end %>">
         <%= link_to admin_orders_path, :class => "nav-link" do %>
           <i class="material-icons">shopping_cart</i><span><%= t(:order, scope: [:activerecord, :models]) %></span>
+          <%= admin_count_badge(admin_unchecked_counts[:total], class: 'admin-menu-badge',
+                                title: "#{t(:order, scope: [:activerecord, :models])} #{admin_unchecked_counts[:orders]} · #{t(:contact, scope: [:activerecord, :models])} #{admin_unchecked_counts[:contacts]}") %>
         <% end %>
       </li>
       <li class="nav-item
@@ -26,7 +35,7 @@
       </li>
 
       <li class="nav-item
-            <% if ['admin/notices','admin/faq_categories','admin/contacts','admin/faqs','admin/reviews','admin/reservations','admin/questions','admin/answers'].include?(params[:controller]) %> active
+            <% if ['admin/notices','admin/faq_categories','admin/faqs','admin/reviews','admin/reservations','admin/questions','admin/answers'].include?(params[:controller]) %> active
             <% end %>">
         <%= link_to admin_notices_path, :class => "nav-link" do %>
           <i class="material-icons">people</i><span><%= t(:menu_community) %></span>

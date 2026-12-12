@@ -6,12 +6,25 @@
       a_class += ' active'
     end
 
+    if params[:controller] == 'admin/contacts'
+      b_class += ' active'
+    end
+
 
   %>
   <div class="col-12">
     <nav class="sub-nav">
       <ul class="nav nav-pills">
-        <li class="nav-item"><%= link_to t(:order, scope: [:activerecord, :models]), admin_orders_path, { :class => a_class } %></li>
+        <li class="nav-item">
+          <%= link_to admin_orders_path, :class => a_class do %>
+            <%= t(:order, scope: [:activerecord, :models]) %> <%= admin_count_badge(admin_unchecked_counts[:orders]) %>
+          <% end %>
+        </li>
+        <li class="nav-item">
+          <%= link_to admin_contacts_path, :class => b_class do %>
+            <%= t(:contact, scope: [:activerecord, :models]) %> <%= admin_count_badge(admin_unchecked_counts[:contacts]) %>
+          <% end %>
+        </li>
       </ul>
     </nav>
   </div>

@@ -1,0 +1,61 @@
+<section id="show-program" class="col-12">
+  <div class="row">
+    <div class="col-12">
+      <article class="card mb-4">
+        <h3 class="card-header"><%= @program.title %></h3>
+        <div class="card-body">
+          <dl class="row">
+            <dt class="col-sm-2"><%= t(:description, scope: [:activerecord, :attributes, :program]) %></dt>
+            <dd class="col-sm-10"><%= @program.description %></dd>
+            <dt class="col-sm-2"><%= t(:enable, scope: [:activerecord, :attributes, :program]) %></dt>
+            <dd class="col-sm-10"><%= @program.enable ? t(:display) : t(:hidden) %></dd>
+            <dt class="col-sm-2"><%= t(:program_link, scope: [:activerecord, :models]) %></dt>
+            <dd class="col-sm-10">
+              <% if @program.program_links.any? %>
+                <ul class="list-unstyled mb-0">
+                  <% @program.program_links.includes(:program_link_category).order(:program_link_category_id, :id).each do |link| %>
+                    <li>
+                      <span class="badge text-bg-secondary"><%= link.program_link_category&.title %></span>
+                      <%= link_to link.title.to_s.strip.presence || link.link, link.link, target: '_blank', rel: 'noopener' %>
+                    </li>
+                  <% end %>
+                </ul>
+              <% else %>
+                -
+              <% end %>
+            </dd>
+            <dt class="col-sm-2"><%= t(:created_at, scope: [:activerecord, :attributes, :program]) %></dt>
+            <dd class="col-sm-10"><%= I18n.l @program.created_at.to_date, :format => :long %></dd>
+            <dt class="col-sm-2"><%= t(:updated_at, scope: [:activerecord, :attributes, :program]) %></dt>
+            <dd class="col-sm-10"><%= I18n.l @program.updated_at.to_date, :format => :long %></dd>
+          </dl>
+          <% if @program.program_content.present? %>
+            <hr>
+            <%= simple_format(@program.program_content.content.to_s.strip, {}, sanitize: false) %>
+          <% end %>
+          <% if @program.program_pictures.any? %>
+            <hr>
+            <div class="row g-3">
+              <% @program.program_pictures.each do |program_picture| %>
+                <div class="col-6 col-lg-3">
+                  <%= image_tag program_picture.picture.medium_thumb.url, class: 'img-fluid', alt: program_picture.caption.to_s %>
+                  <% if program_picture.caption.present? %><div class="small text-muted"><%= program_picture.caption %></div><% end %>
+                </div>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      </article>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-12 col-xl-6">
+      <%= link_to t(:link_list), admin_programs_path, class: 'btn btn-secondary' %>
+      <%= link_to t(:menu_program), program_path(@program), class: 'btn btn-outline-secondary', target: '_blank', rel: 'noopener' %>
+    </div>
+    <div class="col-12 col-xl-6 text-end">
+      <%= link_to t(:edit), edit_admin_program_path(@program), class: 'btn btn-secondary' %>
+      <%= link_to t(:delete), admin_program_path(@program), :method => :delete, :data => { :confirm => t(:delete_confirm) }, class: 'btn btn-danger' %>
+    </div>
+  </div>
+</section>

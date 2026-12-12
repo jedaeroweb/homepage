@@ -8,9 +8,7 @@ class IntroController < ApplicationController
     @controller_name = t(:submenu_intro2)
     @title = t(:submenu_intro2)
 
-    condition={enable: true}
-
-    @product_categories = ProductCategory.where(condition)
+    @product_categories = ProductCategory.visible
   end
 
   def program

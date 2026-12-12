@@ -146,6 +146,7 @@ ja:
   not_insert : '未入力'
   there_are_n_orders: "注文が<strong class=\"mark\">%{count}件</strong>あります"
   there_are_n_products : "商品が<strong class=\"mark\">%{count}件</strong>あります"
+  there_are_n_programs : "プログラムが<strong class=\"mark\">%{count}件</strong>あります"
   there_are_n_product_categories : "商品分類が<strong class=\"mark\">%{count}件</strong>あります"
   there_are_n_points : "ポイントが<strong class=\"mark\">%{count}件</strong>あります"
   there_are_n_users : "ユーザーが<strong class=\"mark\">%{count}人</strong>います"
@@ -391,6 +392,8 @@ ja:
       operator : '管理者'
       notice : 'お知らせ'
       program : 'プログラム'
+      program_picture : 'スクリーンショット'
+      program_link : 'リンク'
       report : 'エラー報告'
       faq_category : 'FAQ分類'
       faq : 'FAQ'
@@ -435,6 +438,20 @@ ja:
         picture : '画像'
       program :
         title : 'タイトル'
+        description : '説明'
+        enable : '表示'
+        created_at : '作成日'
+        updated_at : '更新日'
+      program_content :
+        content : '内容'
+      program_picture :
+        picture : '画像(ダーク/基本)'
+        light_picture : '画像(ライト)'
+        caption : '説明'
+      program_link :
+        program_link_category_id : '種類'
+        title : 'タイトル'
+        link : 'URL'
       faq_category :
         title : 'タイトル'
         order_no : '順序'

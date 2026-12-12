@@ -54,8 +54,15 @@ Rails.application.routes.draw do
 
     resources :contacts
     resources :users
-    resources :product_categories
-    resources :products
+    resources :product_categories do
+      patch :toggle_enable, on: :member
+    end
+    resources :products do
+      patch :toggle_enable, on: :member
+    end
+    resources :programs do
+      patch :toggle_enable, on: :member
+    end
     resources :orders
     resources :notices
     resources :faq_categories

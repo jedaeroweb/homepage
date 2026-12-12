@@ -1,0 +1,109 @@
+<%= form_with(model: [:admin, program], local: true, multipart: true) do |form| %>
+  <% if program.errors.any? %>
+    <div id="error_explanation" class="alert alert-danger">
+      <h2><%= pluralize(program.errors.count, "개의 문제") %>로 진행할 수 없습니다.</h2>
+      <ul>
+        <% program.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <div class="mb-3">
+        <%= form.label :title, class: 'form-label' %>
+        <%= form.text_field :title, :class => 'form-control', :required => 'required', :maxlength => 60 %>
+      </div>
+      <div class="mb-3">
+        <%= form.label :description, class: 'form-label' %>
+        <%= form.text_area :description, :class => 'form-control', :rows => 3, :maxlength => 200 %>
+      </div>
+      <%= form.fields_for :program_content do |c| %>
+        <div class="mb-3">
+          <%= c.label :content, class: 'form-label' %>
+          <%= c.text_area :content, :class => 'form-control', :rows => 10 %>
+        </div>
+      <% end %>
+      <div class="form-check form-switch">
+        <%= form.check_box :enable, class: 'form-check-input' %>
+        <%= form.label :enable, class: 'form-check-label' %>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <h3 class="card-header h5"><%= t(:program_picture, scope: [:activerecord, :models]) %></h3>
+    <div class="card-body">
+      <%= form.fields_for :program_pictures do |p| %>
+        <div class="row g-3 align-items-end border-bottom pb-3 mb-3">
+          <% if p.object.persisted? %>
+            <div class="col-12 col-md-2">
+              <%= image_tag p.object.picture.small_thumb.url, class: 'img-fluid', alt: '' %>
+            </div>
+          <% end %>
+          <div class="col-12 col-md">
+            <%= p.label :picture, class: 'form-label' %>
+            <%= p.file_field :picture, class: 'form-control', accept: 'image/*' %>
+          </div>
+          <div class="col-12 col-md">
+            <%= p.label :light_picture, class: 'form-label' %>
+            <% if p.object.light_picture? %>
+              <%= image_tag p.object.light_picture.small_thumb.url, class: 'img-fluid d-block mb-1', style: 'max-height:60px', alt: '' %>
+            <% end %>
+            <%= p.file_field :light_picture, class: 'form-control', accept: 'image/*' %>
+          </div>
+          <div class="col-12 col-md">
+            <%= p.label :caption, class: 'form-label' %>
+            <%= p.text_field :caption, class: 'form-control', maxlength: 60 %>
+          </div>
+          <% if p.object.persisted? %>
+            <div class="col-auto">
+              <div class="form-check">
+                <%= p.check_box :_destroy, class: 'form-check-input' %>
+                <%= p.label :_destroy, t(:delete), class: 'form-check-label' %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <h3 class="card-header h5"><%= t(:program_link, scope: [:activerecord, :models]) %></h3>
+    <div class="card-body">
+      <%= form.fields_for :program_links do |l| %>
+        <div class="row g-3 align-items-end border-bottom pb-3 mb-3">
+          <div class="col-12 col-md-2">
+            <%= l.label :program_link_category_id, class: 'form-label' %>
+            <%= l.collection_select :program_link_category_id, ProgramLinkCategory.where(enable: true).order(:id), :id, :title, {}, class: 'form-select' %>
+          </div>
+          <div class="col-12 col-md-3">
+            <%= l.label :title, class: 'form-label' %>
+            <%= l.text_field :title, class: 'form-control', maxlength: 60 %>
+          </div>
+          <div class="col-12 col-md">
+            <%= l.label :link, class: 'form-label' %>
+            <%= l.url_field :link, class: 'form-control', maxlength: 200 %>
+          </div>
+          <% if l.object.persisted? %>
+            <div class="col-auto">
+              <div class="form-check">
+                <%= l.check_box :_destroy, class: 'form-check-input' %>
+                <%= l.label :_destroy, t(:delete), class: 'form-check-label' %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+      <p class="text-muted small mb-0">링크를 더 넣으려면 저장한 뒤 수정 화면에서 한 줄씩 추가하세요.</p>
+    </div>
+  </div>
+
+  <div class="d-flex gap-2">
+    <%= link_to t(:link_list), admin_programs_path, class: 'btn btn-secondary' %>
+    <%= form.submit :class => "btn btn-primary flex-grow-1" %>
+  </div>
+<% end %>

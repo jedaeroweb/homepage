@@ -20,6 +20,7 @@ class Admin::ContactsController < Admin::AdminController
   # GET /Products/1
   # GET /Products/1.json
   def show
+    @contact.mark_checked!
   end
 
   # GET /contacts/new

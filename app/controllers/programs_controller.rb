@@ -3,7 +3,7 @@ class ProgramsController < ApplicationController
   def index
     @controller_name = t(:menu_program)
 
-    @programs = Program.includes(:program_links, :program_pictures)
+    @programs = Program.visible.includes(:program_links, :program_pictures)
   end
 
   def show
@@ -15,6 +15,6 @@ class ProgramsController < ApplicationController
   private
   # Use callbacks to share common setup or constraints between actions.
   def set_program
-    @program = Program.find(params[:id])
+    @program = Program.visible.find(params[:id])
   end
 end

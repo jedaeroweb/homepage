@@ -1,4 +1,5 @@
 class Order < ApplicationRecord
+  include AdminCheckable
   after_initialize :default_values
 
   validates_presence_of :user_id,:price,:discount,:payment

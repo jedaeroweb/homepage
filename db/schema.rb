@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_12_000002) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_12_000003) do
   create_table "accounts", force: :cascade do |t|
     t.integer "account_category_id", null: false
     t.integer "user_id"
@@ -133,6 +133,8 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_12_000002) do
     t.boolean "enable", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "checked_at"
+    t.index ["checked_at"], name: "index_contacts_on_checked_at"
   end
 
   create_table "faq_categories", force: :cascade do |t|
@@ -194,6 +196,8 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_12_000002) do
     t.boolean "enable", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "checked_at"
+    t.index ["checked_at"], name: "index_orders_on_checked_at"
     t.index ["user_id"], name: "index_orders_on_user_id"
   end
 
