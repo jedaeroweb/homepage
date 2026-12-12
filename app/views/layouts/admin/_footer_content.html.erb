@@ -1,0 +1,18 @@
+<%# 관리자 푸터 내용: 메인 사이트 푸터(layouts/_footer)와 같은 모양, 가운데 container %>
+<div class="container site-footer-inner">
+  <div class="site-footer-controls">
+    <button type="button" class="footer-theme-toggle" data-theme-toggle
+            aria-label="<%= t('footer.theme_toggle') %>" title="<%= t('footer.theme_toggle') %>">
+      <%= lucide_icon(:moon, size: 20, css: 'theme-icon-moon') %>
+      <%= lucide_icon(:sun, size: 20, css: 'theme-icon-sun') %>
+    </button>
+    <%= render 'layouts/language_selector' %>
+  </div>
+  <div class="site-footer-info">
+    <address>
+      <%= link_to t(:service_name), t(:site_full_url), class: 'site-footer-brand', target: '_blank', rel: 'noopener' %>
+      <span class="sep" aria-hidden="true">|</span>
+      <small><%= t('footer.copyright') %></small>
+    </address>
+  </div>
+</div>
