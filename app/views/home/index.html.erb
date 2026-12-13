@@ -1,92 +1,58 @@
-<section class="row">
-  <div class="col-12  mt-3 mb-3">
-    <div id="programCarousel"
-         class="carousel slide"
-         data-bs-touch="true"
-         data-bs-ride="carousel">
-
-      <!-- indicators -->
-      <div class="carousel-indicators">
-        <% @programs.each_with_index do |program,index| %>
-          <button type="button"
-                  data-bs-target="#programCarousel"
-                  data-bs-slide-to="<%=index%>"
-                  class="<%= 'active' if index.zero? %>">
-          </button>
-        <% end %>
-      </div>
-
-      <div class="carousel-inner">
-
-        <% @programs.each_with_index do |program, index| %>
-
-          <div class="carousel-item <%= 'active' if index.zero? %>">
-
-            <article class="media rounded p-3 mb-3">
-
-              <h2>
-                <%= link_to program.title, program_path(program.id) %>
-              </h2>
-
-              <p>
-                <%= raw program.description %>
-              </p>
-
-              <% unless program.program_pictures_count.zero? %>
-                <ul class="row">
-                  <% program.program_pictures.each do |program_picture| %>
-                    <li class="col-6 col-lg-4 col-xxl-3">
-                      <%= render 'programs/picture', program_picture: program_picture %>
-                    </li>
-                  <% end %>
-                </ul>
-              <% end %>
-
-            </article>
-
-          </div>
-
-        <% end %>
-
-      </div>
-
-      <!-- controls -->
-      <button class="carousel-control-prev d-none d-md-flex"
-              type="button"
-              data-bs-target="#programCarousel"
-              data-bs-slide="prev">
-        <span class="carousel-control-prev-icon"></span>
-      </button>
-
-      <button class="carousel-control-next d-none d-md-flex"
-              type="button"
-              data-bs-target="#programCarousel"
-              data-bs-slide="next">
-        <span class="carousel-control-next-icon"></span>
-      </button>
-
-    </div>
-
-
+<section class="home-hero">
+  <h1 class="home-hero-title"><%= t(:home_main_title) %></h1>
+  <p class="home-hero-lead"><%= t(:home_main_description) %></p>
+  <div class="home-hero-actions">
+    <%= link_to programs_path, class: 'btn btn-primary btn-lg' do %>
+      <%= t(:home_cta_programs) %> <%= lucide_icon(:arrow_right, size: 20) %>
+    <% end %>
+    <%= link_to t(:home_cta_order), orders_path, class: 'btn btn-outline-secondary btn-lg' %>
   </div>
 </section>
-  <section class="row main-section">
-    <article id="program-free" class="col-12 mt-3 mb-3">
-      <h1><%=raw t(:home_title1) %></h1>
-      <p><%=raw t(:home_description1) %></p>
-    </article>
-    <article id="program-open" class="col-12 mt-3 mb-3">
-      <h2><%= raw t(:home_title2) %></h2>
-      <p><%=raw t(:home_description2) %></p>
-    </article>
-    <article>
 
-    </article>
-    <article id="program-open" class="col-12 mt-3 mb-3">
-      <h2><%=raw t(:home_title3) %></h2>
-      <p><%=raw t(:home_description3, orders_path: orders_path) %></p>
-    </article>
+<% if @programs.any? %>
+  <section class="home-section home-programs">
+    <div class="home-section-head">
+      <h2><%= t(:home_programs_title) %></h2>
+      <%= link_to programs_path, class: 'home-more-link' do %>
+        <%= t(:home_programs_all) %> <%= lucide_icon(:arrow_right) %>
+      <% end %>
+    </div>
+    <div class="home-program-grid">
+      <% @programs.each do |program| %>
+        <article class="home-program-card" data-controller="click-redirect" data-action="click->click-redirect#mediaClick">
+          <% if (program_picture = program.program_pictures.first) %>
+            <%= render 'programs/picture', program_picture: program_picture, version: :large_thumb, figure_class: 'home-program-shot' %>
+          <% end %>
+          <div class="home-program-body">
+            <h3><%= link_to program.title, program_path(program) %></h3>
+            <p><%= program.description %></p>
+          </div>
+        </article>
+      <% end %>
+    </div>
   </section>
+<% end %>
+
+<section class="home-section home-features">
+  <h2 class="visually-hidden"><%= t(:home_features_title) %></h2>
+  <% [[:gift, 1], [:code_xml, 2], [:wrench, 3]].each do |icon, n| %>
+    <article class="home-feature">
+      <span class="home-feature-icon"><%= lucide_icon(icon, size: 28) %></span>
+      <h3><%= raw t(:"home_title#{n}") %></h3>
+      <p><%= raw t(:"home_description#{n}", orders_path: orders_path) %></p>
+    </article>
+  <% end %>
+</section>
+
+<section class="home-section home-cta">
+  <div>
+    <h2><%= t(:home_cta_title) %></h2>
+    <p><%= t(:home_cta_description) %></p>
+  </div>
+  <%= link_to orders_path, class: 'btn btn-light btn-lg' do %>
+    <%= t(:home_cta_order) %> <%= lucide_icon(:arrow_right, size: 20) %>
+  <% end %>
+</section>
 
 <% content_for :json_ld do %>
   <script type="application/ld+json">

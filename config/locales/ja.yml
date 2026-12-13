@@ -23,8 +23,8 @@ ja:
   submit : "送信"
 
   home : 'ホーム'
-  home_main_title: '無秩序な Web の世界を終わらせる Jedaeroweb'
-  home_main_description: 'Jedaeroweb へようこそ。'
+  home_main_title: 'きちんと作った Web プログラムを無料で公開しています'
+  home_main_description: 'ホームページ、コミュニティ、逆オークションモール、店舗管理まで。実際の運営で磨いた Web プログラムを、ソースコードまですべて公開しています。気に入ったプログラムを選んで、すぐに使ってみてください。'
 
   menu_intro: '紹介'
   menu_support: 'サポート'
@@ -39,16 +39,19 @@ ja:
   submenu_intro2: 'サービス'
   submenu_intro3: 'プログラム紹介'
 
-  home_title1: 'Jedaeroweb のすべてのプログラムは<strong class="text-danger">無料</strong>で使えます'
-  home_description1: 'えっ!!?? <strong class="text-danger">無料</strong>???!! 本当に<strong class="text-danger">無料</strong>なんですか??<br>
-      はい、Jedaeroweb のすべてのプログラムは<strong class="text-danger">無料</strong>で自由にお使いいただけます。'
-  home_title2: 'Jedaeroweb のすべてのプログラムは<strong class="text-danger">オープンソース</strong>なので、ダウンロードして自由に修正・利用できます'
-  home_description2: 'Jedaeroweb のプログラムはすべてのソースコードが公開されているので、必要に応じて自由に修正してお使いください。 <br >
-  <a href="https://github.com/orgs/jedaeroweb/repositories" target="_blank">Jedaeroweb GitHub リポジトリ</a>'
-  home_title3: 'プログラムは本当にいいですね<br>でも、サーバーへのアップロードやプログラムの修正は自分ではできそうにありません。どうすればいいですか?'
-  home_description3: '<a href="https://community.jedaeroweb.co.kr" target="_blank">こちら</a>の説明を見れば、初心者でもプログラムをサーバーにアップロードして修正できるはずです。
-        <br>
-        それでも難しい場合は、<a href="%{orders_path}">サポート依頼</a>からご依頼いただければ、動作するウェブサイトをお作りします。'
+  home_title1: 'すべてのプログラムは<strong>無料</strong>です'
+  home_description1: '利用料も期間の制限もありません。個人サイトでも会社のサイトでも、自由にお使いください。'
+  home_title2: 'ソースコードを<strong>すべて公開</strong>しています'
+  home_description2: 'ソース一式をダウンロードして、必要に応じて自由に修正できます。<br><a href="https://github.com/orgs/jedaeroweb/repositories" target="_blank" rel="noopener">Jedaeroweb の GitHub リポジトリを見る</a>'
+  home_title3: 'インストールや修正が難しければ<strong>お任せください</strong>'
+  home_description3: '<a href="https://community.jedaeroweb.co.kr" target="_blank" rel="noopener">コミュニティ</a>の説明どおりに進めれば、初めてでもサーバーに設置して修正できます。それでも難しい場合は、<a href="%{orders_path}">サービス申込</a>からお手伝いします。'
+  home_cta_programs: 'プログラムを見る'
+  home_cta_order: 'サービス申込'
+  home_programs_title: 'プログラム一覧'
+  home_programs_all: 'すべてのプログラム'
+  home_features_title: 'Jedaeroweb プログラムの特長'
+  home_cta_title: '自分のサイトとして使いたいなら'
+  home_cta_description: 'プログラムのインストールと設定、ご希望の機能に合わせた修正、サーバーの構築と移転まで Jedaeroweb が対応します。'
 
   intro_description : '職人魂で作るWebページ'
   contact_description : 'ご相談・お問い合わせはこちらにご記入のうえ送信してください'
@@ -150,6 +153,9 @@ ja:
   program_link_github : "GitHubリポジトリ"
   program_link_download : "ソースをダウンロード (ZIP)"
   program_overview : "プログラム紹介"
+  program_pager : "プログラム移動"
+  prev_program : "前のプログラム"
+  next_program : "次のプログラム"
   sitemap_lead : "Jedaerowebのすべてのページを一覧で確認できます。"
   order_programs : "関連プログラム"
   optional : "任意"

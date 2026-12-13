@@ -21,8 +21,8 @@ zh-CN:
   submit : "储存"
 
   home : '首页'
-  home_main_title: '终结无序的网页世界的正确网页'
-  home_main_description: '欢迎光临正确网网站'
+  home_main_title: '用心打造的网页程序，免费公开'
+  home_main_description: '从主页、社区、反向拍卖商城到门店管理。我们把在实际运营中打磨的网页程序连同源代码全部公开。挑选喜欢的程序，马上就能用起来。'
 
   menu_intro: '介绍'
   menu_support: '支持'
@@ -36,16 +36,19 @@ zh-CN:
   submenu_intro2: '服务介绍'
   submenu_intro3: '程序介绍'
 
-  home_title1: '正确网的所有程序都可以免费使用'
-  home_description1: '什么！！？？ 免费吗？？！！是免费的吗？？
-是的，网页上的所有程序都可以免费尽情使用'
-  home_title2: '正确网的所有程序均<strong class="text-danger">开源</strong>，可自由下载、修改和使用'
-  home_description2: '正确网所有程序的源代码均已公开，您可以根据需要自由修改使用。 <br >
-  <a href="https://github.com/orgs/jedaeroweb/repositories" target="_blank">正确网 GitHub 代码库</a>'
-  home_title3: '程序真不错！<br>但是我好像不会部署到服务器，也不会修改程序，该怎么办？'
-  home_description3: '参考<a href="https://community.jedaeroweb.co.kr" target="_blank">这里</a>的说明，初学者也能把程序部署到服务器并进行修改。
-        <br>
-        如果仍然觉得困难，可以通过<a href="%{orders_path}">支持申请</a>请求帮助，打造一个可以正常运行的网站。'
+  home_title1: '所有程序<strong>免费</strong>'
+  home_description1: '没有使用费，也没有期限限制。无论个人网站还是公司网站，都可以随意使用。'
+  home_title2: '源代码<strong>全部公开</strong>'
+  home_description2: '下载全部源代码，按需自由修改。<br><a href="https://github.com/orgs/jedaeroweb/repositories" target="_blank" rel="noopener">查看正确网 GitHub 代码库</a>'
+  home_title3: '安装和修改有困难？<strong>交给我们</strong>'
+  home_description3: '按照<a href="https://community.jedaeroweb.co.kr" target="_blank" rel="noopener">社区</a>里的说明操作，新手也能把程序部署到服务器并进行修改。如果仍有困难，可以通过<a href="%{orders_path}">服务申请</a>获得帮助。'
+  home_cta_programs: '浏览程序'
+  home_cta_order: '服务申请'
+  home_programs_title: '程序一览'
+  home_programs_all: '全部程序'
+  home_features_title: '正确网程序的特点'
+  home_cta_title: '想把它变成自己的网站？'
+  home_cta_description: '从程序安装与设置、按需求定制功能，到服务器搭建与迁移，都由正确网为您完成。'
 
   intro_description: '匠心网页制作'
   contact_description: '如需咨询或提问，请在此填写并提交。'
@@ -146,6 +149,9 @@ zh-CN:
   program_link_github : "GitHub 仓库"
   program_link_download : "下载源代码 (ZIP)"
   program_overview : "程序介绍"
+  program_pager : "程序导航"
+  prev_program : "上一个程序"
+  next_program : "下一个程序"
   sitemap_lead : "一览正确网的所有页面。"
   order_programs : "相关程序"
   optional : "可选"

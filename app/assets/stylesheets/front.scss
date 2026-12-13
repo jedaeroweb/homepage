@@ -214,15 +214,12 @@ $footer-height: 120px;
 
 .alert-success {clear:both}
 
-#programCarousel .carousel-indicators {bottom:1em}
 
 // 좌우 화살표: 슬라이드 상자 안쪽 가장자리에 (예전엔 -90px로 본문 밖에 나가 있어 가로 스크롤이 생겼음)
 .carousel-control-prev, .carousel-control-next {background:#999;top:50%;transform:translateY(-50%);width:3rem;height:3rem;border-radius:.75rem}
 .carousel-control-prev {left:.75rem}
 .carousel-control-next {right:.75rem}
 .carousel-control-prev-icon, .carousel-control-next-icon {width:1.5rem;height:1.5rem}
-// 화살표가 보이는 md 이상에서는 슬라이드 내용이 화살표 밑에 깔리지 않게 좌우 여백
-@media (min-width: 768px) {#programCarousel .carousel-item > .media {padding-left:4.75rem !important;padding-right:4.75rem !important}}
 .carousel-indicators [data-bs-target] {height:10px}
 
 .page-header {float:left;width:100%;margin:1rem 0;padding-bottom:7px;border-bottom:1px solid var(--bs-border-color)}
@@ -389,6 +386,58 @@ $footer-height: 120px;
 .program-overview-body {max-width:48em;line-height:1.8;word-break:keep-all}
 .program-overview-body p:last-child {margin-bottom:0}
 
+/* Home: 히어로 → 프로그램 카드 → 특징 3가지 → 서비스 신청 안내 */
+.home-hero {padding:3.5rem 0 3rem;text-align:center;border-bottom:1px solid var(--bs-border-color)}
+@media (min-width: 768px) {.home-hero {padding:5rem 0 4rem}}
+.home-hero-title {font-size:clamp(1.75rem,4.5vw,3rem);font-weight:bold;line-height:1.3;margin:0 auto 1rem;max-width:20em;word-break:keep-all}
+.home-hero-lead {font-size:clamp(1rem,2vw,1.2rem);line-height:1.8;max-width:38em;margin:0 auto 2rem;color:var(--bs-secondary-color);word-break:keep-all}
+.home-hero-actions {display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem}
+.home-hero-actions .btn, .home-cta .btn {display:inline-flex;align-items:center;gap:.5rem;border-radius:2rem;padding-left:1.5rem;padding-right:1.5rem}
+
+.home-section {margin-top:3.5rem}
+.home-section h2 {font-size:1.5rem;font-weight:bold;margin:0}
+.home-section-head {display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:1.5rem}
+.home-more-link {display:inline-flex;align-items:center;gap:.25rem;white-space:nowrap}
+
+.home-program-grid {display:grid;gap:1.5rem;grid-template-columns:minmax(0,1fr)}
+@media (min-width: 768px) {.home-program-grid {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width: 1200px) {.home-program-grid {grid-template-columns:repeat(3,minmax(0,1fr))}}
+.home-program-card {display:flex;flex-direction:column;overflow:hidden;background-color:var(--bs-secondary-bg);border:1px solid var(--bs-border-color);border-radius:1rem;
+  box-shadow:0 1px 3px rgba(0,0,0,.06);transition:box-shadow .2s, transform .2s, border-color .2s}
+.home-program-card:hover {border-color:var(--bs-link-color);box-shadow:0 8px 24px rgba(0,0,0,.1);transform:translateY(-2px)}
+@media (prefers-reduced-motion: reduce) {.home-program-card, .home-program-card:hover {transition:none;transform:none}}
+.home-program-shot {margin:0;border-bottom:1px solid var(--bs-border-color)}
+.home-program-shot img {display:block;width:100%;margin:0;aspect-ratio:4/3;object-fit:cover;object-position:top}
+.home-program-body {padding:1.25rem 1.5rem 1.5rem}
+.home-program-body h3 {font-size:1.2rem;font-weight:bold;margin-bottom:.5rem;word-break:keep-all}
+.home-program-card:hover h3 a {color:var(--nav-active-color)}
+.home-program-body p {margin:0;line-height:1.7;color:var(--bs-secondary-color);word-break:keep-all}
+
+.home-features {display:grid;gap:1.5rem;grid-template-columns:minmax(0,1fr)}
+@media (min-width: 992px) {.home-features {grid-template-columns:repeat(3,minmax(0,1fr))}}
+.home-feature {padding:1.75rem;background-color:var(--bs-secondary-bg);border:1px solid var(--bs-border-color);border-radius:1rem}
+.home-feature-icon {display:inline-flex;align-items:center;justify-content:center;width:3.25rem;height:3.25rem;margin-bottom:1rem;border-radius:.875rem;color:var(--bs-link-color);background-color:var(--bs-primary-bg-subtle)}
+.home-feature h3 {font-size:1.2rem;font-weight:bold;line-height:1.4;margin-bottom:.75rem;word-break:keep-all}
+.home-feature h3 strong {color:$cta-bg}
+[data-bs-theme="dark"] .home-feature h3 strong {color:#f06595}
+.home-feature p {margin:0;line-height:1.8;color:var(--bs-secondary-color);word-break:keep-all}
+
+.home-cta {display:flex;flex-direction:column;align-items:flex-start;gap:1.5rem;margin-bottom:3.5rem;padding:2rem;border-radius:1rem;color:#fff;background:linear-gradient(135deg,#1e3a8a,#2563eb)}
+@media (min-width: 768px) {.home-cta {flex-direction:row;align-items:center;justify-content:space-between;padding:2.5rem 3rem}}
+.home-cta h2 {color:#fff;margin-bottom:.5rem}
+.home-cta p {margin:0;max-width:36em;line-height:1.7;color:rgba(255,255,255,.85);word-break:keep-all}
+.home-cta .btn {flex-shrink:0;font-weight:bold;color:#1e3a8a}
+
+.program-pager {display:grid;gap:1rem;margin-top:2rem}
+@media (min-width: 768px) {.program-pager {grid-template-columns:repeat(2,minmax(0,1fr))}}
+.program-pager-link {display:flex;align-items:center;gap:.75rem;padding:1rem 1.25rem;background-color:var(--bs-secondary-bg);border:1px solid var(--bs-border-color);border-radius:.75rem;color:var(--bs-body-color);text-decoration:none;transition:color .15s,border-color .15s}
+.program-pager-link:hover, .program-pager-link:focus-visible {color:var(--bs-primary);border-color:var(--bs-primary)}
+.program-pager-link svg {flex-shrink:0}
+.program-pager-link.is-next {justify-content:flex-end;text-align:right;grid-column:-2}
+.program-pager-text {display:flex;flex-direction:column;min-width:0}
+.program-pager-label {font-size:.85rem;color:var(--bs-secondary-color)}
+.program-pager-title {font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
 .program-back {margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--bs-border-color)}
 .program-back-link {display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1rem;border:1px solid var(--bs-border-color);border-radius:2rem;color:var(--bs-body-color);text-decoration:none;transition:color .15s,border-color .15s}
 .program-back-link:hover, .program-back-link:focus-visible {color:var(--bs-primary);border-color:var(--bs-primary)}
@@ -486,11 +535,9 @@ $footer-height: 120px;
   margin-bottom:1.5rem
 }
 
-.img-light { display:block }
+// 테마별 스크린샷: 다른 규칙의 img {display:block} 에 지지 않도록 선택자 우선순위를 높여 둔다
+:root:not([data-bs-theme="dark"]) .img-dark { display:none }
 [data-bs-theme="dark"] .img-light { display:none }
-[data-bs-theme="dark"] .img-dark { display:block }
-
-.img-dark { display:none }
 
 @include color-mode(dark) {
   body {
@@ -509,17 +556,17 @@ $footer-height: 120px;
 
 
 @include color-mode(light) {
-  // Light palette: 순백 대신 단계가 있는 부드러운 회청색
-  //   페이지 #eef1f5 < 카드·헤더 #f8f9fb(순백 아님, 눈부심 줄임) / 푸터 #e7ebf0, 입력칸 #fcfcfd
+  // Light palette: 회청색 바탕 위에 흰 카드를 그림자로 띄워 다크 테마처럼 면이 분명하게 나뉘도록
+  //   페이지 #eef2f7 < 카드·헤더 #fff / 푸터 #e7ebf0
   // 대비(WCAG, 가장 어두운 바탕 기준): 본문 #1f2937 12.3:1, 보조 #4b5563 6.3:1, 링크 #2c5282 6.7:1, 현재 메뉴 #2b6c99 4.7:1
-  --bs-body-bg: #eef1f5;
+  --bs-body-bg: #eef2f7;
   --bs-body-color: #1f2937;
   --bs-body-color-rgb: 31, 41, 55;
   --bs-emphasis-color: #111827;
   --bs-secondary-color: #4b5563;
-  --bs-secondary-bg: #f8f9fb;
+  --bs-secondary-bg: #ffffff;
   --bs-tertiary-bg: #e6eaf0;
-  --bs-border-color: #dce1e8;
+  --bs-border-color: #dde3ec;
   --bs-link-color: #2c5282;
   --nav-active-color: #2b6c99;
   --bs-link-color-rgb: 44, 82, 130;
@@ -527,14 +574,14 @@ $footer-height: 120px;
   --bs-link-hover-color-rgb: 30, 58, 95;
   --bs-primary: #2c5282;
   --bs-primary-rgb: 44, 82, 130;
-  --bs-primary-bg-subtle: #eaf0f7;
+  --bs-primary-bg-subtle: #dde8f6;
   --bs-primary-text-emphasis: #1e3a5f;
   --bs-danger-rgb: 201, 42, 58;
   --bs-heading-color: #111827;
 
-  $light-surface: #f8f9fb;
-  $light-border: #dce1e8;
-  $light-shadow: 0 1px 2px rgba(17, 24, 39, .04), 0 2px 6px rgba(17, 24, 39, .04);
+  $light-surface: #ffffff;
+  $light-border: #dde3ec;
+  $light-shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 4px 12px rgba(15, 23, 42, .05);
 
   body {
     color: var(--bs-body-color);
@@ -569,6 +616,17 @@ $footer-height: 120px;
   .carousel-control-prev:hover, .carousel-control-next:hover {background: rgba(30, 41, 59, .9)}
   .carousel-indicators [data-bs-target] {background-color: #94a3b8; opacity: 1}
   .carousel-indicators .active {background-color: #2c5282}
+
+  // 메인 페이지
+  .home-hero {margin-top:1.5rem;padding-left:1.5rem;padding-right:1.5rem;border:1px solid $light-border;border-radius:1.25rem;box-shadow:$light-shadow;
+    background:radial-gradient(ellipse 70% 90% at 50% 0%, #dbe7f7 0%, rgba(219,231,247,0) 70%), #fff}
+  .home-hero-title {color:#0f1f3d}
+  .home-hero-actions .btn-outline-secondary {--bs-btn-color:#374151;--bs-btn-bg:#fff;--bs-btn-border-color:#cfd6e0;--bs-btn-hover-color:#111827;--bs-btn-hover-bg:#f3f6fa;--bs-btn-hover-border-color:#b8c2cf}
+  .home-program-card {box-shadow:$light-shadow}
+  .home-program-card:hover {box-shadow:0 12px 28px rgba(15, 23, 42, .12)}
+  .home-program-shot {background-color:#f3f6fa}
+  .home-feature {background-color:#fff;box-shadow:$light-shadow}
+  .home-cta {box-shadow:0 12px 32px rgba(30, 58, 138, .25)}
 
   // footer
   // 바탕보다 한 단계 진한 중립 회색 (글자 #4b5563 6.8:1)

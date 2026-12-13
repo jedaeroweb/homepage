@@ -21,8 +21,8 @@ en:
   submit : "submit"
 
   home : 'home'
-  home_main_title: 'Jedaeroweb will end the sprawling web world'
-  home_main_description: 'welcome, jedaeroweb'
+  home_main_title: 'Well-built web programs, free and open'
+  home_main_description: 'Homepages, communities, a reverse auction mall, store management and more. We polish these programs in real service and publish them with full source code. Pick one you like and start using it today.'
 
   menu_intro: 'intro'
   menu_support: 'supports'
@@ -36,15 +36,19 @@ en:
   submenu_intro2: 'service'
   submenu_intro3: 'programs'
 
-  home_title1: 'All programs on here are <strong class="text-danger">free</strong> to use'
-  home_description1: 'Free??!! Is it free?? Yes, all programs on the web are free to use.'
-  home_title2: 'All programs here are <strong class="text-danger">open source</strong>, so you can download, modify and use them freely'
-  home_description2: 'The full source code of every program is public, so you can modify it however you need. <br >
-  <a href="https://github.com/orgs/jedaeroweb/repositories" target="_blank">Jedaeroweb GitHub repositories</a>'
-  home_title3: 'The programs look great!<br>But I do not think I can deploy them to a server or modify them. What should I do?'
-  home_description3: 'Follow the guides <a href="https://community.jedaeroweb.co.kr" target="_blank">here</a> and even beginners can deploy and modify these programs.
-        <br>
-        If it is still too hard, send a <a href="%{orders_path}">support request</a> and we will help you get a working website.'
+  home_title1: 'Every program is <strong>free</strong>'
+  home_description1: 'No usage fees and no time limits. Use them anywhere you like, for a personal site or a company site.'
+  home_title2: 'The source code is <strong>fully open</strong>'
+  home_description2: 'Download the whole source and change it however you need.<br><a href="https://github.com/orgs/jedaeroweb/repositories" target="_blank" rel="noopener">See the Jedaeroweb GitHub repositories</a>'
+  home_title3: 'Setup or changes too hard? <strong>Leave it to us</strong>'
+  home_description3: 'Follow the guides in the <a href="https://community.jedaeroweb.co.kr" target="_blank" rel="noopener">community</a> and even beginners can put a program on a server and change it. If it is still too hard, send a <a href="%{orders_path}">service request</a> and we will help.'
+  home_cta_programs: 'Browse programs'
+  home_cta_order: 'Request a service'
+  home_programs_title: 'Explore our programs'
+  home_programs_all: 'All programs'
+  home_features_title: 'Why Jedaeroweb programs'
+  home_cta_title: 'Want it running as your own site?'
+  home_cta_description: 'We handle it for you: program installation and setup, changes for the features you want, and server setup and migration.'
 
   intro_description: 'Web pages built with craftsmanship'
   contact_description: 'If you have a question or need a consultation, write it here and submit.'
@@ -146,6 +150,9 @@ en:
   program_link_github : "GitHub repository"
   program_link_download : "Download source (ZIP)"
   program_overview : "About this program"
+  program_pager : "Program navigation"
+  prev_program : "Previous program"
+  next_program : "Next program"
   sitemap_lead : "All pages of Jedaeroweb at a glance."
   order_programs : "Related programs"
   optional : "Optional"

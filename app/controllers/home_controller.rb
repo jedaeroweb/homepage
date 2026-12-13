@@ -4,8 +4,9 @@ class HomeController < ApplicationController
   def index
     @meta_url = request.base_url + HOME_LOCALE_PATHS.fetch(I18n.locale.to_s, "/")
 
-    @slide_count = Program.where(enable: true).where.not(program_pictures_count: 0).count
-    @programs = Program.where(:enable=>true).where.not(program_pictures_count: 0).order('id desc')
+    # 스크린샷이 있는 최신 프로그램 6개를 카드로 보여준다
+    @programs = Program.visible.where.not(program_pictures_count: 0)
+                       .includes(:program_pictures, :program_links).order(id: :desc).limit(6)
   end
 
   def feed
