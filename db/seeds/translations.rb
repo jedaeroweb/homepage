@@ -161,121 +161,479 @@ end
 # ------------------------------------------------------------
 # 프로그램 다국어 (globalize: 제목/설명, 상세 본문, 링크 이름)
 # ------------------------------------------------------------
-I18n.locale = :en
+# 프로그램별 [제목, 목록 설명, 상세 본문]. 본문이 없는 프로그램(7)은 nil
+# 본문은 db/seeds.rb 의 program_contents 와 같은 형식 (빈 줄 = 문단, 줄바꿈 = <br>)
+program_translations = {
+  en: {
+    1 => ['Jedaeroweb Homepage', 'The Jedaeroweb homepage you are looking at right now. A company website that introduces the company, its programs and services and takes orders online, with dark/light themes and multiple languages.', '
+This is the source of the Jedaeroweb homepage you are looking at right now. It is a company homepage program that introduces the company, its programs and services, and can even take orders online.
 
-program_en = {
-  1 => ['Jedaeroweb Homepage', 'The Jedaeroweb homepage you are looking at right now. A company introduction site.'],
-  2 => ['Jedaeroweb Community', 'A community program where members can talk with each other.'],
-  3 => ['Reverse Auction Mall', 'A program where buyers pick the bid they like best from sellers and proceed with it.'],
-  4 => ['Simple Pamphlet', 'A simple pamphlet program for introducing something.'],
-  5 => ['Signature Campaign', 'A program for collecting signatures on an issue and exchanging opinions in a community.'],
-  6 => ['Cafe (Shop) Orders & Management', 'A program for managing members, products and orders at cafes, shops and similar stores.'],
-  7 => ['Online Shop', 'An online shopping mall program.'],
-  8 => ['Gym Management', 'A program for managing members, classes, rentals and more at a gym.'],
-  9 => ['Numerical Analysis Calculator', 'Finds the real roots of equations up to degree 4, draws the graph, and compares the steps of the Newton-Raphson, secant, bisection and false position methods.'],
-  10 => ['Parcel Sorting Puzzle', 'A free web game where you sort the parcels pouring down a conveyor belt within a time limit.']
+· Company introduction, notices, frequently asked questions (FAQ), inquiries
+· Program list and detailed introductions (screenshots, live demos, GitHub and download links)
+· Service (product) list, online ordering and order history
+· Dark/light themes and multiple languages (Korean, English, Japanese, Chinese, Spanish)
+· An admin area to manage everything: programs, products, orders, inquiries, notices and more
+
+It is a good fit, as is or with your own changes, when a small company or a solo developer needs a site to present their work and services and receive requests.
+'],
+    2 => ['Jedaeroweb Community', 'A member community program with talk, Q&A, blog, gallery, job and marketplace boards. It supports social login and activity points, and is running as a real service.', '
+A community program where members write posts, leave comments and talk with each other. It is currently running as a real service at community.jedaeroweb.co.kr.
+
+· Free talk, questions and answers, blog and gallery boards
+· Job board and marketplace boards
+· Comments, tags and notices
+· Sign-up, social login and a history of points earned through activity
+· An admin area to manage members, posts and categories
+
+It makes a good base for sites where members share information, such as clubs, developer groups and local communities.
+'],
+    3 => ['Reverse Auction Mall', 'Customers post the work they need, several contractors bid, and the customer compares quotes, portfolios and reviews to pick the one they like. A reverse auction shopping mall program.', '
+A reverse auction shopping mall program that connects customers who need interior or other construction work with contractors.
+
+When a customer posts the work they want (space, size, floor, materials, preferred schedule and so on), several contractors bid with their prices and terms. The customer compares the quotes, contractor information, portfolios and reviews, and picks the bid they like. Because contractors compete with each other, customers can easily find one with good terms.
+
+· Posting jobs, contractor bidding and awarding (choosing a bid)
+· Contractor profiles, specialties, portfolios and reviews
+· Material simulation, reservations, messages and notifications
+· Point top-ups and payments for contractors, product sales and a shopping cart
+· Blog, notices, FAQ and inquiries
+· An admin area to manage members, contractors, jobs, bids, payments and site settings
+
+Beyond interior work, it can be used for any service that runs on quotes, such as moving, cleaning and repairs.
+'],
+    4 => ['Simple Pamphlet', 'A simple pamphlet-style homepage for introducing a company, shop or organization. It has only the essentials, such as an introduction, history, notices, a gallery and inquiries, so you can build a site quickly.', '
+A simple pamphlet-style homepage program for introducing a company, shop, organization or person. It leaves out complex features and includes only what you really need for introductions, promotion and receiving inquiries.
+
+· Introduction page and history
+· Notices, blog and gallery
+· Inquiries (received by inquiry type)
+· An admin area where you edit the text and photos yourself
+
+You can use it right away when you need a light, quickly built site, such as a homepage for a small shop or organization or a project introduction page.
+'],
+    5 => ['Signature Campaign', 'A campaign program that collects signatures online on an issue and shows the number of signers right away. Participants can share opinions on the news, tips and proposal boards.', '
+A signature campaign program that collects signatures online on a specific issue and lets participants share their opinions together.
+
+Visitors sign up as members to add their signature, and can see right away how many people have signed so far. It goes beyond signatures: on the news, tips, proposals and praise boards, participants exchange opinions and show agreement (recommendations) with each other.
+
+· Signing, the number of signers and a public list of signers
+· News, tips, proposals and praise boards with comments
+· Notices, frequently asked questions (FAQ) and a gallery
+· Social login
+· An admin area to manage members and posts
+
+It makes a good base for citizen signature campaigns, petitions and campaign sites.
+'],
+    6 => ['Cafe (Shop) Orders & Management', 'An ordering and management program for small stores such as cafes and shops. Manage products, orders, member points, multiple branches and sales with just the essentials, without a complex POS.', '
+A light and simple ordering and management program for small stores such as cafes, shops and small restaurants. Instead of an expensive and complicated POS, it includes only the features you really need, so it is easy to use on site right away.
+
+· Product categories and products (photos, prices)
+· Taking orders, order history and payment methods
+· Members, member groups and member types
+· Earning and using member points
+· Multiple branches (stores) and per-branch settings
+· Sales and deposit/withdrawal records, and admin permissions
+
+It fits especially well where orders and points are managed for a fixed set of members, such as a shop inside a school or company, or a neighborhood cafe.
+'],
+    7 => ['Online Shop', 'A shopping mall program for listing products and selling them online.', nil],
+    8 => ['Gym Management', 'A program that manages everything at a gym or fitness center in one place: member sign-up and consultations, passes, PT classes, attendance, locker and clothing rentals, product sales and revenue.', '
+A program that manages members, classes, rentals and more at a gym or fitness center, all in one place.
+
+· Member registration, consultation notes, referral sources and weight records
+· Class registration such as passes and PT, and trainer assignment
+· Attendance (check-in)
+· Locker and workout clothing rentals
+· Product sales, orders, payments and revenue analysis
+· Sending messages to members and saving frequently used phrases
+· Staff, trainers and multiple branches
+· Exercise information and notices
+
+On the member pages, members can order passes themselves and check their own usage history.
+'],
+    9 => ['Numerical Analysis Calculator', 'A free calculator that finds all real roots of equations up to degree 4, draws the graph, and compares step by step how the Newton-Raphson, secant, bisection and false position methods reach the roots.', '
+Enter an equation of degree 4 or lower and this calculator finds all its real roots, marks them on a graph, and shows step by step how the major numerical analysis methods approach each root. It is currently available for free at na.jedaeroweb.co.kr.
+
+· Enter equations as you would write them (x^4, decimals, fractions) or by coefficients
+· Real roots and the function graph (drag to move, zoom in and out)
+· Step-by-step calculations for the Newton-Raphson, secant, bisection and false position methods
+· Compare the results and step counts of the four methods for the same root
+· Click the graph to change the starting value or interval right away
+· Input history, dark/light themes and 9 languages
+· Explanations of how the methods work and frequently asked questions (FAQ)
+
+It is useful for students of numerical analysis who want to see the differences between methods and how they converge, or for anyone who needs the roots of an equation quickly.
+'],
+    10 => ['Parcel Sorting Puzzle', 'A free web game where you sort the parcels pouring down a conveyor belt into the right RT before time runs out. Clear all five lines and compete for the rankings with your nickname.', '
+A free web game where you sort the parcels pouring down a conveyor belt into the right RT (roll container) before time runs out. Experience the tension of a logistics center part-time job and parcel sorting work just as it is. It is currently running at sorter.jedaeroweb.co.kr.
+
+How to play
+· Drag each parcel on the belt into the RT with the same number.
+· Tap parcels whose number is hidden (???) to reveal it.
+· Put damaged parcels in the damaged RT and parcels that came to the wrong place in the missort RT.
+· Send out full RTs and replace them with new ones.
+· Hold out until the end of the shift without dropping any parcels on the floor to move on to the next line.
+
+Try to clear all five lines, from new-hire training to full-time staff. Register your score with a nickname to compete in the daily and all-time rankings. The game supports 9 languages.
+']
+  },
+  ja: {
+    1 => ['Jedaeroweb ホームページ', 'いまご覧いただいている Jedaeroweb のホームページです。会社とプログラム、サービスを紹介し、オンライン注文まで受け付けられる会社ホームページプログラムで、ダーク/ライトテーマと多言語に対応しています。', '
+いまご覧いただいている Jedaeroweb ホームページのソースです。会社紹介とあわせてプログラムやサービスを紹介し、オンラインで注文まで受け付けられる会社ホームページプログラムです。
+
+· 会社紹介、お知らせ、よくある質問(FAQ)、お問い合わせ
+· プログラム一覧と詳しい紹介(スクリーンショット、体験、GitHub、ダウンロードリンク)
+· サービス(商品)一覧とオンライン注文、注文履歴の確認
+· ダーク/ライトテーマと多言語(韓国語、英語、日本語、中国語、スペイン語)対応
+· 管理画面でプログラム、商品、注文、お問い合わせ、お知らせなどすべての内容を管理
+
+小さな会社や個人開発者が自分の制作物やサービスを紹介し、依頼を受けるサイトが必要なときに、そのまま使うことも、手を加えて使うこともできます。
+'],
+    2 => ['Jedaeroweb コミュニティ', 'フリートーク、Q&A、ブログ、ギャラリー、求人、フリーマーケットの掲示板を備えた会員コミュニティプログラムです。ソーシャルログインとポイント付与に対応し、実際に運営中です。', '
+会員が投稿やコメントをしながら交流するコミュニティプログラムです。現在 community.jedaeroweb.co.kr で実際にサービスしています。
+
+· フリートーク、質問と回答、ブログ、ギャラリーの掲示板
+· 求人・求職、フリーマーケットの掲示板
+· コメント、タグ、お知らせ
+· 会員登録とソーシャルログイン、活動に応じたポイント履歴
+· 管理画面で会員、投稿、カテゴリーを管理
+
+同好会、開発者の集まり、地域コミュニティのように、会員同士で情報を共有するサイトを作るときのベースに適しています。
+'],
+    3 => ['逆オークションモール', 'お客様が希望する施工内容を公告すると複数の業者が入札し、お客様が見積もりやポートフォリオ、口コミを比べて気に入った業者を選んで進める逆オークション型のショッピングモールプログラムです。', '
+インテリアなどの施工を希望するお客様と施工業者をつなぐ、逆オークション方式のショッピングモールプログラムです。
+
+お客様が希望する施工内容(空間、広さ、階、資材、希望日程など)を公告として掲載すると、複数の業者が価格と条件を提示して入札します。お客様は見積もり、業者情報、ポートフォリオ、口コミを比較して、気に入った入札を選んで進めます。業者同士が競い合うので、お客様は良い条件の業者を簡単に見つけられます。
+
+· 施工公告の登録と業者の入札、落札(入札の選択)
+· 業者紹介、専門分野、ポートフォリオ、施工後の口コミ
+· 資材シミュレーション、予約、メッセージと通知
+· 業者向けポイントのチャージと決済、商品販売とカート
+· ブログ、お知らせ、FAQ、お問い合わせ
+· 管理画面で会員、業者、公告、入札、決済、サイト設定を管理
+
+インテリアだけでなく、引っ越し、清掃、修理のように見積もりを取って進めるサービスなら、どこにでも応用できます。
+'],
+    4 => ['シンプル紹介パンフレット', '会社やお店、団体を紹介するシンプルなパンフレット型ホームページです。紹介、沿革、お知らせ、ギャラリー、お問い合わせなど必要な機能だけを備え、軽く素早くサイトを作れます。', '
+会社やお店、団体、個人を紹介するシンプルなパンフレット型のホームページプログラムです。複雑な機能はなく、紹介、宣伝、お問い合わせの受付に本当に必要な機能だけを備えています。
+
+· 紹介ページと沿革
+· お知らせ、ブログ、ギャラリー
+· お問い合わせ(種類別に受付)
+· 管理画面で内容や写真を直接修正
+
+小さなお店や団体のホームページ、プロジェクト紹介ページのように、軽く素早く作りたいサイトが必要なときにすぐ使えます。
+'],
+    5 => ['署名集め', '特定のテーマについてオンラインで署名を集め、署名者数をすぐに表示する署名運動プログラムです。関連記事、情報提供、提案の掲示板で参加者同士が意見を交わせます。', '
+特定のテーマについてオンラインで署名を集め、参加者が一緒に意見を交わす署名運動プログラムです。
+
+訪問者は会員登録して署名に参加し、これまでに何人が署名したかをすぐに確認できます。署名だけで終わらず、関連記事、情報提供、提案、称賛の掲示板で意見をやり取りし、参加者同士で共感(推薦)を伝え合えます。
+
+· 署名への参加と署名者数、署名者一覧の公開
+· 関連記事、情報提供、提案、称賛の掲示板とコメント
+· お知らせ、よくある質問(FAQ)、ギャラリー
+· ソーシャルログイン
+· 管理画面で会員と投稿を管理
+
+市民の署名運動、請願、キャンペーンサイトを作るときのベースに適しています。
+'],
+    6 => ['カフェ(売店)注文・管理', 'カフェや売店のような小規模店舗向けの注文・管理プログラムです。商品と注文、会員ポイント、複数店舗、売上まで、複雑なPOSなしで必要な機能だけで管理できます。', '
+カフェ、売店、小さな飲食店のような小規模店舗向けの、軽くてシンプルな注文・管理プログラムです。高価で複雑なPOSの代わりに本当に必要な機能だけを備え、現場ですぐに使いやすく作りました。
+
+· 商品カテゴリーと商品(写真、価格)の管理
+· 注文の受付と注文履歴、支払い方法の管理
+· 会員と会員グループ、会員タイプの管理
+· 会員ポイントの付与と利用
+· 複数店舗の管理と店舗ごとの設定
+· 売上、入出金履歴の管理と管理者権限の設定
+
+学校や会社の中の売店、町のカフェのように、決まった会員を相手に注文とポイントを管理するところに特に向いています。
+'],
+    7 => ['ショッピングモール', '商品を登録してオンラインで販売するショッピングモールプログラムです。', nil],
+    8 => ['ジム管理', 'ジムやフィットネスセンターで、会員登録と相談、利用券、PT受講、出席、ロッカーやウェアのレンタル、商品販売と売上までを一か所で管理するプログラムです。', '
+ジムやフィットネスセンターで、会員、受講、レンタルなどを一か所で管理するプログラムです。
+
+· 会員登録と相談記録、来店経路、体重記録
+· 利用券、PTなどの受講登録とトレーナーの割り当て
+· 出席(チェックイン)管理
+· ロッカー、ウェアのレンタル管理
+· 商品販売と注文、決済、売上分析
+· 会員へのメッセージ送信とよく使う文面の保存
+· スタッフ、トレーナー、複数店舗の管理
+· 運動情報の案内とお知らせ
+
+会員用の画面では、会員が自分で利用券を注文し、自分の利用履歴を確認できます。
+'],
+    9 => ['数値解析計算機', '4次以下の方程式の実数解をすべて求めてグラフで表示し、ニュートン・ラフソン法、割線法、二分法、はさみうち法が解に近づく過程を段階ごとに比較できる無料の計算機です。', '
+4次以下の方程式を入力すると、すべての実数解を求めてグラフに表示し、代表的な数値解析の手法が解に近づいていく過程を段階ごとに見せてくれる計算機です。現在 na.jedaeroweb.co.kr で無料で提供しています。
+
+· x^4、小数、分数などをそのまま書く方程式入力と係数入力
+· 実数解と関数のグラフ(ドラッグで移動、拡大、縮小)
+· ニュートン・ラフソン法、割線法、二分法、はさみうち法の計算過程を段階ごとに表示
+· 同じ解に対する4つの手法の結果とステップ数の比較
+· グラフをクリックして初期値や区間をすぐに変更
+· 入力履歴、ダーク/ライトテーマ、9言語対応
+· 解法の原理の説明とよくある質問(FAQ)
+
+数値解析を学ぶ学生が手法ごとの違いや収束の過程を目で確かめたり、方程式の解をすばやく求めたりするのに便利です。
+'],
+    10 => ['宅配仕分けパズル', 'ベルトコンベアから次々と流れてくる荷物を、制限時間内に正しいRTへ仕分ける無料のWebゲームです。5つのラインをクリアして、ニックネームでランキングを競いましょう。', '
+ベルトコンベアから次々と流れてくる荷物を、制限時間内に正しいRT(ロールボックスパレット)へ仕分ける無料のWebゲームです。物流センターのアルバイトや宅配仕分け作業の緊張感をそのまま体験できます。現在 sorter.jedaeroweb.co.kr で提供しています。
+
+遊び方
+· ベルトの上の荷物をドラッグして、同じ番号のRTに入れます。
+· 番号が見えない荷物(???)は、タップして番号を確認します。
+· 破損した荷物は破損RTへ、誤って届いた荷物は誤仕分けRTへ入れます。
+· いっぱいになったRTは送り出して、新しいRTに替えます。
+· 荷物を床に落とさずに退勤時間まで耐えれば、次のラインに進めます。
+
+新人研修から正社員まで、5つのラインすべての突破に挑戦してください。スコアはニックネームで登録して今日と総合のランキングを競え、9言語に対応しています。
+']
+  },
+  'zh-CN': {
+    1 => ['正确网主页', '您正在浏览的正确网主页。可以介绍公司、程序和服务，并在线接收订单的公司主页程序，支持深色/浅色主题和多语言。', '
+这是您正在浏览的正确网主页的源代码。它是一个公司主页程序，在介绍公司的同时介绍程序和服务，还可以在线接收订单。
+
+· 公司介绍、公告、常见问题(FAQ)、咨询
+· 程序列表与详细介绍(截图、体验、GitHub、下载链接)
+· 服务(商品)列表、在线下单与订单记录查询
+· 支持深色/浅色主题和多语言(韩语、英语、日语、中文、西班牙语)
+· 在管理后台管理程序、商品、订单、咨询、公告等所有内容
+
+当小公司或独立开发者需要一个展示自己作品和服务、接受委托的网站时，可以直接使用，也可以修改后使用。
+'],
+    2 => ['正确网社区', '拥有自由交流、问答、博客、图库、招聘求职和二手市场版块的会员社区程序。支持社交登录和积分，目前正在实际运营。', '
+会员之间发帖、评论、互相交流的社区程序。目前正在 community.jedaeroweb.co.kr 实际运营。
+
+· 自由交流、问答、博客、图库版块
+· 招聘求职、二手市场版块
+· 评论、标签、公告
+· 会员注册与社交登录、按活动累积的积分记录
+· 在管理后台管理会员、帖子和分类
+
+适合作为兴趣小组、开发者社群、地区社区等会员之间分享信息的网站的基础。
+'],
+    3 => ['反向拍卖商城', '客户发布所需的施工内容后，多家商家参与竞标，客户比较报价、作品集和评价，选择满意的商家进行的反向拍卖商城程序。', '
+连接需要室内装修等施工的客户与施工商家的反向拍卖式商城程序。
+
+客户把想要的施工内容(空间、面积、楼层、材料、期望日程等)发布为公告后，多家商家提出价格和条件参与竞标。客户比较报价、商家信息、作品集和评价，选择满意的竞标进行。由于商家之间相互竞争，客户可以轻松找到条件优惠的商家。
+
+· 发布施工公告、商家竞标与中标(选择竞标)
+· 商家介绍、专业领域、作品集、施工评价
+· 材料模拟、预约、消息与通知
+· 商家积分充值与支付、商品销售与购物车
+· 博客、公告、常见问题(FAQ)、咨询
+· 在管理后台管理会员、商家、公告、竞标、支付和网站设置
+
+不仅是室内装修，搬家、清洁、维修等先报价再进行的服务都可以应用。
+'],
+    4 => ['简易宣传册', '介绍公司、店铺、团体的简易宣传册式主页。只包含介绍、沿革、公告、图库、咨询等必需功能，可以轻松快速地建好网站。', '
+介绍公司、店铺、团体或个人的简易宣传册式主页程序。没有复杂的功能，只包含介绍、宣传和接收咨询真正需要的功能。
+
+· 介绍页面与沿革
+· 公告、博客、图库
+· 咨询(按咨询类别接收)
+· 在管理后台直接修改内容和照片
+
+当需要小店铺或团体的主页、项目介绍页面这类轻便、能快速建好的网站时，可以马上使用。
+'],
+    5 => ['签名征集', '针对特定事项在线征集签名，并即时显示签名人数的签名运动程序。参与者可以在相关报道、爆料、建议版块中交流意见。', '
+针对特定事项在线征集签名，让参与者一起交流意见的签名运动程序。
+
+访客注册会员后即可参与签名，并能立即看到目前已有多少人签名。不止于签名，参与者还可以在相关报道、爆料、建议、表扬版块中交流意见，互相表达认同(推荐)。
+
+· 参与签名、签名人数与签名者名单公开
+· 相关报道、爆料、建议、表扬版块与评论
+· 公告、常见问题(FAQ)、图库
+· 社交登录
+· 在管理后台管理会员和帖子
+
+适合作为市民签名运动、请愿、宣传活动网站的基础。
+'],
+    6 => ['咖啡厅（小卖部）点单与管理', '面向咖啡厅、小卖部等小型门店的点单与管理程序。无需复杂的POS，只用必需的功能管理商品、订单、会员积分、多家门店和销售额。', '
+面向咖啡厅、小卖部、小餐馆等小型门店的轻便简单的点单与管理程序。取代昂贵复杂的POS，只包含真正需要的功能，在现场可以马上轻松使用。
+
+· 商品分类与商品(照片、价格)管理
+· 接单、订单记录与支付方式管理
+· 会员、会员组与会员类型管理
+· 会员积分的累积与使用
+· 多家门店管理与各门店设置
+· 销售额、收支记录管理与管理员权限设置
+
+特别适合学校或公司内部的小卖部、社区咖啡厅这类面向固定会员管理订单和积分的场所。
+'],
+    7 => ['购物商城', '登记商品并在线销售的购物商城程序。', nil],
+    8 => ['健身房管理', '在健身房、健身中心一站式管理会员登记与咨询、会员卡、私教课程、签到、储物柜和运动服租借、商品销售与销售额的程序。', '
+在健身房、健身中心一站式管理会员、课程、租借等的程序。
+
+· 会员登记与咨询记录、来访渠道、体重记录
+· 会员卡、私教(PT)等课程报名与教练分配
+· 签到管理
+· 储物柜、运动服租借管理
+· 商品销售与订单、支付、销售额分析
+· 向会员发送消息与保存常用语
+· 员工、教练、多家门店管理
+· 运动信息介绍与公告
+
+在会员页面，会员可以自己购买会员卡并查看自己的使用记录。
+'],
+    9 => ['数值分析计算器', '求出四次及以下方程的全部实数解并绘制图像，逐步比较牛顿-拉弗森法、割线法、二分法和试位法逼近解的过程的免费计算器。', '
+输入四次及以下的方程，即可求出全部实数解并在图像上标出，同时逐步展示几种代表性的数值分析方法逼近解的过程。目前在 na.jedaeroweb.co.kr 免费提供。
+
+· 可直接书写 x^4、小数、分数等的方程输入，以及按系数输入
+· 实数解与函数图像(拖动移动、放大、缩小)
+· 逐步查看牛顿-拉弗森法、割线法、二分法、试位法的计算过程
+· 比较四种方法对同一个解的结果与步数
+· 点击图像即可更改初始值和区间
+· 输入记录、深色/浅色主题，支持9种语言
+· 解法原理说明与常见问题(FAQ)
+
+适合学习数值分析的学生直观地比较各方法的差异和收敛过程，也适合需要快速求方程解的场合。
+'],
+    10 => ['快递分拣拼图', '在限定时间内把传送带上涌来的快递分拣到正确RT的免费网页游戏。通关全部五条线，用昵称一争排名吧。', '
+在限定时间内把传送带上源源不断涌来的快递分拣到正确RT(笼车)的免费网页游戏。可以原汁原味地体验物流中心兼职和快递分拣工作的紧张感。目前在 sorter.jedaeroweb.co.kr 运营。
+
+玩法
+· 把传送带上的快递拖到编号相同的RT里。
+· 看不到编号的快递(???)点一下即可确认编号。
+· 破损的快递放进破损RT，送错的快递放进错分RT。
+· 装满的RT送出去，换上新的RT。
+· 不让快递掉到地上，坚持到下班时间就能进入下一条线。
+
+从新人培训到正式员工，挑战通关全部五条线吧。分数可以用昵称登记，争夺今日和总排名，支持9种语言。
+']
+  },
+  es: {
+    1 => ['Página web de Jedaeroweb', 'La página web de Jedaeroweb que estás viendo ahora mismo. Un programa de web corporativa que presenta la empresa, sus programas y servicios y recibe pedidos online, con temas claro/oscuro y varios idiomas.', '
+Este es el código fuente de la página web de Jedaeroweb que estás viendo ahora mismo. Es un programa de web corporativa que presenta la empresa junto con sus programas y servicios, y que incluso puede recibir pedidos online.
+
+· Presentación de la empresa, avisos, preguntas frecuentes (FAQ) y consultas
+· Lista de programas con presentación detallada (capturas, demos, enlaces a GitHub y descargas)
+· Lista de servicios (productos), pedidos online y consulta del historial de pedidos
+· Temas oscuro/claro y varios idiomas (coreano, inglés, japonés, chino y español)
+· Panel de administración para gestionar todo: programas, productos, pedidos, consultas, avisos y más
+
+Es una buena opción, tal cual o con tus propios cambios, cuando una pequeña empresa o un desarrollador independiente necesita un sitio para presentar su trabajo y sus servicios y recibir encargos.
+'],
+    2 => ['Comunidad Jedaeroweb', 'Un programa de comunidad de miembros con foros de charla, preguntas y respuestas, blog, galería, empleo y mercadillo. Admite inicio de sesión social y puntos, y funciona como servicio real.', '
+Un programa de comunidad donde los miembros escriben publicaciones, dejan comentarios y conversan entre sí. Actualmente funciona como servicio real en community.jedaeroweb.co.kr.
+
+· Foros de charla libre, preguntas y respuestas, blog y galería
+· Foros de empleo y de mercadillo
+· Comentarios, etiquetas y avisos
+· Registro, inicio de sesión social e historial de puntos obtenidos por actividad
+· Panel de administración para gestionar miembros, publicaciones y categorías
+
+Es una buena base para sitios donde los miembros comparten información, como clubes, grupos de desarrolladores y comunidades locales.
+'],
+    3 => ['Mercado de subasta inversa', 'El cliente publica el trabajo que necesita, varias empresas pujan y el cliente compara presupuestos, portafolios y reseñas para elegir la que más le guste. Un programa de tienda de subasta inversa.', '
+Un programa de tienda de subasta inversa que conecta a clientes que necesitan reformas u otras obras con empresas que las realizan.
+
+Cuando el cliente publica el trabajo que quiere (espacio, superficie, planta, materiales, fechas deseadas, etc.), varias empresas pujan con sus precios y condiciones. El cliente compara los presupuestos, la información de cada empresa, sus portafolios y reseñas, y elige la puja que más le guste. Como las empresas compiten entre sí, el cliente encuentra fácilmente una con buenas condiciones.
+
+· Publicación de trabajos, pujas de empresas y adjudicación (elección de puja)
+· Perfiles de empresas, especialidades, portafolios y reseñas de trabajos
+· Simulación de materiales, reservas, mensajes y notificaciones
+· Recarga de puntos y pagos para empresas, venta de productos y carrito
+· Blog, avisos, preguntas frecuentes (FAQ) y consultas
+· Panel de administración para gestionar miembros, empresas, trabajos, pujas, pagos y ajustes del sitio
+
+Además de reformas, se puede aplicar a cualquier servicio que funcione con presupuestos, como mudanzas, limpieza o reparaciones.
+'],
+    4 => ['Folleto sencillo', 'Una web sencilla tipo folleto para presentar una empresa, tienda u organización. Solo tiene lo esencial (presentación, historia, avisos, galería y consultas) para crear un sitio de forma rápida y ligera.', '
+Un programa de web sencilla tipo folleto para presentar una empresa, tienda, organización o persona. Deja fuera las funciones complejas e incluye solo lo que de verdad hace falta para presentarse, promocionarse y recibir consultas.
+
+· Página de presentación e historia
+· Avisos, blog y galería
+· Consultas (recibidas por tipo de consulta)
+· Panel de administración donde editas tú mismo los textos y las fotos
+
+Puedes usarlo enseguida cuando necesites un sitio ligero y rápido de montar, como la web de una pequeña tienda u organización o la página de presentación de un proyecto.
+'],
+    5 => ['Recogida de firmas', 'Un programa de campaña que recoge firmas online sobre un tema y muestra al momento cuántas personas han firmado. Los participantes pueden opinar en los foros de noticias, avisos y propuestas.', '
+Un programa de campañas de firmas que recoge firmas online sobre un tema concreto y permite que los participantes compartan sus opiniones.
+
+Los visitantes se registran como miembros para firmar y pueden ver al momento cuántas personas han firmado hasta ahora. No se queda en las firmas: en los foros de noticias relacionadas, avisos, propuestas y elogios, los participantes intercambian opiniones y se muestran su apoyo (recomendaciones).
+
+· Firma, número de firmantes y lista pública de firmantes
+· Foros de noticias relacionadas, avisos, propuestas y elogios con comentarios
+· Avisos, preguntas frecuentes (FAQ) y galería
+· Inicio de sesión social
+· Panel de administración para gestionar miembros y publicaciones
+
+Es una buena base para campañas ciudadanas de firmas, peticiones y sitios de campañas.
+'],
+    6 => ['Pedidos y gestión de cafetería (tienda)', 'Un programa de pedidos y gestión para pequeños negocios como cafeterías y tiendas. Gestiona productos, pedidos, puntos de miembros, varias sucursales y ventas solo con lo esencial, sin un TPV complejo.', '
+Un programa de pedidos y gestión ligero y sencillo para pequeños negocios como cafeterías, tiendas y restaurantes pequeños. En lugar de un TPV caro y complicado, incluye solo las funciones que de verdad hacen falta, para que sea fácil de usar en el local desde el primer día.
+
+· Categorías de productos y productos (fotos, precios)
+· Recepción de pedidos, historial de pedidos y métodos de pago
+· Miembros, grupos de miembros y tipos de miembro
+· Acumulación y uso de puntos de miembros
+· Varias sucursales (tiendas) y ajustes por sucursal
+· Registro de ventas, ingresos y retiradas, y permisos de administrador
+
+Encaja especialmente bien donde se gestionan pedidos y puntos para un grupo fijo de miembros, como la tienda de un colegio o de una empresa, o una cafetería de barrio.
+'],
+    7 => ['Tienda online', 'Un programa de tienda online para publicar productos y venderlos por internet.', nil],
+    8 => ['Gestión de gimnasios', 'Un programa que gestiona todo en un gimnasio o centro de fitness: altas y consultas de socios, bonos, clases de PT, asistencia, alquiler de taquillas y ropa, venta de productos e ingresos.', '
+Un programa que gestiona en un solo lugar los socios, las clases, los alquileres y más de un gimnasio o centro de fitness.
+
+· Alta de socios, notas de consultas, cómo nos conocieron y registro de peso
+· Inscripción en bonos, PT y otras clases, y asignación de entrenadores
+· Control de asistencia (check-in)
+· Alquiler de taquillas y de ropa deportiva
+· Venta de productos, pedidos, pagos y análisis de ingresos
+· Envío de mensajes a socios y guardado de frases habituales
+· Gestión de personal, entrenadores y varias sucursales
+· Información sobre ejercicios y avisos
+
+En las páginas para socios, cada socio puede comprar sus bonos y consultar su propio historial de uso.
+'],
+    9 => ['Calculadora de análisis numérico', 'Una calculadora gratuita que encuentra todas las raíces reales de ecuaciones de hasta grado 4, dibuja la gráfica y compara paso a paso cómo los métodos de Newton-Raphson, secante, bisección y regula falsi llegan a la raíz.', '
+Introduce una ecuación de grado 4 o menor y esta calculadora encuentra todas sus raíces reales, las marca en la gráfica y muestra paso a paso cómo los principales métodos de análisis numérico se acercan a cada raíz. Actualmente está disponible gratis en na.jedaeroweb.co.kr.
+
+· Introduce la ecuación tal como la escribirías (x^4, decimales, fracciones) o por coeficientes
+· Raíces reales y gráfica de la función (arrastra para moverla, acerca y aleja)
+· Cálculo paso a paso con los métodos de Newton-Raphson, de la secante, de bisección y de regula falsi
+· Compara los resultados y el número de pasos de los cuatro métodos para una misma raíz
+· Haz clic en la gráfica para cambiar al momento el valor inicial o el intervalo
+· Historial de entradas, temas oscuro/claro y 9 idiomas
+· Explicación de cómo funcionan los métodos y preguntas frecuentes (FAQ)
+
+Es útil para estudiantes de análisis numérico que quieren ver las diferencias entre métodos y cómo convergen, o para cualquiera que necesite las raíces de una ecuación rápidamente.
+'],
+    10 => ['Puzle de clasificación de paquetes', 'Un juego web gratuito en el que clasificas en el RT correcto los paquetes que llegan sin parar por una cinta transportadora antes de que se acabe el tiempo. Supera las cinco líneas y compite en el ranking con tu apodo.', '
+Un juego web gratuito en el que clasificas en el RT (contenedor con ruedas) correcto los paquetes que llegan sin parar por una cinta transportadora antes de que se acabe el tiempo. Vive tal cual la tensión de un trabajo temporal en un centro logístico clasificando paquetes. Actualmente funciona en sorter.jedaeroweb.co.kr.
+
+Cómo jugar
+· Arrastra cada paquete de la cinta al RT con el mismo número.
+· Toca los paquetes cuyo número no se ve (???) para descubrirlo.
+· Mete los paquetes dañados en el RT de dañados y los que llegaron por error en el RT de mal clasificados.
+· Envía los RT llenos y cámbialos por otros nuevos.
+· Aguanta hasta el final del turno sin dejar caer ningún paquete al suelo para pasar a la siguiente línea.
+
+Intenta superar las cinco líneas, desde la formación de nuevos empleados hasta la plantilla fija. Registra tu puntuación con un apodo para competir en el ranking del día y en el general. El juego está disponible en 9 idiomas.
+']
+  }
 }
 
-program_en.each do |id, (title, description)|
-  program = Program.find(id)
-  program.title = title
-  program.description = description
-  program.save!
+program_translations.each do |locale, programs|
+  I18n.locale = locale
+
+  programs.each do |id, (title, description, content)|
+    program = Program.find(id)
+    program.title = title
+    program.description = description
+    program.save!
+
+    next unless content
+
+    program_content = ProgramContent.find(id)
+    program_content.content = content
+    program_content.save!
+  end
 end
-
-program_content1 = ProgramContent.find(1)
-program_content1.content = '
-The Jedaeroweb homepage
-It has basic features such as company introduction and inquiries, plus choosing a program and ordering it.
-'
-program_content1.save!
-
-I18n.locale = :'zh-CN'
-
-program_zh = {
-  1 => ['正确网主页', '您正在浏览的正确网主页，用于公司介绍。'],
-  2 => ['正确网社区', '会员之间交流沟通的社区程序。'],
-  3 => ['反向拍卖商城', '买家从卖家的竞标中挑选满意的一方进行交易的程序。'],
-  4 => ['简易宣传册', '用于介绍的简易宣传册程序。'],
-  5 => ['签名征集', '针对特定事项征集签名并进行社区意见交流的程序。'],
-  6 => ['咖啡厅（小卖部）点单与管理', '在咖啡厅、小卖部等场所管理会员、商品、订单等的程序。'],
-  7 => ['购物商城', '购物商城程序。'],
-  8 => ['健身房管理', '在健身房管理会员、课程、租借等的程序。'],
-  9 => ['数值分析计算器', '求四次及以下方程的实数解并绘制图像，比较牛顿-拉弗森法、割线法、二分法和试位法的计算过程。'],
-  10 => ['快递分拣拼图', '在限定时间内分拣传送带上涌来的快递的免费网页游戏。']
-}
-
-program_zh.each do |id, (title, description)|
-  program = Program.find(id)
-  program.title = title
-  program.description = description
-  program.save!
-end
-
-program_content1 = ProgramContent.find(1)
-program_content1.content = '
-正确网主页
-具备公司介绍、咨询等基本功能，以及选择程序并下单的功能。
-'
-program_content1.save!
-
-I18n.locale = :ja
-
-program_ja = {
-  1 => ['Jedaeroweb ホームページ', 'いまご覧いただいている Jedaeroweb のホームページです。会社紹介用のサイトです。'],
-  2 => ['Jedaeroweb コミュニティ', '会員同士で交流できるコミュニティプログラムです。'],
-  3 => ['逆オークションモール', '購入者が販売者の入札の中から気に入ったものを選んで取引を進めるプログラムです。'],
-  4 => ['シンプル紹介パンフレット', '紹介を目的としたシンプルなパンフレットプログラムです。'],
-  5 => ['署名集め', '特定のテーマについて署名を集め、コミュニティで意見を交換するプログラムです。'],
-  6 => ['カフェ(売店)注文・管理', 'カフェや売店などで会員・商品・注文などを管理するプログラムです。'],
-  7 => ['ショッピングモール', 'ショッピングモールのプログラムです。'],
-  8 => ['ジム管理', 'ジムで会員・受講・レンタルなどを管理するプログラムです。'],
-  9 => ['数値解析計算機', '4次以下の方程式の実数解を求めてグラフで表示し、ニュートン・ラフソン法、割線法、二分法、はさみうち法の計算過程を比較するプログラムです。'],
-  10 => ['宅配仕分けパズル', 'ベルトコンベアから次々と流れてくる荷物を制限時間内に仕分ける無料のWebゲームです。']
-}
-
-program_ja.each do |id, (title, description)|
-  program = Program.find(id)
-  program.title = title
-  program.description = description
-  program.save!
-end
-
-program_content1 = ProgramContent.find(1)
-program_content1.content = '
-Jedaeroweb のホームページ
-会社紹介やお問い合わせなどの基本機能に加え、プログラムを選んで注文する機能があります。
-'
-program_content1.save!
-
-I18n.locale = :es
-
-program_es = {
-  1 => ['Página web de Jedaeroweb', 'La página web de Jedaeroweb que estás viendo ahora mismo. Un sitio de presentación de la empresa.'],
-  2 => ['Comunidad Jedaeroweb', 'Un programa de comunidad donde los miembros pueden conversar entre sí.'],
-  3 => ['Mercado de subasta inversa', 'Un programa en el que los compradores eligen la oferta que más les gusta entre las de los vendedores y continúan con ella.'],
-  4 => ['Folleto sencillo', 'Un programa de folleto sencillo para presentar algo.'],
-  5 => ['Recogida de firmas', 'Un programa para recoger firmas sobre un tema e intercambiar opiniones en una comunidad.'],
-  6 => ['Pedidos y gestión de cafetería (tienda)', 'Un programa para gestionar miembros, productos y pedidos en cafeterías, tiendas y negocios similares.'],
-  7 => ['Tienda online', 'Un programa de tienda online.'],
-  8 => ['Gestión de gimnasios', 'Un programa para gestionar miembros, clases, alquileres y más en un gimnasio.'],
-  9 => ['Calculadora de análisis numérico', 'Encuentra las raíces reales de ecuaciones de hasta grado 4, dibuja la gráfica y compara los pasos de los métodos de Newton-Raphson, de la secante, de bisección y de regula falsi.'],
-  10 => ['Puzle de clasificación de paquetes', 'Un juego web gratuito en el que clasificas los paquetes que llegan sin parar por una cinta transportadora antes de que se acabe el tiempo.']
-}
-
-program_es.each do |id, (title, description)|
-  program = Program.find(id)
-  program.title = title
-  program.description = description
-  program.save!
-end
-
-program_content1 = ProgramContent.find(1)
-program_content1.content = '
-La página web de Jedaeroweb
-Tiene funciones básicas como la presentación de la empresa y las consultas, además de la posibilidad de elegir un programa y pedirlo.
-'
-program_content1.save!
 
 # 링크 이름: 한국어 이름 기준으로 번역 (github 은 번역 없이 한국어 값 그대로 사용)
 program_link_titles = {

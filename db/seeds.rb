@@ -73,16 +73,16 @@ ProgramCategory.create!(:id=>8,:program_language_id=>4,:title=>'Jquery',:link=>'
 
 
 # picture: 다크 테마용(기본), light_picture: 라이트 테마용(선택)
-Program.create!(:id=>1,:title=>'제대로웹 홈페이지',:description=>'현재 보고계시는 제대로웹의 홈페이지입니다. 회사 소개용',program_pictures_attributes: [{ picture: File.open(Rails.root.join("public", "images", "company2.jpg")), light_picture: File.open(Rails.root.join("public", "images", "company2_light.jpg")) }])
-Program.create!(:id=>2,:title=>'제대로웹 커뮤니티',:description=>'회원끼리 소통하는 커뮤니티 프로그램',program_pictures_attributes: [{ picture: File.open(Rails.root.join("public", "images", "community3.jpg")), light_picture: File.open(Rails.root.join("public", "images", "community3_light.jpg")) }])
-Program.create!(:id=>3,:title=>'역경매 쇼핑몰',:description=>'구매자가 판매자들의 입찰중 마음에 드는 것을 골라 진행 하는 프로그램입니다.',program_pictures_attributes: [{ picture: File.open(Rails.root.join("public", "images", "interior2.jpg")), light_picture: File.open(Rails.root.join("public", "images", "interior2_light.jpg")) }])
-Program.create!(:id=>4,:title=>'간단 소개 팜플릿',:description=>'소개 목적으로 쓰는 간단한 팜플릿 프로그램',program_pictures_attributes: [{ picture: File.open(Rails.root.join("public", "images", "pamphlet2.jpg")), light_picture: File.open(Rails.root.join("public", "images", "pamphlet2_light.jpg")) }])
-Program.create!(:id=>5,:title=>'서명받기',:description=>'특정 사안에 대해 서명 받고 커뮤니티 의견 교환하는 프로그램',program_pictures_attributes: [{ picture: File.open(Rails.root.join("public", "images", "signature_movement2.jpg")), light_picture: File.open(Rails.root.join("public", "images", "signature_movement2_light.jpg")) }])
-Program.create!(:id=>6,:title=>'카페(매점)주문,관리',:description=>'카페,매점등에서 회원,상품,주문등을 관리하는 프로그램입니다.',program_pictures_attributes: [{ picture: File.open(Rails.root.join("public", "images", "cafe4.jpg")), light_picture: File.open(Rails.root.join("public", "images", "cafe4_light.jpg")) }])
-Program.create!(:id=>7,:title=>'쇼핑몰',:description=>'쇼핑몰 프로그램입니다',enable: false)
-Program.create!(:id=>8,:title=>'헬스장관리',:description=>'헬스장에서 회원,수강,대여등을 관리하는 프로그램입니다.',program_pictures_attributes: [{ picture: File.open(Rails.root.join("public", "images", "fitness1.jpg")), light_picture: File.open(Rails.root.join("public", "images", "fitness1_light.jpg")) }],enable: false)
-Program.create!(:id=>9,:title=>'수치해석 계산기',:description=>'4차 이하 방정식의 실수해를 찾아 그래프로 보여주고 뉴턴-랩슨법,할선법,이분법,가위치법의 계산 과정을 비교하는 프로그램입니다.',program_pictures_attributes: [{ picture: File.open(Rails.root.join("public", "images", "numerical_analysis1.jpg")), light_picture: File.open(Rails.root.join("public", "images", "numerical_analysis1_light.jpg")) }])
-Program.create!(:id=>10,:title=>'택배 분류 퍼즐',:description=>'컨베이어 벨트로 쏟아지는 택배를 제한된 시간 안에 분류하는 무료 웹게임입니다.',program_pictures_attributes: [{ picture: File.open(Rails.root.join("public", "images", "parcel_sorter1.jpg")), light_picture: File.open(Rails.root.join("public", "images", "parcel_sorter1_light.jpg")) }])
+Program.create!(:id=>1,:title=>'제대로웹 홈페이지',:description=>'지금 보고 계신 제대로웹 홈페이지입니다. 회사와 프로그램, 서비스를 소개하고 온라인 주문까지 받을 수 있는 회사 홈페이지 프로그램으로, 다크/라이트 테마와 다국어를 지원합니다.',program_pictures_attributes: [{ picture: File.open(Rails.root.join("public", "images", "company3.jpg")), light_picture: File.open(Rails.root.join("public", "images", "company3_light.jpg")) }])
+Program.create!(:id=>2,:title=>'제대로웹 커뮤니티',:description=>'자유 이야기, 질문과 답변, 블로그, 갤러리, 구인구직, 장터 게시판을 갖춘 회원 커뮤니티 프로그램입니다. 소셜 로그인과 포인트 적립을 지원하며 실제로 운영 중입니다.',program_pictures_attributes: [{ picture: File.open(Rails.root.join("public", "images", "community3.jpg")), light_picture: File.open(Rails.root.join("public", "images", "community3_light.jpg")) }])
+Program.create!(:id=>3,:title=>'역경매 쇼핑몰',:description=>'고객이 원하는 시공 내용을 공고로 올리면 여러 업체가 입찰하고, 고객이 견적과 포트폴리오, 후기를 비교해 마음에 드는 업체를 골라 진행하는 역경매 쇼핑몰 프로그램입니다.',program_pictures_attributes: [{ picture: File.open(Rails.root.join("public", "images", "interior2.jpg")), light_picture: File.open(Rails.root.join("public", "images", "interior2_light.jpg")) }])
+Program.create!(:id=>4,:title=>'간단 소개 팜플릿',:description=>'회사, 가게, 단체를 소개하는 간단한 팜플릿형 홈페이지입니다. 소개, 연혁, 공지사항, 갤러리, 문의하기 등 꼭 필요한 기능만 담아 가볍고 빠르게 사이트를 만들 수 있습니다.',program_pictures_attributes: [{ picture: File.open(Rails.root.join("public", "images", "pamphlet2.jpg")), light_picture: File.open(Rails.root.join("public", "images", "pamphlet2_light.jpg")) }])
+Program.create!(:id=>5,:title=>'서명받기',:description=>'특정 사안에 대해 온라인으로 서명을 받고 서명자 수를 바로 보여주는 서명 운동 프로그램입니다. 관련 기사, 제보, 제안 게시판에서 참여자끼리 의견을 나눌 수 있습니다.',program_pictures_attributes: [{ picture: File.open(Rails.root.join("public", "images", "signature_movement2.jpg")), light_picture: File.open(Rails.root.join("public", "images", "signature_movement2_light.jpg")) }])
+Program.create!(:id=>6,:title=>'카페(매점)주문,관리',:description=>'카페, 매점 같은 소규모 매장을 위한 주문, 관리 프로그램입니다. 상품과 주문, 회원 포인트, 여러 지점, 매출까지 복잡한 POS 없이 꼭 필요한 기능만으로 관리합니다.',program_pictures_attributes: [{ picture: File.open(Rails.root.join("public", "images", "cafe4.jpg")), light_picture: File.open(Rails.root.join("public", "images", "cafe4_light.jpg")) }])
+Program.create!(:id=>7,:title=>'쇼핑몰',:description=>'상품을 등록하고 온라인으로 판매하는 쇼핑몰 프로그램입니다.',enable: false)
+Program.create!(:id=>8,:title=>'헬스장관리',:description=>'헬스장, 피트니스 센터에서 회원 등록과 상담, 이용권, PT 수강, 출석, 락커와 운동복 대여, 상품 판매와 매출까지 한 곳에서 관리하는 프로그램입니다.',program_pictures_attributes: [{ picture: File.open(Rails.root.join("public", "images", "fitness1.jpg")), light_picture: File.open(Rails.root.join("public", "images", "fitness1_light.jpg")) }],enable: false)
+Program.create!(:id=>9,:title=>'수치해석 계산기',:description=>'4차 이하 방정식의 실수해를 모두 찾아 그래프로 보여주고, 뉴턴-랩슨법, 할선법, 이분법, 가위치법이 해를 찾아가는 과정을 단계별로 비교하는 무료 계산기입니다.',program_pictures_attributes: [{ picture: File.open(Rails.root.join("public", "images", "numerical_analysis1.jpg")), light_picture: File.open(Rails.root.join("public", "images", "numerical_analysis1_light.jpg")) }])
+Program.create!(:id=>10,:title=>'택배 분류 퍼즐',:description=>'컨베이어 벨트로 쏟아지는 택배를 제한 시간 안에 알맞은 RT로 분류하는 무료 웹게임입니다. 다섯 개 라인을 통과하고 닉네임으로 순위를 겨뤄 보세요.',program_pictures_attributes: [{ picture: File.open(Rails.root.join("public", "images", "parcel_sorter1.jpg")), light_picture: File.open(Rails.root.join("public", "images", "parcel_sorter1_light.jpg")) }])
 
 
 # 프로그램 상세 소개글 (ProgramContent id = Program id, simple_format 으로 출력: 빈 줄 = 문단, 줄바꿈 = <br>)
@@ -93,7 +93,7 @@ program_contents = {
 · 회사 소개, 공지사항, 자주 묻는 질문(FAQ), 문의하기
 · 프로그램 목록과 상세 소개 (스크린샷, 체험, github, 다운로드 링크)
 · 서비스(상품) 목록과 온라인 주문, 주문 내역 확인
-· 다크/라이트 테마와 다국어(한국어, 영어, 일본어, 중국어) 지원
+· 다크/라이트 테마와 다국어(한국어, 영어, 일본어, 중국어, 스페인어) 지원
 · 관리자 화면에서 프로그램, 상품, 주문, 문의, 공지 등 모든 내용 관리
 
 작은 회사나 1인 개발사가 자신의 작업물과 서비스를 소개하고 의뢰를 받는 사이트가 필요할 때 그대로 쓰거나 고쳐서 쓰기 좋습니다.
