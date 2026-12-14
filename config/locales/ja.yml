@@ -152,6 +152,8 @@ ja:
   there_are_n_programs : "プログラムが<strong class=\"mark\">%{count}件</strong>あります"
   program_link_github : "GitHubリポジトリ"
   program_link_download : "ソースをダウンロード (ZIP)"
+  program_link_service_badge : "運営中"
+  program_link_demo_badge : "デモ"
   program_overview : "プログラム紹介"
   program_pager : "プログラム移動"
   prev_program : "前のプログラム"

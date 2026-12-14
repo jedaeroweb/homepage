@@ -5,7 +5,8 @@ module ApplicationHelper
     { code: 'ko',    label: '한국어' },
     { code: 'en',    label: 'English' },
     { code: 'ja',    label: '日本語' },
-    { code: 'zh-CN', label: '简体中文' }
+    { code: 'zh-CN', label: '简体中文' },
+    { code: 'es',    label: 'Español' }
   ].freeze
 
   def site_languages
@@ -18,7 +19,7 @@ module ApplicationHelper
 
   # 현재 페이지를 유지한 채 언어만 바꾸는 URL
   def switch_locale_url(code)
-    # 홈은 언어별 전용 주소(/en, /ja, /ch)가 canonical.
+    # 홈은 언어별 전용 주소(/en, /ja, /ch, /es)가 canonical.
     # 기본 언어(ko)는 /?locale=ko 로 보내야 세션 언어가 바뀐 뒤 / 로 301 이동한다.
     if controller_path == 'home' && action_name == 'index' && code != I18n.default_locale.to_s
       return localized_home_path(code)
@@ -74,6 +75,7 @@ module ApplicationHelper
     life_buoy: '<circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/>',
     github: '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',
     download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+    link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
     # 메인 페이지
     gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>',
     code_xml: '<path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/>',

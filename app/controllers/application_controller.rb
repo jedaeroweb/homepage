@@ -9,7 +9,7 @@ class ApplicationController < ActionController::Base
   def before_init
   end
 
-  OG_LOCALES = { "ko" => "ko_KR", "en" => "en_US", "ja" => "ja_JP", "zh-CN" => "zh_CN" }.freeze
+  OG_LOCALES = { "ko" => "ko_KR", "en" => "en_US", "ja" => "ja_JP", "zh-CN" => "zh_CN", "es" => "es_ES" }.freeze
 
   def default_meta_tags
     meta_title       = @title.presence || @controller_name.presence || t(:default_title)
@@ -150,9 +150,9 @@ class ApplicationController < ActionController::Base
 
   # 언어별 대체 URL (hreflang)
   # 기본 언어는 locale 파라미터 없이, 나머지는 ?locale=xx 로 노출
-  HOME_LOCALE_PATHS = { "ko" => "/", "en" => "/en", "ja" => "/ja", "zh-CN" => "/ch" }.freeze
+  HOME_LOCALE_PATHS = { "ko" => "/", "en" => "/en", "ja" => "/ja", "zh-CN" => "/ch", "es" => "/es" }.freeze
 
-  # 언어별 홈 주소 (/, /en, /ja, /ch)
+  # 언어별 홈 주소 (/, /en, /ja, /ch, /es)
   def localized_home_path(locale = I18n.locale)
     HOME_LOCALE_PATHS.fetch(locale.to_s, root_path)
   end

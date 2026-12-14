@@ -92,6 +92,6 @@ class Admin::FaqsController < Admin::AdminController
 
   # Never trust parameters from the scary internet, only allow the white list through.
   def faq_params
-    params.require(:faq).permit(:faq_category_id, :title, :enable, :content, :content_en, :content_ja, :content_zh_cn)
+    params.require(:faq).permit(:faq_category_id, :title, :enable, :content, :content_en, :content_ja, :content_zh_cn, :content_es)
   end
 end

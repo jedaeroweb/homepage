@@ -281,6 +281,15 @@ $footer-height: 120px;
 // 목록의 GitHub/다운로드 아이콘 링크 (툴팁은 tooltip_controller)
 .program-links:has(.program-link-icon) {column-gap:.5rem}
 .program-links li:has(.btn) + li:has(.program-link-icon) {margin-left:.5rem}
+.program-links li.program-link-service-item {flex-basis:100%;min-width:0}
+// 목록의 체험 링크: 링크 아이콘 + 주소 + 서비스/데모 배지
+.program-link-url {display:inline-flex;align-items:center;gap:.5rem;max-width:100%;padding:.45rem .5rem .45rem .85rem;border:1px solid var(--bs-primary-border-subtle);border-radius:999px;background-color:var(--bs-primary-bg-subtle);color:var(--bs-primary-text-emphasis);font-weight:600;text-decoration:none;transition:color .15s,border-color .15s,background-color .15s}
+.program-link-url:hover, .program-link-url:focus-visible {color:#fff;border-color:var(--bs-primary);background-color:var(--bs-primary)}
+.program-link-url-icon {flex-shrink:0}
+.program-link-url-text {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.program-link-badge {flex-shrink:0;padding:.2em .65em;border-radius:999px;font-size:.75rem;font-weight:700;line-height:1.4;color:#fff;background-color:var(--bs-success)}
+.program-link-url.is-demo .program-link-badge {color:#212529;background-color:var(--bs-warning)}
+.program-link-url:hover .program-link-badge, .program-link-url:focus-visible .program-link-badge {color:var(--bs-primary);background-color:#fff}
 .program-link-icon {display:inline-flex;align-items:center;justify-content:center;width:2.4rem;height:2.4rem;border:1px solid var(--bs-border-color);border-radius:50%;color:var(--bs-body-color);background-color:var(--bs-body-bg);transition:color .15s,border-color .15s,background-color .15s}
 .program-link-icon:hover, .program-link-icon:focus-visible {color:var(--bs-primary);border-color:var(--bs-primary);background-color:var(--bs-primary-bg-subtle)}
 

@@ -1,4 +1,5 @@
-<%# 체험(service) 링크는 버튼. 저장소/다운로드는 기본 글자 링크, icons: true(목록)면 아이콘 + 툴팁 %>
+<%# 체험(service) 링크: 상세는 버튼, 목록(icons: true)은 링크 아이콘 + 주소 + 서비스/데모 배지.
+    저장소/다운로드는 기본 글자 링크, 목록이면 아이콘 + 툴팁 %>
 <% icons = local_assigns.fetch(:icons, false) %>
 <% icon_links = { ProgramLinkCategory::REPOSITORY => [:github, :program_link_github],
                   ProgramLinkCategory::DOWNLOAD => [:download, :program_link_download] } %>
@@ -6,14 +7,21 @@
 <% if links.any? %>
   <ul class="program-links">
     <% links.each do |link| %>
-      <li>
-        <% if icons && (icon, label_key = icon_links[link.program_link_category_id]) %>
+      <li<%= ' class="program-link-service-item"'.html_safe if icons && link.service? %>>
+        <% if icons && link.service? %>
+          <%= link_to link.link, target: '_blank', rel: 'noopener', title: link.title.strip,
+                      class: ['program-link-url', ('is-demo' if link.demo?)] do %>
+            <%= lucide_icon(:link, size: 16, css: 'program-link-url-icon') %>
+            <span class="program-link-url-text"><%= link.display_url %></span>
+            <span class="program-link-badge"><%= t(link.demo? ? :program_link_demo_badge : :program_link_service_badge) %></span>
+          <% end %>
+        <% elsif icons && (icon, label_key = icon_links[link.program_link_category_id]) %>
           <%= link_to lucide_icon(icon, size: 20), link.link, target: '_blank', rel: 'noopener',
                       class: 'program-link-icon', title: t(label_key), 'aria-label': t(label_key),
                       data: { controller: 'tooltip' } %>
         <% else %>
           <%= link_to link.title.strip, link.link, target: '_blank', rel: 'noopener',
-                      class: ('btn btn-primary' if link.program_link_category_id == ProgramLinkCategory::SERVICE) %>
+                      class: ('btn btn-primary' if link.service?) %>
         <% end %>
       </li>
     <% end %>

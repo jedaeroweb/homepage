@@ -1,4 +1,4 @@
-# 다국어 번역 데이터 (en / ja / zh-CN)
+# 다국어 번역 데이터 (en / ja / zh-CN / es)
 #
 # - db:seed 마지막에 함께 실행된다.
 # - 운영 서버처럼 데이터가 이미 있는 곳에서는 이 파일만 따로 실행한다:
@@ -55,6 +55,23 @@ faq_category2.save!
 
 faq_category3=FaqCategory.find(3)
 faq_category3.title='その他'
+faq_category3.save!
+
+
+
+
+I18n.locale = :es
+
+faq_category1=FaqCategory.find(1)
+faq_category1.title='Programas'
+faq_category1.save!
+
+faq_category2=FaqCategory.find(2)
+faq_category2.title='Servicios'
+faq_category2.save!
+
+faq_category3=FaqCategory.find(3)
+faq_category3.title='Otros'
 faq_category3.save!
 
 
@@ -117,6 +134,25 @@ faq_ja.each do |id, (title, content)|
   faq = Faq.find(id)
   faq.title = title
   faq.content_ja = content
+  faq.save!
+end
+
+I18n.locale = :es
+
+faq_es = {
+  1 => ['¿Qué tipo de programas son?', 'Están hechos con Ruby on Rails. Súbelos a un servidor y tendrás al instante un sitio web con muy buen aspecto funcionando.'],
+  2 => ['¿Qué servidor necesito?', 'Sirve cualquier servidor, pero para ejecutar el sitio web debe ser un servidor dedicado o virtual (no un alojamiento web compartido).'],
+  3 => ['¿Cómo lo instalo y lo configuro?', 'La instalación y la configuración pueden ser algo complicadas, pero cualquiera puede terminarlas siguiendo la guía de aquí. Si te resulta demasiado difícil o no tienes tiempo, solicita nuestro servicio y nos encargaremos enseguida.'],
+  4 => ['¿También creáis sitios web nuevos?', 'Por supuesto, si se trata de un sitio basado en uno de nuestros programas. Para cualquier otro tipo de sitio web, cuéntanos lo que necesitas y te asesoraremos y lo crearemos lo mejor posible.'],
+  5 => ['Necesito mantenimiento para un programa existente. ¿Podéis ayudarme?', 'Por supuesto, si se trata de un sitio basado en uno de nuestros programas, y también ofrecemos mantenimiento para cualquier otro tipo de sitio web.'],
+  6 => ['¿Los programas son adaptables (responsive)?', 'Sí. Todos los programas de aquí son adaptables por defecto.'],
+  7 => ['¿También desarrolláis apps?', 'Como los sitios son adaptables, creamos apps híbridas que los envuelven y también ofrecemos un servicio para publicarlas en las tiendas de apps.']
+}
+
+faq_es.each do |id, (title, content)|
+  faq = Faq.find(id)
+  faq.title = title
+  faq.content_es = content
   faq.save!
 end
 
@@ -212,11 +248,40 @@ Jedaeroweb のホームページ
 '
 program_content1.save!
 
+I18n.locale = :es
+
+program_es = {
+  1 => ['Página web de Jedaeroweb', 'La página web de Jedaeroweb que estás viendo ahora mismo. Un sitio de presentación de la empresa.'],
+  2 => ['Comunidad Jedaeroweb', 'Un programa de comunidad donde los miembros pueden conversar entre sí.'],
+  3 => ['Mercado de subasta inversa', 'Un programa en el que los compradores eligen la oferta que más les gusta entre las de los vendedores y continúan con ella.'],
+  4 => ['Folleto sencillo', 'Un programa de folleto sencillo para presentar algo.'],
+  5 => ['Recogida de firmas', 'Un programa para recoger firmas sobre un tema e intercambiar opiniones en una comunidad.'],
+  6 => ['Pedidos y gestión de cafetería (tienda)', 'Un programa para gestionar miembros, productos y pedidos en cafeterías, tiendas y negocios similares.'],
+  7 => ['Tienda online', 'Un programa de tienda online.'],
+  8 => ['Gestión de gimnasios', 'Un programa para gestionar miembros, clases, alquileres y más en un gimnasio.'],
+  9 => ['Calculadora de análisis numérico', 'Encuentra las raíces reales de ecuaciones de hasta grado 4, dibuja la gráfica y compara los pasos de los métodos de Newton-Raphson, de la secante, de bisección y de regula falsi.'],
+  10 => ['Puzle de clasificación de paquetes', 'Un juego web gratuito en el que clasificas los paquetes que llegan sin parar por una cinta transportadora antes de que se acabe el tiempo.']
+}
+
+program_es.each do |id, (title, description)|
+  program = Program.find(id)
+  program.title = title
+  program.description = description
+  program.save!
+end
+
+program_content1 = ProgramContent.find(1)
+program_content1.content = '
+La página web de Jedaeroweb
+Tiene funciones básicas como la presentación de la empresa y las consultas, además de la posibilidad de elegir un programa y pedirlo.
+'
+program_content1.save!
+
 # 링크 이름: 한국어 이름 기준으로 번역 (github 은 번역 없이 한국어 값 그대로 사용)
 program_link_titles = {
-  '체험(현재 서비스 중)' => { en: 'Live (in service)', ja: '体験(運営中)', 'zh-CN': '体验（正在运营）' },
-  '체험(데모)' => { en: 'Demo', ja: '体験(デモ)', 'zh-CN': '体验（演示）' },
-  '다운로드' => { en: 'Download', ja: 'ダウンロード', 'zh-CN': '下载' }
+  '체험(현재 서비스 중)' => { en: 'Live (in service)', ja: '体験(運営中)', 'zh-CN': '体验（正在运营）', es: 'En vivo (en servicio)' },
+  '체험(데모)' => { en: 'Demo', ja: '体験(デモ)', 'zh-CN': '体验（演示）', es: 'Demo' },
+  '다운로드' => { en: 'Download', ja: 'ダウンロード', 'zh-CN': '下载', es: 'Descargar' }
 }
 
 ProgramLink.find_each do |program_link|
@@ -238,7 +303,8 @@ end
 product_content_setup = {
   en: "\nStarting with setting up and installing the server your Jedaeroweb program will run on,\nwe configure and install the program so it runs on your own domain.\n",
   ja: "\nJedaeroweb のプログラムを動かすサーバーの設定・インストールから始めて、\nプログラムを設定・インストールし、ご自身のドメインで動くようにします。\n",
-  'zh-CN': "\n从运行正确网程序的服务器设置与安装开始，\n到程序的设置与安装，让它在您自己的域名下运行。\n"
+  'zh-CN': "\n从运行正确网程序的服务器设置与安装开始，\n到程序的设置与安装，让它在您自己的域名下运行。\n",
+  es: "\nEmpezando por la configuración e instalación del servidor en el que funcionará tu programa de Jedaeroweb,\nconfiguramos e instalamos el programa para que funcione en tu propio dominio.\n"
 }
 
 product_translations = {
@@ -295,6 +361,24 @@ product_translations = {
       7 => '服务器技术支持'
     },
     contents: { 1 => product_content_setup[:'zh-CN'], 2 => "\n正确网的程序\n", 3 => product_content_setup[:'zh-CN'], 4 => product_content_setup[:'zh-CN'], 5 => product_content_setup[:'zh-CN'] }
+  },
+  es: {
+    categories: {
+      1 => ['Instalación y configuración de programas de Jedaeroweb', 'Pon tu sitio web en marcha en tu propio dominio con un programa de Jedaeroweb.'],
+      2 => ['Personalización de programas de Jedaeroweb', 'Modificamos los programas de Jedaeroweb para que funcionen exactamente como quieres.'],
+      3 => ['Desarrollo y mantenimiento web y de apps', 'Creación de nuevos programas web o apps y mantenimiento de los programas que ya tienes.'],
+      4 => ['Servicios de servidor', 'Instalación, configuración, migración de servidores y más.']
+    },
+    products: {
+      1 => 'Instalación y configuración básica de programas de Jedaeroweb',
+      2 => 'Personalización de programas de Jedaeroweb',
+      3 => 'Corrección de problemas',
+      4 => 'Mejora de velocidad',
+      5 => 'Instalación y configuración de servidores',
+      6 => 'Migración de servidores',
+      7 => 'Soporte técnico de servidores'
+    },
+    contents: { 1 => product_content_setup[:es], 2 => "\nProgramas de Jedaeroweb\n", 3 => product_content_setup[:es], 4 => product_content_setup[:es], 5 => product_content_setup[:es] }
   }
 }
 

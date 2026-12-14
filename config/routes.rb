@@ -6,6 +6,7 @@ Rails.application.routes.draw do
   get 'ko', :to=> 'home#index',:defaults => { :locale => 'ko'}
   get 'ch', :to=> 'home#index',:defaults => { :locale => 'zh-CN'}
   get 'ja', :to=> 'home#index',:defaults => { :locale => 'ja'}
+  get 'es', :to=> 'home#index',:defaults => { :locale => 'es'}
 
   #faqs
   resources :faqs, only:[:index,:show]

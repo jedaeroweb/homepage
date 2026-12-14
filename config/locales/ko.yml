@@ -153,6 +153,8 @@ ko:
   there_are_n_programs : "프로그램이 <strong class=\"mark\">%{count}개</strong> 있습니다"
   program_link_github : "GitHub 저장소"
   program_link_download : "소스 다운로드 (ZIP)"
+  program_link_service_badge : "서비스 중"
+  program_link_demo_badge : "데모"
   program_overview : "프로그램 소개"
   program_pager : "프로그램 이동"
   prev_program : "이전 프로그램"

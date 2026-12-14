@@ -149,6 +149,8 @@ en:
   there_are_n_programs : "There are <strong class=\"mark\">%{count}</strong> programs"
   program_link_github : "GitHub repository"
   program_link_download : "Download source (ZIP)"
+  program_link_service_badge : "Live"
+  program_link_demo_badge : "Demo"
   program_overview : "About this program"
   program_pager : "Program navigation"
   prev_program : "Previous program"

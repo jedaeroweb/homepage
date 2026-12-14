@@ -26,7 +26,7 @@ SitemapGenerator::Sitemap.create(include_root: false) do
     add_group.call(paths, **opts)
   end
 
-  # 언어별 홈: / , /en , /ja , /ch
+  # 언어별 홈: / , /en , /ja , /ch , /es
   add_group.call(ApplicationController::HOME_LOCALE_PATHS.slice(*locales), priority: 1.0, changefreq: 'weekly')
 
   add_localized.call intro_path, {}, priority: 0.8, changefreq: 'monthly'

@@ -148,6 +148,8 @@ zh-CN:
   there_are_n_programs : "共有 <strong class=\"mark\">%{count}个</strong> 程序"
   program_link_github : "GitHub 仓库"
   program_link_download : "下载源代码 (ZIP)"
+  program_link_service_badge : "运营中"
+  program_link_demo_badge : "演示"
   program_overview : "程序介绍"
   program_pager : "程序导航"
   prev_program : "上一个程序"
