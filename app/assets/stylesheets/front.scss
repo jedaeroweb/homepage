@@ -79,7 +79,7 @@ mark, rp, rt, ruby, summary, time {display:inline;}
 #mom {clear:both;float:left;width:100%;padding:0}
 .page-header {margin-top:30px}
 .page-header div {border-bottom:1px solid #999;margin-bottom:40px}
-.page-header h2 {float:left;margin:0.4em 0;padding:0;font-weight:bold;color:#666}
+.page-header h1, .page-header h2 {float:left;margin:0.4em 0;padding:0;font-weight:bold;color:#666}
 .page-header nav  {float:right;margin:0}
 .page-header nav ol {margin:0;padding-right:0}
 .alert-success {clear:both}
@@ -223,7 +223,10 @@ $footer-height: 120px;
 .carousel-indicators [data-bs-target] {height:10px}
 
 .page-header {float:left;width:100%;margin:1rem 0;padding-bottom:7px;border-bottom:1px solid var(--bs-border-color)}
-.page-header h2 {float:left;margin-top:0.5rem;margin-bottom:0.5rem;font-weight:bold;text-transform: capitalize}
+.page-header h1, .page-header h2 {float:left;margin-top:0.5rem;margin-bottom:0.5rem;font-weight:bold;text-transform: capitalize}
+// h1 은 h2 와 같은 크기로. 문장형 제목(FAQ 질문 등)이 있어 첫 글자만 대문자
+.page-header h1 {font-size:clamp(1.325rem, 1.325rem + .9vw, 2rem);text-align:left;text-transform:none;word-break:keep-all}
+.page-header h1::first-letter {text-transform:uppercase}
 .page-header .breadcrumb  {float:right;margin:0;padding:0.5rem 1rem;background-color:var(--bs-secondary-bg);border-radius:0.5rem }
 
 

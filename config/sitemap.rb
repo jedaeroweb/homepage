@@ -15,7 +15,9 @@ SitemapGenerator::Sitemap.create(include_root: false) do
   end
 
   # 언어판 묶음 하나를 등록한다. paths: { "ko" => "/x", "en" => "/x?locale=en", ... }
+  # lastmod 를 주지 않으면 gem 이 매번 현재 시각을 넣어 검색엔진이 수정일을 믿지 않게 된다. 모르는 값은 비운다.
   add_group = lambda do |paths, **opts|
+    opts = { lastmod: nil }.merge(opts)
     alternates = paths.map { |locale, path| { href: "#{host}#{path}", lang: locale } }
     alternates << { href: "#{host}#{paths[default_locale]}", lang: "x-default" }
     paths.each_value { |path| add path, **opts, alternates: alternates }

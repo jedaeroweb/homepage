@@ -3,7 +3,7 @@ ja:
   service_name : 'Jedaeroweb'
   meta_description : 'Jedaeroweb 公式サイト。Web開発に役立つ無料のオープンソースと GitHub コード、コミュニティでの質問・回答、Rails/PHP などの Web 技術講座、必要に応じたカスタム開発サポートまで提供する開発者向けプラットフォームです。'
   meta_keywords : '無料ホームページ, ウェブサイト, Web制作, レスポンシブWeb, アプリ開発, オープンソース'
-  meta_image : 'https://assets.sleepinglion.pe.kr/sl.jpg'
+  meta_image : 'https://www.jedaeroweb.co.kr/images/og.jpg'
   meta_url : 'https://www.jedaeroweb.co.kr'
 
   language : '言語'
@@ -17,7 +17,7 @@ ja:
   site_full_url: 'https://www.jedaeroweb.co.kr'
   email_webmaster: 'admin@jedaeroweb.co.kr'
   title_separator : '-'
-  default_title : '無料オープンソースの Web 開発ソリューション、GitHub 公開コードとサポート付きコミュニティ・資料'
+  default_title : '無料オープンソースの Web プログラムと Web 開発'
 
   search : "検索"
   submit : "送信"
@@ -97,6 +97,20 @@ ja:
   order_email_help: '注文確認や関連情報を受け取るメールアドレスを入力してください'
   apply_order: '申込書を作成'
   program_screenshot_alt: '%{title}の画面'
+
+  # <title>. page_titles.<controller>.<action>
+  page_titles:
+    programs:
+      index: '無料オープンソース Web プログラム一覧'
+    faqs:
+      index: 'Web プログラムのよくある質問 (FAQ)'
+    intro:
+      company: '会社紹介'
+      service: 'Web 制作・設置・保守サービス'
+    contacts:
+      index: 'Web 制作・開発のお問い合わせ'
+    orders:
+      index: 'Web 制作・設置・保守のお申し込み'
 
   # ページごとの検索用説明 (meta description)。page_descriptions.<コントローラー>.<アクション>
   page_descriptions:

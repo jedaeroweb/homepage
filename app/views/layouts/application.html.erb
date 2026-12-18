@@ -3,8 +3,11 @@
 <head>
   <meta charset="utf-8">
   <%= display_meta_tags(default_meta_tags) %>
-  <meta name="author" content="jedaroweb">
-  <link rel="alternate" type="application/rss+xml" title="jedaroweb RSS Feed" href="<%= t(:site_full_url) %>/feed?format=rss">
+  <% unless seo_noindex? %>
+  <meta name="robots" content="max-image-preview:large">
+  <% end %>
+  <meta name="author" content="Jedaeroweb">
+  <link rel="alternate" type="application/rss+xml" title="Jedaeroweb RSS Feed" href="<%= t(:site_full_url) %>/feed?format=rss">
   <%= stylesheet_link_tag "front", :media => "all", "data-turbolinks-track" => true %>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -34,7 +37,7 @@
 <%= javascript_importmap_tags %>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-V619F1T844"></script>
-<script>
+<script nonce="<%= content_security_policy_nonce %>">
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());

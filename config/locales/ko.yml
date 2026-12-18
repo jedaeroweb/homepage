@@ -2,7 +2,7 @@ ko:
   application_name : '제대로웹'
   service_name : '제대로웹'
   meta_description : '제대로웹 공식 홈페이지. 웹개발에 필요한 무료 공개 소스 및 GitHub 코드, 커뮤니티 기반 질문·답변, 자료, Rails/PHP 등 웹 기술 강좌와 필요 시 맞춤 서비스 지원까지 제공하는 개발자 중심 플랫폼입니다'
-  meta_image : 'https://assets.sleepinglion.pe.kr/sl.jpg'
+  meta_image : 'https://www.jedaeroweb.co.kr/images/og.jpg'
   meta_url : 'https://www.jedaeroweb.co.kr'
 
   language : '언어'
@@ -16,7 +16,7 @@ ko:
   site_full_url: 'https://www.jedaeroweb.co.kr'
   email_webmaster: 'admin@jedaeroweb.co.kr'
   title_separator : '-'
-  default_title : '무료 공개 소스 기반 웹개발 솔루션, 깃허브 공개 코드 및 지원가능 커뮤니티와 자료'
+  default_title : '무료 오픈소스 웹 프로그램, 홈페이지 제작·웹개발 솔루션'
 
   search : "검색"
   submit : "제출"
@@ -96,6 +96,20 @@ ko:
   order_email_help: '주문 확인 및 관련 정보를 받으실 이메일 주소를 입력해주세요'
   apply_order: '신청서 작성'
   program_screenshot_alt: '%{title} 화면'
+
+  # <title>. page_titles.<controller>.<action>
+  page_titles:
+    programs:
+      index: '무료 오픈소스 웹 프로그램 목록'
+    faqs:
+      index: '웹 프로그램 자주 묻는 질문 (FAQ)'
+    intro:
+      company: '회사 소개'
+      service: '홈페이지 제작·설치·유지보수 서비스'
+    contacts:
+      index: '홈페이지 제작·웹개발 상담 문의'
+    orders:
+      index: '홈페이지 제작·설치·유지보수 신청'
 
   # 페이지별 검색 설명 (meta description). page_descriptions.<컨트롤러>.<액션>
   page_descriptions:

@@ -9,6 +9,11 @@ class ReportsController < ApplicationController
     @title=@controller_name
   end
 
+  # 글이 없는 목록은 색인하지 않는다
+  def seo_noindex?
+    super || (action_name == 'index' && @reports.blank?)
+  end
+
   # GET /reports
   # GET /reports.json
   def index

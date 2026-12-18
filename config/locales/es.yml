@@ -3,9 +3,9 @@ es:
   service_name : 'Jedaeroweb'
   meta_description : 'Sitio oficial de Jedaeroweb. Soluciones de desarrollo web gratuitas y de código abierto, código público en GitHub, preguntas y respuestas en la comunidad, tutoriales web de Rails/PHP y desarrollo a medida para desarrolladores.'
   title_separator : '-'
-  default_title : 'Soluciones de desarrollo web gratuitas y de código abierto, código en GitHub y recursos de la comunidad'
+  default_title : 'Programas web gratuitos y de código abierto'
   meta_keywords : 'página web gratis, sitio web, desarrollo web, web adaptable, desarrollo de apps, código abierto'
-  meta_image : 'https://assets.sleepinglion.pe.kr/sl.jpg'
+  meta_image : 'https://www.jedaeroweb.co.kr/images/og.jpg'
   meta_url : 'https://www.jedaeroweb.co.kr'
 
   language : 'idioma'
@@ -95,6 +95,20 @@ es:
   order_email_help: 'Introduce el correo electrónico en el que quieres recibir la confirmación y las novedades de tu pedido.'
   apply_order: 'Rellenar la solicitud'
   program_screenshot_alt: 'Captura de pantalla de %{title}'
+
+  # <title>. page_titles.<controller>.<action>
+  page_titles:
+    programs:
+      index: 'Lista de programas web gratuitos'
+    faqs:
+      index: 'Preguntas frecuentes'
+    intro:
+      company: 'Sobre nosotros'
+      service: 'Desarrollo, instalación y mantenimiento web'
+    contacts:
+      index: 'Contacto para desarrollo web'
+    orders:
+      index: 'Solicitar desarrollo o instalación web'
 
   # Per-page meta descriptions. page_descriptions.<controller>.<action>
   page_descriptions:

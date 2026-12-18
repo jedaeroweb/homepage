@@ -16,6 +16,7 @@ class ProgramsController < ApplicationController
     @title = @program.title
     @meta_description = @program.description
     @meta_type = 'article'
+    @meta_image = helpers.program_image_urls(@program).first
 
     # 목록과 같은 순서(id)로 이전/다음 프로그램
     programs = Program.visible

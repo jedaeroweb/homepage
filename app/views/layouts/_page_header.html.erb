@@ -1,7 +1,9 @@
 <div class="row">
 	<div class="col-12">
 		<div class="page-header" itemscope itemtype="http://schema.org/WebPage">
-			<h2 itemprop="mainContentOfPage" itemscope itemtype="http://schema.org/WebPageElement"><span itemprop="headline"><%=@controller_name %></span></h2>
+			<%# 본문에 h1이 있는 화면은 h2, 없는 화면은 여기가 그 페이지의 h1 %>
+			<% own_h1 = %w[intro#company programs#index programs#show manuals#show manuals#react].include?([controller_name, action_name].join('#')) %>
+			<%= content_tag(own_h1 ? :h2 : :h1, itemprop: 'mainContentOfPage', itemscope: true, itemtype: 'http://schema.org/WebPageElement') do %><span itemprop="headline"><%= own_h1 ? @controller_name : (@title.presence || @controller_name) %></span><% end %>
 			<% breadcrumbs.tap do |links| %>
 				<% if links.any? %>
 					<ol class="breadcrumb">

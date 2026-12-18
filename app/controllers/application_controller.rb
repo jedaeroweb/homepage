@@ -12,7 +12,9 @@ class ApplicationController < ActionController::Base
   OG_LOCALES = { "ko" => "ko_KR", "en" => "en_US", "ja" => "ja_JP", "zh-CN" => "zh_CN", "es" => "es_ES" }.freeze
 
   def default_meta_tags
-    meta_title       = @title.presence || @controller_name.presence || t(:default_title)
+    # 제목: 직접 지정 > page_titles.<컨트롤러>.<액션> > 메뉴 이름 > 사이트 기본 제목
+    page_title       = t("page_titles.#{controller_name}.#{action_name}", default: '')
+    meta_title       = @title.presence || page_title.presence || @controller_name.presence || t(:default_title)
     # 페이지마다 다른 설명을 쓰도록: 직접 지정 > page_descriptions.<컨트롤러>.<액션> > 사이트 기본 설명
     page_description = t("page_descriptions.#{controller_name}.#{action_name}", default: '')
     meta_description = (@meta_description.presence || page_description.presence || t(:meta_description)).to_s.squish.truncate(160)
@@ -124,6 +126,8 @@ class ApplicationController < ActionController::Base
     return true if params[:q].present?
 
     return true if controller_name == "tags"
+    # 신청·문의 작성/완료 화면은 검색 결과에 나올 내용이 없다
+    return true if %w[orders contacts].include?(controller_name) && action_name != "index"
 
     filter_keys = %w[list_type faq_category_id program_category product tag tags search keyword order direction per view tab commit utf8]
 

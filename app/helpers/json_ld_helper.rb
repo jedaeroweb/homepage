@@ -57,8 +57,17 @@ module JsonLdHelper
       "logo": {
         "@type": "ImageObject",
         "url": "#{request.base_url}/android-chrome-512x512.png"
-      }
+      },
+      "sameAs": ["https://github.com/jedaeroweb", "https://community.jedaeroweb.co.kr"]
     }
+  end
+
+  # 프로그램 스크린샷의 절대 주소 (밝은 화면 우선). 공유 이미지와 구조화 데이터에 쓴다
+  def program_image_urls(program)
+    program.program_pictures.filter_map do |picture|
+      url = picture.light_picture.url.presence || picture.picture.url.presence
+      URI.join(request.base_url, url).to_s if url
+    end
   end
 
   # gretel 브레드크럼 -> BreadcrumbList
@@ -208,6 +217,8 @@ module JsonLdHelper
       "operatingSystem": "Web",
       "url": program_url(program),
       "sameAs": program.service_link.presence,
+      "image": program_image_urls(program).presence,
+      "offers": { "@type": "Offer", "price": 0, "priceCurrency": "KRW" },
       "publisher": json_ld_publisher
     }.compact
   end

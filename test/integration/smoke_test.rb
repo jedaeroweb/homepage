@@ -16,6 +16,40 @@ class SmokeTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "색인되는 페이지는 h1 하나, 고유한 제목, 공유 이미지를 가진다" do
+    faq_category = FaqCategory.create!(title: "설치", enable: true)
+    faq = Faq.create!(faq_category: faq_category, title: "설치는 어떻게 하나요?", enable: true)
+    program = Program.create!(title: "테스트 프로그램", description: "설명")
+    paths = ["/", "/intro", "/intro/service", "/programs", "/programs/#{program.id}", "/faqs", "/faqs/#{faq.id}",
+             "/manual", "/manual/react", "/contacts", "/orders", "/orders?product_category=#{@category.id}"]
+    titles = paths.map do |path|
+      get path
+      assert_response :success, path
+      assert_select "h1", { count: 1 }, path
+      assert_select "meta[name=robots][content*=noindex]", { count: 0 }, path
+      assert_select "meta[property='og:image'][content^=http]", { count: 1 }, path
+      assert_select "script:not([src]):not([type]):not([nonce])", { count: 0 }, path
+      css_select("title").text
+    end
+    assert_equal titles.uniq, titles
+
+    get "/faqs/#{faq.id}"
+    assert_select "h1", faq.title
+  end
+
+  test "번역된 페이지 제목이 모든 언어에 있다" do
+    I18n.available_locales.each do |locale|
+      assert_equal I18n.t("page_titles", locale: :ko).keys, I18n.t("page_titles", locale: locale, fallback: false).keys, locale
+    end
+  end
+
+  test "내용이 없는 화면은 색인하지 않는다" do
+    ["/reports", "/orders/new?product=#{@product.id}"].each do |path|
+      get path
+      assert_select "meta[name=robots][content*=noindex]", { count: 1 }, path
+    end
+  end
+
   test "상품과 주문 화면이 열린다" do
     ["/orders?product=#{@product.id}", "/orders?product_category=#{@category.id}", "/orders/new?product=#{@product.id}"].each do |path|
       get path
