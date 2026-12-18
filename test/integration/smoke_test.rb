@@ -20,9 +20,11 @@ class SmokeTest < ActionDispatch::IntegrationTest
     faq_category = FaqCategory.create!(title: "설치", enable: true)
     faq = Faq.create!(faq_category: faq_category, title: "설치는 어떻게 하나요?", enable: true)
     program = Program.create!(title: "테스트 프로그램", description: "설명")
-    paths = ["/", "/intro", "/intro/service", "/programs", "/programs/#{program.id}", "/faqs", "/faqs/#{faq.id}",
+    paths = ["/", "/en", "/ja", "/ch", "/es", "/intro", "/intro/service", "/programs", "/programs/#{program.id}", "/faqs", "/faqs/#{faq.id}",
              "/manual", "/manual/react", "/contacts", "/orders", "/orders?product_category=#{@category.id}"]
     titles = paths.map do |path|
+      reset!
+      I18n.locale = I18n.default_locale
       get path
       assert_response :success, path
       assert_select "h1", { count: 1 }, path

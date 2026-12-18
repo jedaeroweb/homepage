@@ -24,7 +24,8 @@
 <div id="mom">
   <main id="main" class="container">
     <div class="sub-main">
-    <% unless current_page?(root_path) %>
+    <%# 언어별 홈(/en, /ja, /ch, /es)도 홈이므로 주소가 아니라 화면으로 판단 %>
+    <% unless controller_name == 'home' && action_name == 'index' %>
       <%= render :partial => 'layouts/page_header' %>
     <% end %>
     <%= render :partial => 'layouts/notice', :locals => { :notice => notice, :alert => alert } %>
