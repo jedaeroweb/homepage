@@ -39,7 +39,7 @@
     <article class="home-feature">
       <span class="home-feature-icon"><%= lucide_icon(icon, size: 28) %></span>
       <h3><%= raw t(:"home_title#{n}") %></h3>
-      <p><%= raw t(:"home_description#{n}", orders_path: orders_path) %></p>
+      <p><%= raw t(:"home_description#{n}", manual_path: manual_path, orders_path: orders_path) %></p>
     </article>
   <% end %>
 </section>

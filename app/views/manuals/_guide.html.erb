@@ -1,0 +1,64 @@
+<%# 사용법 공통 틀. scope: 번역 키, sections: [[id, 아이콘], ...], quick: 첫 코드 상자, partials: 단계별 조각 폴더 %>
+<% breadcrumb :manual %>
+<section id="manual" class="manual">
+  <div class="manual-intro">
+    <h1><%= t('manual.common.title') %></h1>
+    <p><%= t('manual.common.lead') %></p>
+  </div>
+  <nav class="manual-tabs manual-guides" aria-label="<%= t(:menu_manual) %>">
+    <% [['Ruby on Rails', manual_path], ['React · Next.js', react_manual_path]].each do |name, path| %>
+      <% current = current_page?(path) %>
+      <%= link_to path, class: ('active' if current), 'aria-current': ('page' if current) do %>
+        <% name.split(' · ').each do |tech| %><%= tech_icon(tech, tooltip: false) %><% end %>
+        <%= name %>
+      <% end %>
+    <% end %>
+  </nav>
+  <div class="manual-hero">
+    <div>
+      <h2><%= t("#{scope}.title") %></h2>
+      <p><%= t("#{scope}.lead") %></p>
+    </div>
+    <div class="manual-hero-code">
+      <p><%= t("#{scope}.quick") %></p>
+      <%= manual_code quick %>
+    </div>
+  </div>
+
+  <div class="manual-layout">
+    <nav class="manual-toc" aria-label="<%= t('manual.toc') %>">
+      <strong><%= t('manual.toc') %></strong>
+      <ol>
+        <% sections.each do |id, _| %>
+          <li><a href="#<%= id %>"><%= t("#{scope}.#{id}.title") %></a></li>
+        <% end %>
+      </ol>
+    </nav>
+
+    <div class="manual-body">
+      <% sections.each_with_index do |(id, icon), i| %>
+        <section id="<%= id %>" class="manual-section">
+          <header class="manual-section-head">
+            <span class="manual-icon"><%= lucide_icon(icon, size: 24) %></span>
+            <div>
+              <span class="manual-step">STEP <%= i + 1 %></span>
+              <h2><%= t("#{scope}.#{id}.title") %></h2>
+            </div>
+          </header>
+          <p class="manual-section-lead"><%= t("#{scope}.#{id}.lead_html") %></p>
+          <%= render "#{partials}/#{id}" %>
+        </section>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="home-cta manual-cta">
+    <div>
+      <h2><%= t('manual.help_title') %></h2>
+      <p><%= t('manual.help_text') %></p>
+    </div>
+    <%= link_to orders_path, class: 'btn btn-light btn-lg' do %>
+      <%= t(:home_cta_order) %> <%= lucide_icon(:arrow_right, size: 20) %>
+    <% end %>
+  </div>
+</section>

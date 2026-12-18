@@ -10,7 +10,7 @@ class SmokeTest < ActionDispatch::IntegrationTest
   end
 
   test "공개 페이지가 열린다" do
-    %w[/ /en /ja /ch /es /faqs /contacts /intro /intro/service /programs /orders /reports /sitemap].each do |path|
+    %w[/ /en /ja /ch /es /faqs /manual /manual/react /contacts /intro /intro/service /programs /orders /reports /sitemap].each do |path|
       get path
       assert_response :success, path
     end
@@ -21,6 +21,48 @@ class SmokeTest < ActionDispatch::IntegrationTest
       get path
       assert_response :success, path
     end
+  end
+
+  test "프로그램 목록 제목 옆에 분류 로고가 나온다" do
+    language = ProgramLanguage.create!(title: "javascript")
+    ["React", "로고 없는 분류"].each do |title|
+      category = ProgramCategory.create!(title: title, program_language: language)
+      program = Program.create!(title: "#{title} 프로그램", description: "설명")
+      ProgramCategoriesProgram.create!(program_category: category, program: program)
+    end
+
+    get "/programs"
+    assert_response :success
+    assert_select "h2 .tech-icon", 1
+    assert_select "h2 .tech-react[aria-label=?]", "React"
+  end
+
+  test "프로그램 목록을 분류로 거른다" do
+    language = ProgramLanguage.create!(title: "javascript")
+    react, rails, empty = ["React", "Ruby on Rails", "빈 분류"].map { |title| ProgramCategory.create!(title: title, program_language: language) }
+    { react => "리액트 프로그램", rails => "레일즈 프로그램" }.each do |category, title|
+      ProgramCategoriesProgram.create!(program_category: category, program: Program.create!(title: title, description: "설명"))
+    end
+    hidden = Program.create!(title: "숨긴 프로그램", description: "설명", enable: false)
+    ProgramCategoriesProgram.create!(program_category: empty, program: hidden)
+
+    get "/programs"
+    assert_select ".program-item", 2
+    assert_select ".program-filter option", 3
+    assert_select ".program-count", "프로그램이 2개 있습니다."
+    assert_select ".program-count strong", "2"
+    assert_select ".program-filter option:first-child", "전체"
+    assert_select ".program-filter option[selected]", 0
+
+    get "/programs", params: { program_category: react.id }
+    assert_select ".program-item", 1
+    assert_select ".program-item h2 a", "리액트 프로그램"
+    assert_select ".program-filter option[selected]", "React"
+    assert_select ".program-count", "프로그램이 1개 있습니다."
+
+    get "/programs", params: { program_category: empty.id }
+    assert_response :success
+    assert_select ".program-item", 2
   end
 
   test "컨트롤러가 없는 라우트는 404" do

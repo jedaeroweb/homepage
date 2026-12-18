@@ -1,0 +1,31 @@
+<%= render 'manuals/tabs', tabs: [['db-sqlite', 'SQLite'], ['db-mysql', 'MySQL'], ['db-pg', 'PostgreSQL'], ['db-mssql', 'SQL Server']] %>
+<div class="tab-content">
+  <div class="tab-pane active" id="db-sqlite" role="tabpanel" aria-labelledby="db-sqlite-tab">
+    <p><%= t('manual.database.sqlite_html') %></p>
+    <%= manual_code :sqlite_yml, label: 'config/database.yml' %>
+  </div>
+  <div class="tab-pane" id="db-mysql" role="tabpanel" aria-labelledby="db-mysql-tab">
+    <ol class="manual-steps">
+      <li><h3><%= t('manual.database.mysql_install') %></h3><%= manual_code :mysql_install %></li>
+      <li><h3><%= t('manual.database.mysql_user') %></h3><p><%= t('manual.database.mysql_user_html') %></p><%= manual_code :mysql_user, label: 'mysql>' %></li>
+      <li><h3><%= t('manual.database.mysql_gem') %></h3><p><%= t('manual.database.mysql_gem_html') %></p><%= manual_code :mysql_gem %></li>
+      <li><h3><%= t('manual.database.mysql_yml') %></h3><p><%= t('manual.database.mysql_yml_html') %></p><%= manual_code :mysql_yml, label: 'config/database.yml' %></li>
+    </ol>
+  </div>
+  <div class="tab-pane" id="db-pg" role="tabpanel" aria-labelledby="db-pg-tab">
+    <ol class="manual-steps">
+      <li><h3><%= t('manual.database.pg_install') %></h3><%= manual_code :pg_install %></li>
+      <li><h3><%= t('manual.database.mysql_user') %></h3><p><%= t('manual.database.pg_user_html') %></p><%= manual_code :pg_user, label: 'postgres=#' %></li>
+      <li><h3><%= t('manual.database.gem_add') %></h3><p><%= t('manual.database.gem_add_html') %></p><%= manual_code :pg_gem %></li>
+      <li><h3><%= t('manual.database.mysql_yml') %></h3><p><%= t('manual.database.mysql_yml_html') %></p><%= manual_code :pg_yml, label: 'config/database.yml' %></li>
+    </ol>
+  </div>
+  <div class="tab-pane" id="db-mssql" role="tabpanel" aria-labelledby="db-mssql-tab">
+    <ol class="manual-steps">
+      <li><h3><%= t('manual.database.mssql_install') %></h3><p><%= t('manual.database.mssql_install_html') %></p><%= manual_code :mssql_install %></li>
+      <li><h3><%= t('manual.database.mysql_user') %></h3><p><%= t('manual.database.mssql_user_html') %></p><%= manual_code :mssql_login %><%= manual_code :mssql_user, label: 'sqlcmd' %></li>
+      <li><h3><%= t('manual.database.gem_add') %></h3><p><%= t('manual.database.gem_add_html') %></p><%= manual_code :mssql_gem %></li>
+      <li><h3><%= t('manual.database.mysql_yml') %></h3><p><%= t('manual.database.mysql_yml_html') %></p><%= manual_code :mssql_yml, label: 'config/database.yml' %></li>
+    </ol>
+  </div>
+</div>

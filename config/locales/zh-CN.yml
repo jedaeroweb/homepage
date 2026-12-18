@@ -29,6 +29,7 @@ zh-CN:
   menu_order: '服务'
   menu_program : '程序'
   menu_faq: 'FAQ'
+  menu_manual: '使用手册'
   menu_contact: '咨询'
   menu_report: 'error report'
 
@@ -41,11 +42,15 @@ zh-CN:
   home_title2: '源代码<strong>全部公开</strong>'
   home_description2: '下载全部源代码，按需自由修改。<br><a href="https://github.com/orgs/jedaeroweb/repositories" target="_blank" rel="noopener">查看正确网 GitHub 代码库</a>'
   home_title3: '安装和修改有困难？<strong>交给我们</strong>'
-  home_description3: '按照<a href="https://community.jedaeroweb.co.kr" target="_blank" rel="noopener">社区</a>里的说明操作，新手也能把程序部署到服务器并进行修改。如果仍有困难，可以通过<a href="%{orders_path}">服务申请</a>获得帮助。'
+  home_description3: '按照<a href="%{manual_path}">使用手册</a>里的说明操作，新手也能把程序部署到服务器并进行修改。如果仍有困难，可以在<a href="https://community.jedaeroweb.co.kr" target="_blank" rel="noopener">社区</a>里寻找答案。最快的方式是提交<a href="%{orders_path}">服务申请</a>，我们会一次性帮您解决。'
   home_cta_programs: '浏览程序'
   home_cta_order: '服务申请'
   home_programs_title: '程序一览'
   home_programs_all: '全部程序'
+  program_category_filter: '选择程序分类'
+  program_count_html:
+    one: '共有 <strong>%{count}</strong> 个程序。'
+    other: '共有 <strong>%{count}</strong> 个程序。'
   home_features_title: '正确网程序的特点'
   home_cta_title: '想把它变成自己的网站？'
   home_cta_description: '从程序安装与设置、按需求定制功能，到服务器搭建与迁移，都由正确网为您完成。'
@@ -99,6 +104,9 @@ zh-CN:
     intro:
       company: '介绍以匠心精神制作网页的正确网。成立于2020年，提供免费开源网页程序与定制开发服务。'
       service: '正确网服务介绍：程序安装与设置、定制修改、网站与应用开发和维护、服务器安装、迁移与技术支持。'
+    manuals:
+      show: '正确网主页程序使用手册：git clone 下载、安装 Ruby on Rails、配置 SQLite、MySQL、PostgreSQL 或 SQL Server、创建数据库、在 localhost:3000 运行，以及部署到服务器并绑定域名。'
+      react: '数值分析计算器（React）和快递分拣拼图（Next.js）使用手册：git clone、安装 Node.js、本地运行、构建、部署到服务器并绑定域名。'
     contacts:
       index: '如需向正确网咨询或提问，请填写姓名、电子邮件和内容后提交。'
     orders:

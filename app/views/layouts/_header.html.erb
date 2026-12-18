@@ -37,12 +37,13 @@
             </li>
 
             <li class="me-3 nav-item dropdown
-            <% if params[:controller] == 'faqs' || params[:controller] == 'contacts' %> active
+            <% if %w[faqs manuals contacts].include?(params[:controller]) %> active
             <% end %>">
               <%= link_to faqs_path, { class: 'dropdown-toggle',role:"button",'data-bs-toggle': "dropdown",'aria-expanded':"false"} do %>
                 <%= t(:menu_support) %>
               <% end %>
               <ul class="dropdown-menu">
+                <li class="ms-3 nav-item<% if controller_name == 'manuals' %> active <% end %>"><%= link_to t(:menu_manual), manual_path %></li>
                 <li class="ms-3 nav-item<% if current_page?(faqs_path) %> active <% end %>"><%= link_to t(:menu_faq), faqs_path %></li>
                 <li class="ms-3 nav-item<% if current_page?(contacts_path) %> active <% end %>"><%= link_to t(:menu_contact), contacts_path %></li>
               </ul>

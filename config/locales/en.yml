@@ -29,6 +29,7 @@ en:
   menu_order: 'services'
   menu_program : 'programs'
   menu_faq: 'FAQ'
+  menu_manual: 'manual'
   menu_contact: 'contact'
   menu_report: 'error report'
 
@@ -41,11 +42,15 @@ en:
   home_title2: 'The source code is <strong>fully open</strong>'
   home_description2: 'Download the whole source and change it however you need.<br><a href="https://github.com/orgs/jedaeroweb/repositories" target="_blank" rel="noopener">See the Jedaeroweb GitHub repositories</a>'
   home_title3: 'Setup or changes too hard? <strong>Leave it to us</strong>'
-  home_description3: 'Follow the guides in the <a href="https://community.jedaeroweb.co.kr" target="_blank" rel="noopener">community</a> and even beginners can put a program on a server and change it. If it is still too hard, send a <a href="%{orders_path}">service request</a> and we will help.'
+  home_description3: 'Follow the <a href="%{manual_path}">manual</a> and even beginners can put a program on a server and change it. If it is still too hard, look for answers in the <a href="https://community.jedaeroweb.co.kr" target="_blank" rel="noopener">community</a>. The fastest way is to send a <a href="%{orders_path}">service request</a>, and we will take care of it all at once.'
   home_cta_programs: 'Browse programs'
   home_cta_order: 'Request a service'
   home_programs_title: 'Explore our programs'
   home_programs_all: 'All programs'
+  program_category_filter: 'Filter programs by category'
+  program_count_html:
+    one: 'There is <strong>%{count}</strong> program.'
+    other: 'There are <strong>%{count}</strong> programs.'
   home_features_title: 'Why Jedaeroweb programs'
   home_cta_title: 'Want it running as your own site?'
   home_cta_description: 'We handle it for you: program installation and setup, changes for the features you want, and server setup and migration.'
@@ -100,6 +105,9 @@ en:
     intro:
       company: 'About Jedaeroweb, building web pages with craftsmanship since 2020. Free open-source web programs and custom development services.'
       service: 'Jedaeroweb services: program installation and setup, customization, web and app development and maintenance, server setup, migration and support.'
+    manuals:
+      show: 'Jedaeroweb homepage manual: git clone, install Ruby on Rails, set up SQLite, MySQL, PostgreSQL or SQL Server, run it and deploy with your own domain.'
+      react: 'How to run the React calculator and Next.js puzzle from Jedaeroweb: git clone, install Node.js, run locally, build and deploy with your own domain.'
     contacts:
       index: 'Need a consultation or have a question for Jedaeroweb? Send us your name, email and message.'
     orders:

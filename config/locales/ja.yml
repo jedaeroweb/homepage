@@ -31,6 +31,7 @@ ja:
   menu_order: 'サービス申込'
   menu_program : 'プログラム'
   menu_faq: 'FAQ'
+  menu_manual: 'マニュアル'
   menu_contact: 'お問い合わせ'
   menu_report: 'エラー報告'
   menu_community: 'コミュニティ'
@@ -44,11 +45,15 @@ ja:
   home_title2: 'ソースコードを<strong>すべて公開</strong>しています'
   home_description2: 'ソース一式をダウンロードして、必要に応じて自由に修正できます。<br><a href="https://github.com/orgs/jedaeroweb/repositories" target="_blank" rel="noopener">Jedaeroweb の GitHub リポジトリを見る</a>'
   home_title3: 'インストールや修正が難しければ<strong>お任せください</strong>'
-  home_description3: '<a href="https://community.jedaeroweb.co.kr" target="_blank" rel="noopener">コミュニティ</a>の説明どおりに進めれば、初めてでもサーバーに設置して修正できます。それでも難しい場合は、<a href="%{orders_path}">サービス申込</a>からお手伝いします。'
+  home_description3: '<a href="%{manual_path}">マニュアル</a>の説明どおりに進めれば、初めてでもサーバーに設置して修正できます。それでも難しい場合は、<a href="https://community.jedaeroweb.co.kr" target="_blank" rel="noopener">コミュニティ</a>で答えを探してみてください。一番早いのは<a href="%{orders_path}">サービス申込</a>です。まとめてお手伝いします。'
   home_cta_programs: 'プログラムを見る'
   home_cta_order: 'サービス申込'
   home_programs_title: 'プログラム一覧'
   home_programs_all: 'すべてのプログラム'
+  program_category_filter: 'プログラムの分類を選択'
+  program_count_html:
+    one: 'プログラムが<strong>%{count}</strong>件あります。'
+    other: 'プログラムが<strong>%{count}</strong>件あります。'
   home_features_title: 'Jedaeroweb プログラムの特長'
   home_cta_title: '自分のサイトとして使いたいなら'
   home_cta_description: 'プログラムのインストールと設定、ご希望の機能に合わせた修正、サーバーの構築と移転まで Jedaeroweb が対応します。'
@@ -102,6 +107,9 @@ ja:
     intro:
       company: '職人魂で Web ページを作る Jedaeroweb の紹介です。2020年設立、無料のオープンソース Web プログラムとオーダーメイド制作サービスを提供しています。'
       service: 'Jedaeroweb のサービス紹介: プログラムのインストール・設定、カスタマイズ、Web・アプリ制作と保守、サーバーのインストール・移転・技術サポート。'
+    manuals:
+      show: 'Jedaeroweb ホームページの使い方。git clone、Ruby on Rails のインストール、SQLite・MySQL・PostgreSQL・SQL Server の設定、DB 作成、localhost:3000 での起動、独自ドメインでの公開まで説明します。'
+      react: '数値解析計算機（React）と宅配仕分けパズル（Next.js）の使い方。git clone、Node.js のインストール、起動、ビルド、独自ドメインでの公開まで説明します。'
     contacts:
       index: 'Jedaeroweb へのご相談・お問い合わせは、お名前・メールアドレス・内容をご記入のうえ送信してください。'
     orders:

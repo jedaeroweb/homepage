@@ -29,6 +29,7 @@ es:
   menu_order: 'servicios'
   menu_program : 'programas'
   menu_faq: 'preguntas frecuentes'
+  menu_manual: 'manual'
   menu_contact: 'contacto'
   menu_report: 'informar de un error'
 
@@ -41,11 +42,15 @@ es:
   home_title2: 'El código fuente es <strong>totalmente abierto</strong>'
   home_description2: 'Descarga todo el código fuente y modifícalo como necesites.<br><a href="https://github.com/orgs/jedaeroweb/repositories" target="_blank" rel="noopener">Ver los repositorios de Jedaeroweb en GitHub</a>'
   home_title3: '¿La instalación o los cambios son difíciles? <strong>Déjalo en nuestras manos</strong>'
-  home_description3: 'Siguiendo las guías de la <a href="https://community.jedaeroweb.co.kr" target="_blank" rel="noopener">comunidad</a>, incluso un principiante puede instalar un programa en un servidor y modificarlo. Si aun así resulta difícil, envía una <a href="%{orders_path}">solicitud de servicio</a> y te ayudaremos.'
+  home_description3: 'Siguiendo el <a href="%{manual_path}">manual</a>, incluso un principiante puede instalar un programa en un servidor y modificarlo. Si aun así resulta difícil, busca respuestas en la <a href="https://community.jedaeroweb.co.kr" target="_blank" rel="noopener">comunidad</a>. Lo más rápido es enviar una <a href="%{orders_path}">solicitud de servicio</a> y te ayudaremos con todo de una vez.'
   home_cta_programs: 'Ver programas'
   home_cta_order: 'Solicitar un servicio'
   home_programs_title: 'Descubre nuestros programas'
   home_programs_all: 'Todos los programas'
+  program_category_filter: 'Filtrar programas por categoría'
+  program_count_html:
+    one: 'Hay <strong>%{count}</strong> programa.'
+    other: 'Hay <strong>%{count}</strong> programas.'
   home_features_title: 'Por qué los programas de Jedaeroweb'
   home_cta_title: '¿Quieres tenerlo funcionando como tu propio sitio?'
   home_cta_description: 'Nos encargamos por ti: instalación y configuración del programa, cambios para las funciones que quieras, y configuración y migración del servidor.'
@@ -100,6 +105,9 @@ es:
     intro:
       company: 'Sobre Jedaeroweb, que crea páginas web con dedicación artesanal desde 2020. Programas web gratuitos y de código abierto y servicios de desarrollo a medida.'
       service: 'Servicios de Jedaeroweb: instalación y configuración de programas, personalización, desarrollo y mantenimiento web y de apps, y configuración, migración y soporte de servidores.'
+    manuals:
+      show: 'Manual de Jedaeroweb: git clone, instalación de Ruby on Rails, SQLite, MySQL, PostgreSQL o SQL Server, localhost:3000 y despliegue con tu propio dominio.'
+      react: 'Cómo usar la calculadora React y el puzle Next.js de Jedaeroweb: git clone, Node.js, ejecución local, compilación y despliegue con tu dominio.'
     contacts:
       index: '¿Necesitas asesoramiento o tienes alguna pregunta para Jedaeroweb? Envíanos tu nombre, correo electrónico y mensaje.'
     orders:

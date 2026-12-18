@@ -70,6 +70,8 @@ ProgramCategory.create!(:id=>4,:program_language_id=>2,:title=>'Mediawiki',:link
 ProgramCategory.create!(:id=>5,:program_language_id=>2,:title=>'Codeigniter',:link=>'https://codeigniter.com/')
 ProgramCategory.create!(:id=>7,:program_language_id=>3,:title=>'Boostrap',:link=>'http://getbootstrap.com/',:main=>false)
 ProgramCategory.create!(:id=>8,:program_language_id=>4,:title=>'Jquery',:link=>'https://jquery.com/',:main=>false)
+ProgramCategory.create!(:id=>9,:program_language_id=>4,:title=>'React',:link=>'https://react.dev/')
+ProgramCategory.create!(:id=>10,:program_language_id=>4,:title=>'Next.js',:link=>'https://nextjs.org/')
 
 
 # picture: 다크 테마용(기본), light_picture: 라이트 테마용(선택)
@@ -208,6 +210,12 @@ ProgramCategoriesProgram.create!(:id=>1,:program_category_id=>1,:program_id=>1)
 ProgramCategoriesProgram.create!(:id=>2,:program_category_id=>1,:program_id=>2)
 ProgramCategoriesProgram.create!(:id=>3,:program_category_id=>1,:program_id=>3)
 ProgramCategoriesProgram.create!(:id=>4,:program_category_id=>1,:program_id=>4)
+ProgramCategoriesProgram.create!(:id=>5,:program_category_id=>1,:program_id=>5)
+ProgramCategoriesProgram.create!(:id=>6,:program_category_id=>1,:program_id=>6)
+ProgramCategoriesProgram.create!(:id=>7,:program_category_id=>1,:program_id=>7)
+ProgramCategoriesProgram.create!(:id=>8,:program_category_id=>1,:program_id=>8)
+ProgramCategoriesProgram.create!(:id=>9,:program_category_id=>9,:program_id=>9)
+ProgramCategoriesProgram.create!(:id=>10,:program_category_id=>10,:program_id=>10)
 
 ProgramLinkCategory.create!(:id=>1, :title=>'service')
 ProgramLinkCategory.create!(:id=>2, :title=>'repository')
@@ -229,6 +237,7 @@ ProgramLink.create!(:program_link_category_id=>1, :program_id=>4, :title=>'체�
 ProgramLink.create!(:program_link_category_id=>2, :program_id=>4, :title=>'github ',:link=>'https://github.com/jedaeroweb/pamphlet')
 ProgramLink.create!(:program_link_category_id=>3, :program_id=>4, :title=>'다운로드',:link=>'https://github.com/jedaeroweb/pamphlet/archive/refs/heads/master.zip')
 
+ProgramLink.create!(:program_link_category_id=>1, :program_id=>5, :title=>'체험(현재 서비스 중)',:link=>'https://www.anti-kb.xyz')
 ProgramLink.create!(:program_link_category_id=>2, :program_id=>5, :title=>'github ',:link=>'https://github.com/jedaeroweb/signature_movement')
 ProgramLink.create!(:program_link_category_id=>3, :program_id=>5, :title=>'다운로드',:link=>'https://github.com/jedaeroweb/signature_movement/archive/refs/heads/master.zip')
 
@@ -241,8 +250,8 @@ ProgramLink.create!(:program_link_category_id=>2, :program_id=>8, :title=>'githu
 ProgramLink.create!(:program_link_category_id=>3, :program_id=>8, :title=>'다운로드',:link=>'https://github.com/jedaeroweb/fitness/archive/refs/heads/master.zip')
 
 ProgramLink.create!(:program_link_category_id=>1, :program_id=>9, :title=>'체험(현재 서비스 중)',:link=>'https://na.jedaeroweb.co.kr')
-ProgramLink.create!(:program_link_category_id=>2, :program_id=>9, :title=>'github ',:link=>'https://github.com/jedaeroweb/numerical_analysis')
-ProgramLink.create!(:program_link_category_id=>3, :program_id=>9, :title=>'다운로드',:link=>'https://github.com/jedaeroweb/numerical_analysis/archive/refs/heads/main.zip')
+ProgramLink.create!(:program_link_category_id=>2, :program_id=>9, :title=>'github ',:link=>'https://github.com/jedaeroweb/numerical_analysis_web')
+ProgramLink.create!(:program_link_category_id=>3, :program_id=>9, :title=>'다운로드',:link=>'https://github.com/jedaeroweb/numerical_analysis_web/archive/refs/heads/main.zip')
 
 ProgramLink.create!(:program_link_category_id=>1, :program_id=>10, :title=>'체험(현재 서비스 중)',:link=>'https://sorter.jedaeroweb.co.kr')
 ProgramLink.create!(:program_link_category_id=>2, :program_id=>10, :title=>'github ',:link=>'https://github.com/jedaeroweb/parcel_sorter_web')
@@ -268,3 +277,7 @@ Faq.create!(id: 7,:faq_category_id=>3 ,title: '앱개발도 가능한가요?',co
 
 # 다국어 번역 (db/seeds/translations.rb)
 load Rails.root.join("db", "seeds", "translations.rb")
+
+# PostgreSQL은 id를 직접 넣으면 자동 번호가 따라오지 않아, 다음 등록 때 id가 겹친다. 마지막 id 다음으로 맞춘다.
+connection = ActiveRecord::Base.connection
+connection.tables.each { |table| connection.reset_pk_sequence!(table) } if connection.adapter_name == 'PostgreSQL'

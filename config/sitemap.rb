@@ -48,5 +48,8 @@ SitemapGenerator::Sitemap.create(include_root: false) do
     add_localized.call faq_path(faq), {}, lastmod: faq.updated_at
   end
 
+  add_localized.call manual_path, {}, priority: 0.8, changefreq: 'monthly'
+  add_localized.call react_manual_path, {}, priority: 0.8, changefreq: 'monthly'
+
   add_localized.call contacts_path, {}, priority: 0.5, changefreq: 'yearly'
 end

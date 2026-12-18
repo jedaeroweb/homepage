@@ -1,0 +1,10 @@
+<%= manual_code :js_run %>
+<ul class="manual-list">
+  <li><%= t('manual_js.calculator') %>: <a href="http://localhost:5173" target="_blank" rel="noopener">http://localhost:5173</a></li>
+  <li><%= t('manual_js.sorter') %>: <a href="http://localhost:3000" target="_blank" rel="noopener">http://localhost:3000</a></li>
+</ul>
+<p><%= t('manual_js.run.edit_html') %></p>
+<div class="manual-note"><%= lucide_icon(:info, size: 20) %><p><%= t('manual_js.run.ranking_html') %></p></div>
+<h3><%= t('manual_js.run.port') %></h3>
+<%= manual_code :js_port_react, label: t('manual_js.calculator') %>
+<%= manual_code :js_port_next, label: t('manual_js.sorter') %>

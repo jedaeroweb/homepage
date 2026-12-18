@@ -1,11 +1,24 @@
 <% breadcrumb :programs %>
 <section id="programs">
   <h1 class="no-display-title"><%= t(:menu_program) %></h1>
+  <%= form_with url: programs_path, method: :get, class: 'program-filter', data: { controller: 'auto-submit' } do |f| %>
+    <%= hidden_field_tag :locale, I18n.locale, id: nil unless I18n.locale == I18n.default_locale %>
+    <p class="program-count"><%= t(:program_count_html, count: @programs.length) %></p>
+    <%= f.select :program_category, options_from_collection_for_select(@program_categories, :id, :title, @program_category&.id),
+                 { include_blank: t(:all) }, class: 'form-select', autocomplete: 'off',
+                 'aria-label': t(:program_category_filter), data: { action: 'auto-submit#submit' } %>
+    <noscript><button type="submit" class="btn btn-primary"><%= t(:program_category_filter) %></button></noscript>
+  <% end %>
   <div class="program-list">
     <% @programs.each do |program| %>
       <article class="program-item" data-controller="click-redirect" data-action="click->click-redirect#mediaClick">
         <div class="program-text">
-          <h2><%= link_to program.title, program_path(program) %></h2>
+          <h2>
+            <%= link_to program.title, program_path(program) %>
+            <% program.program_categories.select(&:enable).each do |category| %>
+              <%= tech_icon(category.title) %>
+            <% end %>
+          </h2>
           <p><%= raw program.description %></p>
           <%= render 'programs/links', program: program, icons: true %>
         </div>

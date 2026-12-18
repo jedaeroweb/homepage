@@ -30,6 +30,7 @@ ko:
   menu_order: '서비스신청'
   menu_program : '프로그램'
   menu_faq: 'FAQ'
+  menu_manual: '사용법'
   menu_contact: '상담'
   menu_report: '오류보고'
   menu_community: '커뮤니티'
@@ -43,11 +44,15 @@ ko:
   home_title2: '소스 코드를 <strong>모두 공개</strong>합니다'
   home_description2: '전체 소스를 내려받아 필요한 대로 고쳐 쓸 수 있습니다.<br><a href="https://github.com/orgs/jedaeroweb/repositories" target="_blank" rel="noopener">제대로웹 GitHub 저장소 보기</a>'
   home_title3: '설치와 수정이 어렵다면 <strong>맡겨 주세요</strong>'
-  home_description3: '<a href="https://community.jedaeroweb.co.kr" target="_blank" rel="noopener">커뮤니티</a>의 설명을 따라 하면 처음이어도 서버에 올리고 고칠 수 있습니다. 그래도 어렵다면 <a href="%{orders_path}">서비스 신청</a>으로 도와드립니다.'
+  home_description3: '<a href="%{manual_path}">사용법</a>의 설명을 따라 하면 처음이어도 서버에 올리고 고칠 수 있습니다. 그래도 어렵다면 <a href="https://community.jedaeroweb.co.kr" target="_blank" rel="noopener">커뮤니티</a>에서 답을 찾아보세요. 제일 빠르게는 <a href="%{orders_path}">서비스 신청</a>을 하시면 한번에 도와드립니다.'
   home_cta_programs: '프로그램 보기'
   home_cta_order: '서비스 신청'
   home_programs_title: '프로그램 둘러보기'
   home_programs_all: '전체 프로그램'
+  program_category_filter: '프로그램 분류 선택'
+  program_count_html:
+    one: '프로그램이 <strong>%{count}</strong>개 있습니다.'
+    other: '프로그램이 <strong>%{count}</strong>개 있습니다.'
   home_features_title: '제대로웹 프로그램의 특징'
   home_cta_title: '내 사이트로 만들고 싶다면'
   home_cta_description: '프로그램 설치와 설정, 원하는 기능에 맞춘 수정, 서버 설치와 이전까지 제대로웹이 직접 해 드립니다.'
@@ -101,6 +106,9 @@ ko:
     intro:
       company: '장인정신으로 웹페이지를 만드는 제대로웹을 소개합니다. 2020년 개업, 무료 공개 소스 웹 프로그램과 맞춤 제작 서비스를 제공합니다.'
       service: '제대로웹 서비스 소개: 프로그램 설치·설정, 맞춤 수정, 웹·앱 제작과 유지보수, 서버 설치·이전·기술지원.'
+    manuals:
+      show: '제대로웹 홈페이지 프로그램 사용법: git clone으로 내려받기, Ruby on Rails 설치, DB 설정(SQLite·MySQL·PostgreSQL·SQL Server), DB 생성, localhost:3000 실행, 서버 배포와 도메인·HTTPS 연결까지.'
+      react: '수치해석 계산기(React)와 택배 분류 퍼즐(Next.js) 사용법: git clone, Node.js 설치, 내 컴퓨터에서 실행, 빌드와 서버 배포, 도메인·HTTPS 연결까지.'
     contacts:
       index: '제대로웹에 상담이나 문의가 필요하시면 이름, 이메일, 내용을 적어 보내주세요.'
     orders:

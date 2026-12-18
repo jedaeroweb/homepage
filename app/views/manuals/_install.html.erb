@@ -1,0 +1,22 @@
+<h3><%= t('manual.install.packages') %></h3>
+<%= render 'manuals/tabs', tabs: [['os-ubuntu', 'Ubuntu / Debian'], ['os-mac', 'macOS'], ['os-windows', 'Windows']] %>
+<div class="tab-content">
+  <div class="tab-pane active" id="os-ubuntu" role="tabpanel" aria-labelledby="os-ubuntu-tab">
+    <%= manual_code :packages_ubuntu %>
+    <p><%= t('manual.install.rbenv_html') %></p>
+    <%= manual_code :rbenv %>
+  </div>
+  <div class="tab-pane" id="os-mac" role="tabpanel" aria-labelledby="os-mac-tab">
+    <%= manual_code :packages_mac %>
+    <p><%= t('manual.install.mac_html') %></p>
+  </div>
+  <div class="tab-pane" id="os-windows" role="tabpanel" aria-labelledby="os-windows-tab">
+    <%= manual_code :packages_windows, label: 'PowerShell' %>
+    <p><%= t('manual.install.windows_html') %></p>
+  </div>
+</div>
+<h3><%= t('manual.install.ruby') %></h3>
+<%= manual_code :ruby %>
+<h3><%= t('manual.install.rails') %></h3>
+<p><%= t('manual.install.rails_html') %></p>
+<%= manual_code :rails %>

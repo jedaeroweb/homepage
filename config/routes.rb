@@ -11,6 +11,11 @@ Rails.application.routes.draw do
   #faqs
   resources :faqs, only:[:index,:show]
 
+  #manual (문서가 하나뿐이라 단수 리소스: /manual)
+  resource :manual, only:[:show] do
+    get :react
+  end
+
   #contacts
   resources :contacts, only:[:index,:create, :show]
   get "/contacts/new", to: redirect("/contacts")

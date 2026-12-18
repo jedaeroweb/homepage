@@ -1,0 +1,14 @@
+<h3><%= t('manual_js.install.node') %></h3>
+<%= render 'manuals/tabs', tabs: [['node-ubuntu', 'Ubuntu / Debian'], ['node-mac', 'macOS'], ['node-windows', 'Windows']] %>
+<div class="tab-content">
+  <div class="tab-pane active" id="node-ubuntu" role="tabpanel" aria-labelledby="node-ubuntu-tab"><%= manual_code :js_node_ubuntu %></div>
+  <div class="tab-pane" id="node-mac" role="tabpanel" aria-labelledby="node-mac-tab"><%= manual_code :js_node_mac %></div>
+  <div class="tab-pane" id="node-windows" role="tabpanel" aria-labelledby="node-windows-tab">
+    <%= manual_code :js_node_windows, label: 'PowerShell' %>
+    <p><%= t('manual_js.install.windows_html') %></p>
+  </div>
+</div>
+<h3><%= t('manual_js.install.packages') %></h3>
+<p><%= t('manual_js.install.packages_html') %></p>
+<%= manual_code :js_install_react, label: t('manual_js.calculator') %>
+<%= manual_code :js_install_next, label: t('manual_js.sorter') %>

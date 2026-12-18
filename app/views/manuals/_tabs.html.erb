@@ -1,0 +1,9 @@
+<%# 탭 버튼. tabs: [[패널 id, 이름], ...] 첫 번째가 열려 있다 %>
+<ul class="nav manual-tabs" role="tablist">
+  <% tabs.each_with_index do |(id, name), i| %>
+    <li role="presentation">
+      <button type="button" id="<%= id %>-tab" class="<%= 'active' if i.zero? %>" role="tab" data-bs-toggle="tab" data-bs-target="#<%= id %>"
+              aria-controls="<%= id %>" aria-selected="<%= i.zero? %>"><%= name %></button>
+    </li>
+  <% end %>
+</ul>

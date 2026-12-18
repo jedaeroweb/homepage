@@ -1,0 +1,44 @@
+<ol class="manual-steps">
+  <li><h3><%= t('manual.deploy.dns') %></h3><p><%= t('manual.deploy.dns_html') %></p><%= manual_code :dns, label: 'DNS' %></li>
+  <li><h3><%= t('manual.deploy.packages') %></h3><p><%= t('manual_js.deploy.packages_html') %></p><%= manual_code :js_deploy_packages %></li>
+  <li>
+    <h3><%= t('manual_js.deploy.web') %></h3>
+    <p><%= t('manual_js.deploy.web_html') %></p>
+    <%= render 'manuals/tabs', tabs: [['deploy-react', t('manual_js.calculator')], ['deploy-next', t('manual_js.sorter')]] %>
+    <div class="tab-content">
+      <div class="tab-pane active" id="deploy-react" role="tabpanel" aria-labelledby="deploy-react-tab">
+        <p><%= t('manual_js.deploy.react_html') %></p>
+        <h4><%= t('manual_js.deploy.code') %></h4>
+        <%= manual_code :js_deploy_react_code %>
+        <h4><%= t('manual_js.deploy.build') %></h4>
+        <p><%= t('manual_js.deploy.react_build_html') %></p>
+        <%= manual_code :js_deploy_react_build %>
+        <h4><%= t('manual.deploy.nginx') %></h4>
+        <p><%= t('manual_js.deploy.react_nginx_html') %></p>
+        <%= manual_code :js_deploy_react_nginx, label: '/etc/nginx/sites-available/mysite' %>
+      </div>
+      <div class="tab-pane" id="deploy-next" role="tabpanel" aria-labelledby="deploy-next-tab">
+        <p><%= t('manual_js.deploy.next_html') %></p>
+        <h4><%= t('manual_js.deploy.code') %></h4>
+        <%= manual_code :js_deploy_next_code %>
+        <h4><%= t('manual_js.deploy.build') %></h4>
+        <p><%= t('manual_js.deploy.next_build_html') %></p>
+        <%= manual_code :js_deploy_next_build %>
+        <h4><%= t('manual.deploy.service') %></h4>
+        <p><%= t('manual.deploy.service_html') %></p>
+        <%= manual_code :js_deploy_next_systemd, label: '/etc/systemd/system/sorter.service' %>
+        <%= manual_code :js_deploy_next_start %>
+        <h4><%= t('manual.deploy.nginx') %></h4>
+        <p><%= t('manual.deploy.nginx_html') %></p>
+        <%= manual_code :js_deploy_next_nginx, label: '/etc/nginx/sites-available/mysite' %>
+      </div>
+    </div>
+  </li>
+  <li><h3><%= t('manual.deploy.https') %></h3><p><%= t('manual_js.deploy.https_html') %></p><%= manual_code :js_deploy_https %></li>
+  <li>
+    <h3><%= t('manual.deploy.update') %></h3>
+    <p><%= t('manual_js.deploy.update_html') %></p>
+    <%= manual_code :js_update_react, label: t('manual_js.calculator') %>
+    <%= manual_code :js_update_next, label: t('manual_js.sorter') %>
+  </li>
+</ol>

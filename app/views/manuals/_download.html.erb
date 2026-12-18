@@ -1,0 +1,7 @@
+<h3><%= t('manual.download.git') %></h3>
+<%= manual_code :clone %>
+<h3><%= t('manual.download.zip') %></h3>
+<p><%= t('manual.download.zip_html') %></p>
+<%= link_to 'https://github.com/jedaeroweb/homepage/archive/refs/heads/main.zip', class: 'btn btn-outline-primary' do %>
+  <%= lucide_icon(:download) %> <%= t('manual.download.zip_button') %>
+<% end %>

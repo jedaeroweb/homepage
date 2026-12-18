@@ -213,8 +213,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_000002) do
   end
 
   create_table "orders_programs", force: :cascade do |t|
-    t.integer "order_id", null: false
-    t.integer "program_id", null: false
+    t.integer "order_id", limit: 8, null: false
+    t.integer "program_id", limit: 8, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["order_id", "program_id"], name: "index_orders_programs_on_order_id_and_program_id", unique: true

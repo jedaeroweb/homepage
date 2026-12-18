@@ -1,0 +1,51 @@
+<ol class="manual-steps">
+  <li><h3><%= t('manual.deploy.dns') %></h3><p><%= t('manual.deploy.dns_html') %></p><%= manual_code :dns, label: 'DNS' %></li>
+  <li><h3><%= t('manual.deploy.packages') %></h3><p><%= t('manual.deploy.packages_html') %></p><%= manual_code :deploy_packages %></li>
+  <li><h3><%= t('manual.deploy.code') %></h3><%= manual_code :deploy_code %></li>
+  <li>
+    <h3><%= t('manual.deploy.edit') %></h3>
+    <p><%= t('manual.deploy.edit_html') %></p>
+    <%= manual_code :deploy_edit %>
+    <p><%= t('manual.deploy.carrierwave_html') %></p>
+    <%= manual_code :deploy_carrierwave, label: 'config/initializers/carrierwave.rb' %>
+    <p><%= t('manual.deploy.brand_html') %></p>
+  </li>
+  <li><h3><%= t('manual.deploy.env') %></h3><p><%= t('manual.deploy.env_html') %></p><%= manual_code :deploy_env %></li>
+  <li>
+    <h3><%= t('manual.deploy.db') %></h3>
+    <div class="manual-note is-warning"><%= lucide_icon(:info, size: 20) %><p><%= t('manual.deploy.db_html') %></p></div>
+    <%= manual_code :deploy_db %>
+  </li>
+  <li>
+    <h3><%= t('manual.deploy.web') %></h3>
+    <p><%= t('manual.deploy.web_html') %></p>
+    <%= render 'manuals/tabs', tabs: [['web-proxy', 'Proxy (Nginx + Puma)'], ['web-passenger', 'Passenger (Nginx)']] %>
+    <div class="tab-content">
+      <div class="tab-pane active" id="web-proxy" role="tabpanel" aria-labelledby="web-proxy-tab">
+        <p><%= t('manual.deploy.proxy_html') %></p>
+        <h4><%= t('manual.deploy.service') %></h4>
+        <p><%= t('manual.deploy.service_html') %></p>
+        <%= manual_code :deploy_systemd, label: '/etc/systemd/system/homepage.service' %>
+        <%= manual_code :deploy_start %>
+        <h4><%= t('manual.deploy.nginx') %></h4>
+        <p><%= t('manual.deploy.nginx_html') %></p>
+        <%= manual_code :deploy_nginx, label: '/etc/nginx/sites-available/homepage' %>
+      </div>
+      <div class="tab-pane" id="web-passenger" role="tabpanel" aria-labelledby="web-passenger-tab">
+        <p><%= t('manual.deploy.passenger_html') %></p>
+        <h4><%= t('manual.deploy.passenger_install') %></h4>
+        <p><%= t('manual.deploy.passenger_install_html') %></p>
+        <%= manual_code :deploy_passenger_install %>
+        <h4><%= t('manual.deploy.nginx') %></h4>
+        <p><%= t('manual.deploy.passenger_nginx_html') %></p>
+        <%= manual_code :deploy_passenger_nginx, label: '/etc/nginx/sites-available/homepage' %>
+      </div>
+    </div>
+  </li>
+  <li><h3><%= t('manual.deploy.https') %></h3><p><%= t('manual.deploy.https_html') %></p><%= manual_code :deploy_https %></li>
+  <li><h3><%= t('manual.deploy.update') %></h3><p><%= t('manual.deploy.update_html') %></p><%= manual_code :deploy_update %>
+    <p><%= t('manual.deploy.restart_html') %></p>
+    <%= manual_code :deploy_restart_puma, label: 'Proxy (Nginx + Puma)' %>
+    <%= manual_code :deploy_restart_passenger, label: 'Passenger (Nginx)' %>
+  </li>
+</ol>

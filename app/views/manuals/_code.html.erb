@@ -1,0 +1,7 @@
+<div class="manual-code" data-controller="clipboard" data-clipboard-copy-value="<%= t('manual.copy') %>" data-clipboard-copied-value="<%= t('manual.copied') %>">
+  <div class="manual-code-bar">
+    <span><%= label %></span>
+    <button type="button" data-action="clipboard#copy"><%= lucide_icon(:copy, size: 14) %> <span data-clipboard-target="label" aria-live="polite"><%= t('manual.copy') %></span></button>
+  </div>
+  <pre tabindex="0"><code data-clipboard-target="source"><%= code %></code></pre>
+</div>

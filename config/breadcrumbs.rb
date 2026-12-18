@@ -40,6 +40,11 @@ crumb :faqs do
   link t(:menu_support), faqs_path
 end
 
+crumb :manual do
+  link t(:menu_manual), manual_path
+  parent :faqs
+end
+
 crumb :faq do |faq|
   link faq.title, faq_path(faq)
   parent :faqs

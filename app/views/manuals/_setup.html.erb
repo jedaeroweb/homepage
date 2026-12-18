@@ -1,0 +1,9 @@
+<ol class="manual-steps">
+  <% %w[create migrate seed].each do |task| %>
+    <li><h3><%= t("manual.setup.#{task}") %></h3><p><%= t("manual.setup.#{task}_html") %></p><%= manual_code :"db_#{task}" %></li>
+  <% end %>
+</ol>
+<div class="manual-note"><%= lucide_icon(:info, size: 20) %><p><%= t('manual.setup.rake_html') %></p></div>
+<h3><%= t('manual.setup.reset') %></h3>
+<p><%= t('manual.setup.reset_html') %></p>
+<%= manual_code :db_reset %>

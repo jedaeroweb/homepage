@@ -1,0 +1,14 @@
+<h3><%= t('manual.download.git') %></h3>
+<%= manual_code :js_clone_react, label: t('manual_js.calculator') %>
+<%= manual_code :js_clone_next, label: t('manual_js.sorter') %>
+<h3><%= t('manual.download.zip') %></h3>
+<p><%= t('manual.download.zip_html') %></p>
+<div>
+  <%= link_to 'https://github.com/jedaeroweb/numerical_analysis_web/archive/refs/heads/main.zip', class: 'btn btn-outline-primary mb-2' do %>
+    <%= lucide_icon(:download) %> <%= t('manual_js.calculator') %>
+  <% end %>
+  <%= link_to 'https://github.com/jedaeroweb/parcel_sorter_web/archive/refs/heads/main.zip', class: 'btn btn-outline-primary mb-2' do %>
+    <%= lucide_icon(:download) %> <%= t('manual_js.sorter') %>
+  <% end %>
+</div>
+<div class="manual-note"><%= lucide_icon(:info, size: 20) %><p><%= t('manual_js.download.license_html') %></p></div>

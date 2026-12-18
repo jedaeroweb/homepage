@@ -31,6 +31,7 @@
     <article class="sitemap-card">
       <h3><%= link_to faqs_path do %><span class="sitemap-icon"><%= lucide_icon(:life_buoy, size: 20) %></span><%= t(:menu_support) %><% end %></h3>
       <ul class="sitemap-list">
+        <li><%= link_to t(:menu_manual), manual_path %></li>
         <li>
           <%= link_to t(:menu_faq), faqs_path %>
           <% if @faq_categories.any? %>

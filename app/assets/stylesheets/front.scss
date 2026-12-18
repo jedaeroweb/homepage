@@ -265,7 +265,13 @@ $footer-height: 120px;
 
 /* Programs: same hairline layout as the intro pages, screenshot on the right */
 // 프로그램 목록: 배경색 있는 둥근 카드 (카드 전체가 클릭 영역)
-.program-list {display:grid;gap:1.5rem;margin-bottom:1rem}
+// 왼쪽 개수 문장 + 오른쪽 분류 선택. 좁아서 한 줄에 안 들어가면 선택 상자가 다음 줄을 꽉 채운다
+.program-filter {display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin-bottom:1rem}
+.program-count {flex:1 0 auto;max-width:100%;margin:0;color:var(--bs-secondary-color);word-break:keep-all}
+.program-count strong {color:var(--bs-emphasis-color)}
+.program-filter .form-select {flex:0 1 14rem;width:auto;min-width:0}
+@media (max-width: 575px) {.program-filter .form-select {flex:1 1 10rem}}
+.program-list {display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;margin-bottom:1rem}
 .program-item {padding:1.5rem;background-color:var(--bs-secondary-bg);border:1px solid var(--bs-border-color);border-radius:1rem;
   box-shadow:0 1px 3px rgba(0,0,0,.06);cursor:pointer;transition:box-shadow .2s, transform .2s, border-color .2s}
 .program-item:hover {border-color:var(--bs-link-color);box-shadow:0 8px 24px rgba(0,0,0,.1);transform:translateY(-2px)}
@@ -275,7 +281,13 @@ $footer-height: 120px;
 .program-item h2 {font-size:1.5rem;font-weight:bold;line-height:1.35;margin-bottom:.5rem;word-break:keep-all;overflow-wrap:anywhere}
 .program-item h2 a {color:var(--bs-link-color)}
 .program-item:hover h2 a {color:var(--nav-active-color)}
-.program-item p {max-width:36em;line-height:1.7;margin-bottom:1.25rem;color:var(--bs-secondary-color);word-break:keep-all}
+// 제목 옆 기술 로고 (ApplicationHelper::TECH_ICONS). Next.js는 흑백 로고라 글자색을 따른다
+.tech-icon {display:inline-flex;margin-left:.35rem;vertical-align:-.15em;color:var(--bs-emphasis-color)}
+.tech-rails {color:#d30001}
+.tech-react {color:#087ea4}
+[data-bs-theme="dark"] .tech-rails {color:#ff5a5a}
+[data-bs-theme="dark"] .tech-react {color:#61dafb}
+.program-item p {max-width:36em;line-height:1.7;margin-bottom:1.25rem;color:var(--bs-secondary-color);word-break:keep-all;overflow-wrap:anywhere}
 
 .program-links {display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem;list-style:none;margin:0;padding:0}
 // 목록의 GitHub/다운로드 아이콘 링크 (툴팁은 tooltip_controller)
@@ -343,6 +355,87 @@ $footer-height: 120px;
 .btn-check:checked + .order-program-label {border-color:var(--bs-link-color);background-color:var(--bs-primary-bg-subtle)}
 .btn-check:checked + .order-program-label .order-program-check {border-color:var(--bs-link-color);background-color:var(--bs-link-color);background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M20 6 9 17l-5-5'/%3e%3c/svg%3e")}
 .btn-check:focus-visible + .order-program-label {outline:2px solid var(--bs-link-color);outline-offset:2px}
+
+// 사용법(/manual): 공통 제목 + 종류 선택 + 종류별 히어로 + 왼쪽 목차 + 단계별 카드. 코드 상자는 두 테마 모두 어두운 바탕
+.manual {clear:both;padding-bottom:1rem}
+.manual-intro {margin:0 0 1.5rem}
+.manual-intro h1 {margin:0 0 .75rem;padding:0;text-align:left;text-wrap:balance;font-size:clamp(1.6rem,3.5vw,2.25rem);font-weight:bold;line-height:1.35;word-break:keep-all}
+.manual-intro p {margin:0;line-height:1.8;color:var(--bs-secondary-color);word-break:keep-all}
+.manual-hero {display:grid;gap:2rem;grid-template-columns:minmax(0,1fr);align-items:center;padding:2rem 1.5rem;border-radius:1.25rem;color:#fff;background:linear-gradient(135deg,#1e3a8a,#2563eb)}
+@media (min-width: 992px) {.manual-hero {grid-template-columns:repeat(2,minmax(0,1fr));padding:3rem}}
+.manual-hero h2 {margin:0 0 1rem;padding:0;color:#fff;text-align:left;text-wrap:balance;font-size:clamp(1.5rem,3vw,2rem);font-weight:bold;line-height:1.35;word-break:keep-all}
+.manual-hero p {margin:0 0 1.5rem;line-height:1.8;color:rgba(255,255,255,.9);word-break:keep-all}
+.manual-hero .manual-hero-code p {margin-bottom:.5rem;font-weight:bold}
+.manual-hero .manual-code {margin:0}
+
+.manual-layout {display:grid;gap:1.5rem;grid-template-columns:minmax(0,1fr);margin-top:2rem}
+.manual-toc {padding:1.25rem 1.5rem;background-color:var(--bs-secondary-bg);border:1px solid var(--bs-border-color);border-radius:1rem}
+.manual-toc ol {margin:.75rem 0 0;padding-left:1.25rem}
+.manual-toc li {padding:.3rem 0;line-height:1.5;word-break:keep-all}
+.manual-toc li::marker {color:var(--bs-secondary-color)}
+@media (min-width: 992px) {
+  .manual-layout {grid-template-columns:15rem minmax(0,1fr);gap:2rem}
+  .manual-toc {position:sticky;top:1.5rem;align-self:start}
+}
+
+.manual-section {scroll-margin-top:1.5rem;margin-bottom:1.5rem;padding:1.5rem;background-color:var(--bs-secondary-bg);border:1px solid var(--bs-border-color);border-radius:1rem}
+@media (min-width: 768px) {.manual-section {padding:2rem 2.25rem}}
+// 사이트 헤더용 header {…} 규칙이 섞이지 않게 되돌린다
+.manual-section .manual-section-head {display:flex;align-items:center;gap:1rem;height:auto;margin:0 0 1rem;padding:0;border:none;background:none;box-shadow:none}
+.manual-section .manual-section-head h2 {margin:0;padding:0;text-align:left;font-size:1.5rem;font-weight:bold;word-break:keep-all}
+.manual-icon {display:inline-flex;align-items:center;justify-content:center;flex:none;width:3rem;height:3rem;border-radius:.85rem;color:var(--bs-link-color);background-color:var(--bs-primary-bg-subtle)}
+.manual-step {font-size:.8rem;font-weight:bold;letter-spacing:.08em;color:var(--bs-link-color)}
+.manual-section h3 {margin:1.75rem 0 .6rem;font-size:1.1rem;font-weight:bold;word-break:keep-all}
+.manual-section h4 {margin:1.5rem 0 .5rem;font-size:1rem;font-weight:bold;word-break:keep-all}
+.manual-section p, .manual-list li {line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}
+.manual-section .btn-outline-primary {--bs-btn-color:var(--bs-link-color);--bs-btn-border-color:var(--bs-link-color)}
+.manual-section-lead {color:var(--bs-secondary-color)}
+.manual-section p code, .manual-list code {padding:.1rem .35rem;border-radius:.3rem;color:var(--bs-emphasis-color);background-color:var(--bs-tertiary-bg)}
+
+.manual-steps {list-style:none;margin:1.5rem 0 0;padding:0;counter-reset:manual}
+.manual-steps > li {position:relative;padding:0 0 1.25rem 2.75rem;counter-increment:manual}
+.manual-steps > li::before {content:counter(manual);position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:1.8rem;height:1.8rem;border-radius:50%;font-size:.85rem;font-weight:bold;color:#fff;background-color:#2563eb}
+.manual-steps > li:not(:last-child)::after {content:'';position:absolute;left:.85rem;top:2.2rem;bottom:.4rem;width:2px;background-color:var(--bs-border-color)}
+.manual-steps > li > h3 {margin-top:0;padding-top:.2rem}
+@media (max-width: 575px) {
+  .manual-steps > li {padding-left:0}
+  .manual-steps > li > h3 {padding-left:2.5rem}
+  .manual-steps > li:not(:last-child)::after {display:none}
+}
+
+.manual-code {color-scheme:dark;margin:.75rem 0 1.25rem;overflow:hidden;border:1px solid #334155;border-radius:.75rem;color:#e2e8f0;background-color:#0f172a}
+.manual-code-bar {display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.45rem .5rem .45rem 1rem;font-size:.8rem;color:#a8b5c8;background-color:#1e293b}
+.manual-code-bar > span {min-width:0;overflow-wrap:anywhere;font-family:$font-family-monospace}
+.manual-code-bar button {display:inline-flex;align-items:center;gap:.35rem;flex:none;padding:.25rem .6rem;border:1px solid #475569;border-radius:.4rem;color:#e2e8f0;background:none}
+.manual-code-bar button:hover {background-color:#334155}
+.manual-code pre {margin:0;padding:1rem;overflow-x:auto;font-size:.85rem;line-height:1.7}
+.manual-code code {color:inherit;font-family:$font-family-monospace}
+.manual-code :focus-visible {outline:2px solid #7dd3fc;outline-offset:-2px}
+
+.manual-tabs {gap:.5rem;margin:1rem 0}
+.manual-tabs button, .manual-tabs a {padding:.5rem 1.1rem;border:1px solid var(--bs-border-color);border-radius:2rem;color:var(--bs-body-color);background-color:var(--bs-body-bg)}
+.manual-tabs button:hover, .manual-tabs a:hover {border-color:var(--bs-link-color)}
+.manual-tabs button.active, .manual-tabs a.active {font-weight:bold;color:#fff;border-color:#2563eb;background-color:#2563eb}
+
+// 종류 선택(Rails / React·Next.js). 선택된 파란 버튼 위에서는 로고도 흰색
+.manual-guides {display:flex;flex-wrap:wrap;margin:0 0 1.25rem}
+.manual-guides a {display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.4rem;font-size:1.05rem;font-weight:bold;text-decoration:none;background-color:var(--bs-secondary-bg)}
+.manual-guides .tech-icon {margin-left:0}
+.manual-guides a.active .tech-icon {color:#fff}
+
+.manual-note {display:flex;gap:.75rem;margin:1rem 0;padding:1rem 1.25rem;border-left:4px solid #2563eb;border-radius:.5rem;background-color:var(--bs-primary-bg-subtle)}
+.manual-note.is-warning {border-left-color:$cta-bg;background-color:rgba(194,37,92,.12)}
+.manual-note svg {flex:none;margin-top:.25rem}
+.manual-note p {margin:0}
+.manual .program-window {margin:1.25rem 0}
+.manual .program-window img {width:100%}
+.manual .program-window-bar {align-items:center}
+.manual .program-window-bar b {margin-left:.5rem;font-size:.8rem;font-weight:normal;color:var(--bs-secondary-color)}
+.manual-faq details {border-bottom:1px solid var(--bs-border-color)}
+.manual-faq summary {display:list-item;padding:.9rem .25rem;font-weight:bold;cursor:pointer}
+.manual-faq p {padding:0 .25rem .5rem 1.25rem}
+.manual-cta {margin-top:2rem;margin-bottom:1rem}
+.manual-cta h2 {font-size:1.5rem;font-weight:bold;text-align:left}
 
 // 사이트맵: 메인 메뉴별 카드 + 하위 페이지 목록
 .sitemap {padding-bottom:1.5rem}
@@ -567,7 +660,7 @@ $footer-height: 120px;
 @include color-mode(light) {
   // Light palette: 회청색 바탕 위에 흰 카드를 그림자로 띄워 다크 테마처럼 면이 분명하게 나뉘도록
   //   페이지 #eef2f7 < 카드·헤더 #fff / 푸터 #e7ebf0
-  // 대비(WCAG, 가장 어두운 바탕 기준): 본문 #1f2937 12.3:1, 보조 #4b5563 6.3:1, 링크 #2c5282 6.7:1, 현재 메뉴 #2b6c99 4.7:1
+  // 대비(WCAG, 가장 어두운 바탕 기준): 본문 #1f2937 12.3:1, 보조 #4b5563 6.3:1, 링크 #0b5ed7 4.9:1, 현재 메뉴 #2b6c99 4.7:1
   --bs-body-bg: #eef2f7;
   --bs-body-color: #1f2937;
   --bs-body-color-rgb: 31, 41, 55;
@@ -576,11 +669,11 @@ $footer-height: 120px;
   --bs-secondary-bg: #ffffff;
   --bs-tertiary-bg: #e6eaf0;
   --bs-border-color: #dde3ec;
-  --bs-link-color: #2c5282;
+  --bs-link-color: #0b5ed7;
   --nav-active-color: #2b6c99;
-  --bs-link-color-rgb: 44, 82, 130;
-  --bs-link-hover-color: #1e3a5f;
-  --bs-link-hover-color-rgb: 30, 58, 95;
+  --bs-link-color-rgb: 11, 94, 215;
+  --bs-link-hover-color: #0a4299;
+  --bs-link-hover-color-rgb: 10, 66, 153;
   --bs-primary: #2c5282;
   --bs-primary-rgb: 44, 82, 130;
   --bs-primary-bg-subtle: #dde8f6;

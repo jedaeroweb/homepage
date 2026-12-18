@@ -26,12 +26,19 @@ class Order < ApplicationRecord
   scope :with_amount, -> { select(Arel.sql("orders.*, #{AMOUNT_SQL} AS amount_value")) }
 
   def self.total_amount
-    sum(Arel.sql(AMOUNT_SQL))
+    sum_expression(AMOUNT_SQL)
   end
 
   def self.outstanding_amount
-    sum(Arel.sql("CASE WHEN #{AMOUNT_SQL} > orders.payment THEN #{AMOUNT_SQL} - orders.payment ELSE 0 END"))
+    sum_expression("CASE WHEN #{AMOUNT_SQL} > orders.payment THEN #{AMOUNT_SQL} - orders.payment ELSE 0 END")
   end
+
+  # SQL Server는 SUM() 안에 서브쿼리를 쓸 수 없어서, 주문별 값을 먼저 구한 뒤 바깥에서 더한다
+  def self.sum_expression(sql)
+    rows = select(Arel.sql("#{sql} AS amount_value"))
+    unscoped.from(rows, :order_amounts).sum(Arel.sql("order_amounts.amount_value"))
+  end
+  private_class_method :sum_expression
 
   def amount
     return amount_value.to_i if has_attribute?(:amount_value)
