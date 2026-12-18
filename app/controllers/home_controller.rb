@@ -2,7 +2,7 @@ class HomeController < ApplicationController
   before_action :authenticate_user!, except: [ :index, :feed]
 
   def index
-    @meta_url = request.base_url + HOME_LOCALE_PATHS.fetch(I18n.locale.to_s, "/")
+    @meta_url = request.base_url + localized_home_path
 
     # 스크린샷이 있는 최신 프로그램 6개를 카드로 보여준다
     @programs = Program.visible.where.not(program_pictures_count: 0)

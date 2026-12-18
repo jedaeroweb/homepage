@@ -1,51 +1,44 @@
 Rails.application.routes.draw do
-  root 'home#index'
-  get 'feed',:to=>'home#feed'
+  # 예전 한국어 주소 /ko 는 접두어 없는 주소로
+  get 'ko(/*path)', to: redirect(status: 301) { |params, _| "/#{params[:path]}" }, format: false
 
-  get 'en', :to=> 'home#index',:defaults => { :locale => 'en'}
-  get 'ko', :to=> 'home#index',:defaults => { :locale => 'ko'}
-  get 'ch', :to=> 'home#index',:defaults => { :locale => 'zh-CN'}
-  get 'ja', :to=> 'home#index',:defaults => { :locale => 'ja'}
-  get 'es', :to=> 'home#index',:defaults => { :locale => 'es'}
+  # 공개 화면: 한국어는 /programs, 다른 언어는 /en/programs 처럼 앞에 언어가 붙는다 (LocalePaths)
+  scope '(:locale)', locale: LocalePaths::PATTERN do
+    root 'home#index'
+    get 'feed', to: 'home#feed'
 
-  #faqs
-  resources :faqs, only:[:index,:show]
+    resources :faqs, only: [:index, :show]
 
-  #manual (문서가 하나뿐이라 단수 리소스: /manual)
-  resource :manual, only:[:show] do
-    get :react
+    # 사용법: 문서가 하나뿐이라 단수 리소스 (/manual)
+    resource :manual, only: [:show] do
+      get :react
+    end
+
+    resources :contacts, only: [:index, :create, :show]
+
+    get 'intro', to: 'intro#company', as: 'intro'
+    get 'intro/service', to: 'intro#service', as: 'intro_service'
+    get 'intro/program', to: 'intro#program', as: 'intro_program'
+
+    resources :programs
+    resources :orders
+    resources :reports
+    resources :notices
+    resources :sitemap
+
+    to_orders = lambda do |key|
+      redirect(status: 301) { |params, _| "#{LocalePaths.localize('/orders', LocalePaths.locale_for(params[:locale]))}?#{key}=#{params[:id]}" }
+    end
+    get 'product_categories/:id', to: to_orders.call(:product_category), as: :product_category
+    get 'products/:id', to: to_orders.call(:product)
+
+    get 'install', to: 'programs#install', as: 'program_install'
   end
 
-  #contacts
-  resources :contacts, only:[:index,:create, :show]
-  get "/contacts/new", to: redirect("/contacts")
-
-  #intro
-  get 'intro', :to=>'intro#company', as: 'intro'
-  get 'intro/service', :to=>'intro#service', as: 'intro_service'
-  get 'intro/program', :to=>'intro#program', as: 'intro_program'
-
-  resources :programs
   resources :accounts
   resources :accounts_products
   resources :accounts_product_categories
-  resources :orders
-  resources :reports
-  resources :notices
-  resources :users, :sitemap
-
-  get "product_categories/:id",
-      to: redirect(status: 301) { |params, _|
-        "/orders?product_category=#{params[:id]}"
-      },
-      as: :product_category
-
-  get "products/:id", to: redirect(status: 301) { |params, _req|
-    "/orders?product=#{params[:id]}"
-  }
-
-
-  get 'install', :to=>'programs#install', as: 'program_install'
+  resources :users
 
   devise_for :admins, :controllers => { :sessions => "admins/sessions",:registrations => "admins/registrations" }, :path_names =>  {:sign_up=>'new',:sign_in => 'login', :sign_out => 'logout'}
   devise_for :users, :controllers => {:omniauth_callbacks=>'users/omniauth_callbacks', :sessions => "users/sessions",:registrations => "users/registrations",:passwords => "users/passwords"}, :path_names =>  {:sign_up=>'new',:sign_in => 'login', :sign_out => 'logout'}

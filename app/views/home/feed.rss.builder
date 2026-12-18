@@ -4,7 +4,7 @@ xml.rss :version => "2.0" do
     xml.title t(:application_name)
     xml.author 'Jedaeroweb'
     xml.description t(:meta_description)
-    xml.link t(:site_full_url)
+    xml.link root_url
     xml.language I18n.locale.to_s
 
     for article in @programs
@@ -12,8 +12,8 @@ xml.rss :version => "2.0" do
         xml.title article.title
         xml.author 'Jedaeroweb'
         xml.pubDate article.created_at.strftime("%a, %d %b %Y %H:%M:%S %z")
-        xml.link t(:site_full_url)+ '/programs/' + article.id.to_s
-        xml.guid t(:site_full_url)+ '/programs/' + article.id.to_s
+        xml.link program_url(article)
+        xml.guid program_url(article)
 
         if article.program_content.present?
         text = article.program_content.content.to_s
@@ -29,8 +29,8 @@ xml.rss :version => "2.0" do
         xml.title article.title
         xml.author 'Jedaeroweb'
         xml.pubDate article.created_at.strftime("%a, %d %b %Y %H:%M:%S %z")
-        xml.link t(:site_full_url)+ '/orders?product=' + article.id.to_s
-        xml.guid t(:site_full_url)+ '/orders?product=' + article.id.to_s
+        xml.link orders_url(product: article.id)
+        xml.guid orders_url(product: article.id)
 
         if article.product_content.present?
         text = article.product_content.content.to_s

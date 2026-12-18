@@ -18,7 +18,14 @@ set :deploy_to, "your_path"
 set :rbenv_type, :user
 set :rbenv_ruby, "3.3.4"
 set :ssh_options, verify_host_key: :never
-set :default_env, {'NODE_OPTIONS'=>'--openssl-legacy-provider'}
+# rbenv shim(/usr/bin/ruby, /usr/bin/passenger 가 가리킴)은 서버에서 root 가 rbenv 를 쓰면 /root/.rbenv 를 보도록
+# 다시 만들어져 deploy 계정에서 깨진다. shim 을 거치지 않도록 실제 ruby 경로를 PATH 맨 앞에 둔다.
+set :default_env, {
+  'NODE_OPTIONS' => '--openssl-legacy-provider',
+  'PATH' => "$HOME/.rbenv/versions/#{fetch(:rbenv_ruby)}/bin:$PATH"
+}
+# PATH 때문에 gem 쪽 passenger-config 가 잡히지 않도록, nginx 와 버전이 같은 패키지 것을 지정한다
+set :passenger_restart_command, '/usr/bin/passenger-config restart-app'
 set :bundle_path, '/usr/local/bundle'
 
 # Default value for :linked_files is []

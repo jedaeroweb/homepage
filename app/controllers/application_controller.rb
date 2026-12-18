@@ -56,17 +56,10 @@ class ApplicationController < ActionController::Base
     }
   end
 
-  # 내부 링크에 locale 유지
-  # 단, 기본 언어는 URL에 붙이지 않음
-  def default_url_options(options = {})
-    opts = options ? options.dup : {}
-
-    locale = I18n.locale.to_s
-    if locale != I18n.default_locale.to_s
-      opts[:locale] ||= locale
-    end
-
-    opts
+  # 내부 링크에 언어 유지: /en/programs 처럼 주소 앞에 붙는다.
+  # 기본 언어는 nil 을 명시해야 현재 주소의 언어가 따라붙지 않고, program_path(program) 의 인자 순서도 맞는다
+  def default_url_options
+    { locale: LocalePaths.segment(I18n.locale) }
   end
 
   def layout
@@ -77,12 +70,13 @@ class ApplicationController < ActionController::Base
     end
   end
 
-  def set_locale
-    locale = params[:locale].presence || session[:locale].presence || I18n.default_locale
-    locale = locale.to_s
+  # 주소에 언어가 들어가는 공개 화면. 나머지(관리자, 로그인)는 ?locale= 과 세션으로 언어를 정한다
+  LOCALIZED_CONTROLLERS = %w[home faqs manuals contacts intro programs orders reports notices sitemap].freeze
 
-    allowed = I18n.available_locales.map(&:to_s)
-    locale = I18n.default_locale.to_s unless allowed.include?(locale)
+  def set_locale
+    requested = LocalePaths.locale_for(params[:locale])
+    requested ||= LocalePaths.locale_for(session[:locale]) unless localized_page?
+    locale = requested || I18n.default_locale.to_s
 
     I18n.locale = locale
     session[:locale] = locale
@@ -90,21 +84,28 @@ class ApplicationController < ActionController::Base
 
   private
 
-  # 기본 locale 제거 + page=1 제거
+  def localized_page?
+    LOCALIZED_CONTROLLERS.include?(controller_path)
+  end
+
+  # 예전 ?locale= 주소와 page=1 을 대표 주소로 한 번에 301 이동
   # 예:
-  # /products?locale=ko&page=2 -> /products?page=2
-  # /products?page=1&locale=en -> /products?locale=en
+  # /programs/1?locale=en -> /en/programs/1
+  # /orders?locale=zh-CN&product_category=1 -> /ch/orders?product_category=1
+  # /faqs?page=1 -> /faqs
   def normalize_seo_query_params
+    return unless request.get? || request.head?
+
     clean = request.query_parameters.deep_dup
+    path = request.path.sub(%r{\A/+}, '/')
     changed = false
 
-    # 기본 locale 제거
-    if clean["locale"].to_s == I18n.default_locale.to_s
-      clean.delete("locale")
+    if clean.key?("locale") && (localized_page? || clean["locale"].to_s == I18n.default_locale.to_s)
+      locale = LocalePaths.locale_for(clean.delete("locale"))
+      path = LocalePaths.localize(path, locale) if localized_page? && locale
       changed = true
     end
 
-    # page=1 제거
     if clean["page"].to_s == "1"
       clean.delete("page")
       changed = true
@@ -112,10 +113,7 @@ class ApplicationController < ActionController::Base
 
     return unless changed
 
-    uri = URI.parse(request.path)
-    uri.query = clean.to_query.presence
-
-    redirect_to uri.to_s, status: :moved_permanently
+    redirect_to [path, clean.to_query.presence].compact.join("?"), status: :moved_permanently
   end
 
   # 공통 noindex 규칙
@@ -134,53 +132,33 @@ class ApplicationController < ActionController::Base
     (params.keys.map(&:to_s) & filter_keys).any?
   end
 
-  # canonical에는 locale(비기본 언어만) + page(2 이상만)만 허용
+  # canonical에는 page(2 이상만)만 허용. 언어는 주소 경로에 들어 있다
   # 나머지 sort/filter/q 등은 제거
   def canonical_url_for_current_page
-    allowed = {}
-
     page = params[:page].to_i
-    allowed[:page] = page if page > 1
-
-    locale = params[:locale].presence&.to_s
-    if locale.present? && locale != I18n.default_locale.to_s
-      allowed[:locale] = locale
-    end
-
-    uri = URI.parse(request.base_url + request.path)
-    uri.query = allowed.to_query.presence
-    uri.to_s
+    query = { page: page }.to_query if page > 1
+    [request.base_url + request.path, query].compact.join("?")
   end
-
-  # 언어별 대체 URL (hreflang)
-  # 기본 언어는 locale 파라미터 없이, 나머지는 ?locale=xx 로 노출
-  HOME_LOCALE_PATHS = { "ko" => "/", "en" => "/en", "ja" => "/ja", "zh-CN" => "/ch", "es" => "/es" }.freeze
 
   # 언어별 홈 주소 (/, /en, /ja, /ch, /es)
   def localized_home_path(locale = I18n.locale)
-    HOME_LOCALE_PATHS.fetch(locale.to_s, root_path)
+    LocalePaths.localize("/", locale)
   end
 
   # hreflang에서도 유지해야 하는 쿼리 파라미터 (색인되는 다른 페이지를 가리키는 값)
-  # 예: /orders?product_category=4 의 영어판은 /orders?locale=en&product_category=4
+  # 예: /orders?product_category=4 의 영어판은 /en/orders?product_category=4
   HREFLANG_KEEP_PARAMS = %w[product_category].freeze
 
+  # 언어별 대체 URL (hreflang)
   def hreflang_alternates
-    if controller_name == "home" && action_name == "index"
-      alternates = HOME_LOCALE_PATHS.transform_values { |path| request.base_url + path }
-      alternates["x-default"] = alternates[I18n.default_locale.to_s]
-      return alternates
-    end
+    return {} unless localized_page?
 
-    base = request.base_url + request.path
     page = params[:page].to_i
-    kept = request.query_parameters.slice(*HREFLANG_KEEP_PARAMS).compact_blank
+    query = request.query_parameters.slice(*HREFLANG_KEEP_PARAMS).compact_blank
+    query[:page] = page if page > 1
 
-    alternates = I18n.available_locales.map(&:to_s).each_with_object({}) do |loc, h|
-      q = kept.dup
-      q[:page] = page if page > 1
-      q[:locale] = loc unless loc == I18n.default_locale.to_s
-      h[loc] = [base, q.to_query.presence].compact.join("?")
+    alternates = I18n.available_locales.map(&:to_s).index_with do |locale|
+      [request.base_url + LocalePaths.localize(request.path, locale), query.to_query.presence].compact.join("?")
     end
     alternates["x-default"] = alternates[I18n.default_locale.to_s]
     alternates

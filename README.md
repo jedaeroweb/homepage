@@ -2,6 +2,16 @@
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Template](https://img.shields.io/badge/Template-Repository-blue)
 
+**Website:** [English](https://www.jedaeroweb.co.kr/en) · [日本語](https://www.jedaeroweb.co.kr/ja) · [Español](https://www.jedaeroweb.co.kr/es) · [简体中文](https://www.jedaeroweb.co.kr/ch) · [한국어](https://www.jedaeroweb.co.kr)
+
+**Manual:** [English](https://www.jedaeroweb.co.kr/en/manual) · [日本語](https://www.jedaeroweb.co.kr/ja/manual) · [Español](https://www.jedaeroweb.co.kr/es/manual) · [简体中文](https://www.jedaeroweb.co.kr/ch/manual) · [한국어](https://www.jedaeroweb.co.kr/manual)
+
+- **English** – Free, open-source company website built with Ruby on Rails. Supports five languages, dark/light themes and online service requests.
+- **日本語** – Ruby on Rails で作られた無料オープンソースの企業ホームページです。5言語、ダーク/ライトテーマ、オンラインのサービス申込に対応しています。
+- **Español** – Sitio web de empresa gratuito y de código abierto hecho con Ruby on Rails. Incluye cinco idiomas, temas claro y oscuro y solicitudes de servicio en línea.
+- **简体中文** – 基于 Ruby on Rails 的免费开源企业网站，支持五种语言、深色/浅色主题和在线服务申请。
+- **한국어** – Ruby on Rails로 만든 무료 오픈소스 회사 홈페이지입니다. 5개 언어, 다크/라이트 테마, 온라인 서비스 신청을 지원합니다.
+
 ## 🔭 Overview
 
 [www.jedaeroweb.co.kr](https://www.jedaeroweb.co.kr) source code

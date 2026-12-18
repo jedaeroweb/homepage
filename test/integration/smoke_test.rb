@@ -52,6 +52,56 @@ class SmokeTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "언어별 주소는 앞에 언어가 붙고 서로를 hreflang 으로 가리킨다" do
+    program = Program.create!(title: "테스트 프로그램", description: "설명")
+    { "ko" => "", "en" => "/en", "ja" => "/ja", "zh-CN" => "/ch", "es" => "/es" }.each do |locale, prefix|
+      ["/programs/#{program.id}", "/orders?product_category=#{@category.id}", "/manual/react"].each do |path|
+        reset!
+        get prefix + path
+        assert_response :success, prefix + path
+        assert_select "html[lang=?]", locale
+        assert_select "link[rel=canonical][href=?]", "http://www.example.com#{prefix}#{path}"
+        assert_select "link[rel=alternate][hreflang=en][href=?]", "http://www.example.com/en#{path}"
+        assert_select "link[rel=alternate][hreflang=x-default][href=?]", "http://www.example.com#{path}"
+        assert_select "header a[href=?]", "#{prefix}/programs"
+        assert_select ".footer-lang-menu a[hreflang=ko][href=?]", path
+        assert_select "a[href*='locale=']", 0
+      end
+    end
+  end
+
+  test "예전 locale 주소는 새 주소로 한 번에 이동한다" do
+    { "/programs?locale=en" => "/en/programs", "/?locale=en" => "/en", "/?locale=ko" => "/", "/ko" => "/", "/ko/faqs" => "/faqs",
+      "/orders?locale=zh-CN&product_category=1" => "/ch/orders?product_category=1", "/faqs?locale=ko&page=1" => "/faqs",
+      "/en/programs?locale=ja" => "/ja/programs", "/faqs?locale=xx" => "/faqs",
+      "/en/products/3" => "/en/orders?product=3", "/product_categories/2" => "/orders?product_category=2" }.each do |from, to|
+      get from
+      assert_response :moved_permanently, from
+      assert_redirected_to to
+    end
+  end
+
+  test "주소에 언어가 없으면 직전에 본 언어와 상관없이 한국어" do
+    get "/en/programs"
+    get "/programs"
+    assert_select "html[lang=ko]"
+  end
+
+  test "관리자 로그인 화면은 세션으로 언어를 바꾼다" do
+    get "/admins/login?locale=en"
+    assert_response :success
+    assert_select "html[lang=en]"
+    get "/admins/login"
+    assert_select "html[lang=en]"
+  end
+
+  test "외국어 화면에서 문의와 주문을 하면 같은 언어로 돌아온다" do
+    post "/en/contacts", params: { contact: { name: "John", email: "c@example.com", title: "Hi", contact_content_attributes: { content: "Hello" } } }
+    assert_redirected_to "/en/contacts/#{Contact.last.id}"
+    post "/ch/orders", params: { order: { name: "John", email: "d@example.com", product_ids: [@product.id], order_content_attributes: { content: "Hello" } } }
+    assert_redirected_to "/ch/orders/#{Order.last.id}"
+  end
+
   test "상품과 주문 화면이 열린다" do
     ["/orders?product=#{@product.id}", "/orders?product_category=#{@category.id}", "/orders/new?product=#{@product.id}"].each do |path|
       get path

@@ -19,13 +19,11 @@ module ApplicationHelper
 
   # 현재 페이지를 유지한 채 언어만 바꾸는 URL
   def switch_locale_url(code)
-    # 홈은 언어별 전용 주소(/en, /ja, /ch, /es)가 canonical.
-    # 기본 언어(ko)는 /?locale=ko 로 보내야 세션 언어가 바뀐 뒤 / 로 301 이동한다.
-    if controller_path == 'home' && action_name == 'index' && code != I18n.default_locale.to_s
-      return localized_home_path(code)
-    end
+    query = request.query_parameters.symbolize_keys.except(:locale)
+    # 관리자·로그인 화면은 주소에 언어가 없으므로 ?locale= 로 세션 언어를 바꾼다
+    return url_for(query.merge(locale: code, only_path: true)) unless controller.send(:localized_page?)
 
-    url_for(request.query_parameters.symbolize_keys.except(:locale).merge(locale: code, only_path: true))
+    [LocalePaths.localize(request.path, code), query.to_query.presence].compact.join('?')
   end
 
   # 관리자 메뉴 배지: 아직 확인 안 한 주문/상담 수 (상담은 관리자 목록에 나오는 것만)
