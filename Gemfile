@@ -1,7 +1,7 @@
 source "https://rubygems.org"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
-gem "rails", "~> 7.1.5"
+gem "rails", "~> 8.1.4", ">= 8.1.4.1"
 
 # json 3.x rejects the quirks_mode option that ActiveSupport 7.1 passes
 gem "json", "~> 2.19"
@@ -10,7 +10,7 @@ gem "json", "~> 2.19"
 gem "cssbundling-rails"
 
 # Use sqlite3 as the database for Active Record
-gem "sqlite3", "~> 1.4"
+gem "sqlite3", ">= 2.1"
 
 # Use the Puma web server [https://github.com/puma/puma]
 gem "puma", ">= 5.0"
