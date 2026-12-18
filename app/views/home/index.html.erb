@@ -10,25 +10,28 @@
 </section>
 
 <% if @programs.any? %>
-  <section class="home-section home-programs">
+  <section class="home-section home-programs" data-controller="card-carousel">
     <div class="home-section-head">
       <h2><%= t(:home_programs_title) %></h2>
       <%= link_to programs_path, class: 'home-more-link' do %>
         <%= t(:home_programs_all) %> <%= lucide_icon(:arrow_right) %>
       <% end %>
     </div>
-    <div class="home-program-grid">
-      <% @programs.each do |program| %>
-        <article class="home-program-card" data-controller="click-redirect" data-action="click->click-redirect#mediaClick">
-          <% if (program_picture = program.program_pictures.first) %>
-            <%= render 'programs/picture', program_picture: program_picture, version: :large_thumb, figure_class: 'home-program-shot' %>
-          <% end %>
-          <div class="home-program-body">
-            <h3><%= link_to program.title, program_path(program) %></h3>
-            <p><%= program.description %></p>
-          </div>
-        </article>
-      <% end %>
+    <div id="home-programs" class="carousel slide" data-card-carousel-target="carousel">
+      <div class="card-carousel-list" data-card-carousel-target="list">
+        <% @programs.each do |program| %>
+          <article class="home-program-card" data-card-carousel-target="item" data-controller="click-redirect" data-action="click->click-redirect#mediaClick">
+            <% if (program_picture = program.program_pictures.first) %>
+              <%= render 'programs/picture', program_picture: program_picture, version: :large_thumb, figure_class: 'home-program-shot' %>
+            <% end %>
+            <div class="home-program-body">
+              <h3><%= link_to program.title, program_path(program) %></h3>
+              <p><%= program.description %></p>
+            </div>
+          </article>
+        <% end %>
+      </div>
+      <%= render 'shared/carousel_nav', id: 'home-programs', count: @programs.size, prev_label: t(:prev_program), next_label: t(:next_program) %>
     </div>
   </section>
 <% end %>

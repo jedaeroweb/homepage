@@ -97,6 +97,10 @@ ja:
   order_email_help: '注文確認や関連情報を受け取るメールアドレスを入力してください'
   apply_order: '申込書を作成'
   program_screenshots: 'スクリーンショット'
+  close_screenshot: '閉じる'
+  zoom_screenshot: '拡大'
+  previous_screenshots: '前のスクリーンショット'
+  next_screenshots: '次のスクリーンショット'
   program_screenshot_alt: '%{title}の画面'
 
   # <title>. page_titles.<controller>.<action>

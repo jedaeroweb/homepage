@@ -94,6 +94,10 @@ zh-CN:
   order_email_help: '请输入用于接收订单确认及相关信息的电子邮件地址。'
   apply_order: '填写申请'
   program_screenshots: '截图'
+  close_screenshot: '关闭'
+  zoom_screenshot: '放大'
+  previous_screenshots: '上一组截图'
+  next_screenshots: '下一组截图'
   program_screenshot_alt: '%{title} 截图'
 
   # <title>. page_titles.<controller>.<action>

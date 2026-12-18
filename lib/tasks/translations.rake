@@ -10,5 +10,10 @@ namespace :db do
     task products: :environment do
       load Rails.root.join('db', 'seeds', 'product_descriptions.rb')
     end
+
+    desc '프로그램 추가 스크린샷(db/seeds/program_screenshots.rb)만 넣는다. 이미 있는 것은 건너뛴다'
+    task screenshots: :environment do
+      load Rails.root.join('db', 'seeds', 'program_screenshots.rb')
+    end
   end
 end

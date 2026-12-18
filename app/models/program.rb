@@ -6,7 +6,7 @@ class Program < ActiveRecord::Base
   has_many :program_categories_programs, dependent: :destroy
   has_many :program_categories, :through => :program_categories_programs
   has_many :program_links, dependent: :destroy
-  has_many :program_pictures, dependent: :destroy
+  has_many :program_pictures, -> { order(:id) }, dependent: :destroy
   has_many :orders_programs, dependent: :destroy
   has_many :orders, through: :orders_programs
   has_one :program_content, :foreign_key => :id, :dependent => :destroy

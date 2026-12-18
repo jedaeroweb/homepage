@@ -95,6 +95,10 @@ es:
   order_email_help: 'Introduce el correo electrónico en el que quieres recibir la confirmación y las novedades de tu pedido.'
   apply_order: 'Rellenar la solicitud'
   program_screenshots: 'Capturas de pantalla'
+  close_screenshot: 'Cerrar'
+  zoom_screenshot: 'Ampliar'
+  previous_screenshots: 'Capturas anteriores'
+  next_screenshots: 'Capturas siguientes'
   program_screenshot_alt: 'Captura de pantalla de %{title}'
 
   # <title>. page_titles.<controller>.<action>

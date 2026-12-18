@@ -96,6 +96,10 @@ ko:
   order_email_help: '주문 확인 및 관련 정보를 받으실 이메일 주소를 입력해주세요'
   apply_order: '신청서 작성'
   program_screenshots: '스크린샷'
+  close_screenshot: '닫기'
+  zoom_screenshot: '확대'
+  previous_screenshots: '이전 스크린샷'
+  next_screenshots: '다음 스크린샷'
   program_screenshot_alt: '%{title} 화면'
 
   # <title>. page_titles.<controller>.<action>

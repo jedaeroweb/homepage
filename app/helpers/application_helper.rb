@@ -88,7 +88,8 @@ module ApplicationHelper
     gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>',
     code_xml: '<path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/>',
     wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
-    arrow_right: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>'
+    arrow_right: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+    arrow_left: '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>'
   }.freeze
 
   def lucide_icon(name, size: 18, css: nil)

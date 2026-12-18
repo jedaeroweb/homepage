@@ -14,7 +14,7 @@
 @charset "utf-8";
 
 @use "bootstrap/scss/bootstrap" as *;
-@use "fancybox";
+@use "photoswipe";
 @use "footer_controls";
 
 @font-face {
@@ -319,7 +319,7 @@ $footer-height: 120px;
 .order-lead {display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-bottom:2rem;font-size:1.1rem;line-height:1.6}
 .order-note {display:inline-flex;align-items:center;gap:.4rem;margin:0;font-size:.95rem;color:var(--bs-secondary-color)}
 .order-note svg {flex:none;color:var(--bs-success)}
-.order-actions .order-note, .service-detail-apply .order-note {margin-top:.75rem}
+.order-actions .order-note {margin-top:.75rem}
 .service-group {margin-bottom:2.5rem}
 .service-group h2 {margin-bottom:.35rem;font-size:1.4rem;font-weight:700}
 .service-group h2 a {color:var(--bs-emphasis-color);text-decoration:none}
@@ -544,8 +544,22 @@ $footer-height: 120px;
 
 .program-screenshots {margin-top:2rem}
 .program-screenshots h2 {font-size:1.25rem;font-weight:bold;margin-bottom:1rem}
-.program-gallery {display:grid;gap:1.5rem}
-@media (min-width: 992px) {.program-gallery.is-multi {grid-template-columns:repeat(2,minmax(0,1fr))}}
+// 처음(스크립트 전)에는 옆으로 넘기는 한 줄, carousel-inner 가 붙으면 묶음 단위로 넘긴다
+.card-carousel-list {--card-cols:1;--card-gap:1rem}
+@media (min-width: 576px) {.card-carousel-list {--card-cols:2}}
+@media (min-width: 992px) {.card-carousel-list {--card-cols:3}}
+.card-carousel-list:not(.carousel-inner) {display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - (var(--card-cols) - 1) * var(--card-gap)) / var(--card-cols));gap:var(--card-gap);overflow-x:auto}
+.card-carousel-list .carousel-item.active, .card-carousel-list .carousel-item-next, .card-carousel-list .carousel-item-prev {display:grid;grid-template-columns:repeat(var(--card-cols),minmax(0,1fr));gap:var(--card-gap)}
+.program-shots-list .program-window {display:block;cursor:zoom-in;box-shadow:none}
+.program-shots-list .program-window:hover, .program-shots-list .program-window:focus-visible {border-color:var(--bs-link-color)}
+.program-shots-list .program-window:focus-visible {outline:2px solid var(--bs-link-color);outline-offset:-2px}
+.program-shots-list .program-window-bar {padding:.5rem .75rem}
+.program-shots-list .program-window-bar span {width:.55rem;height:.55rem}
+.program-shots-list .program-window-shot img {aspect-ratio:4/3;object-fit:cover;object-position:top}
+.card-carousel-nav {display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:1rem;color:var(--bs-secondary-color);font-variant-numeric:tabular-nums}
+.card-carousel-nav[hidden] {display:none}
+.card-carousel-nav button {display:inline-flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;color:var(--bs-emphasis-color);background-color:var(--bs-secondary-bg);border:1px solid var(--bs-border-color);border-radius:50%}
+.card-carousel-nav button:hover {color:var(--bs-link-color);border-color:var(--bs-link-color)}
 .program-window {overflow:hidden;background-color:var(--bs-secondary-bg);border:1px solid var(--bs-border-color);border-radius:.75rem;box-shadow:0 12px 32px rgba(0,0,0,.12)}
 .program-window-bar {display:flex;gap:.4rem;padding:.65rem .9rem;border-bottom:1px solid var(--bs-border-color)}
 .program-window-bar span {width:.7rem;height:.7rem;border-radius:50%;background-color:var(--bs-border-color)}
@@ -574,9 +588,10 @@ $footer-height: 120px;
 .home-section-head {display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:1.5rem}
 .home-more-link {display:inline-flex;align-items:center;gap:.25rem;white-space:nowrap}
 
-.home-program-grid {display:grid;gap:1.5rem;grid-template-columns:minmax(0,1fr)}
-@media (min-width: 768px) {.home-program-grid {grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width: 1200px) {.home-program-grid {grid-template-columns:repeat(3,minmax(0,1fr))}}
+// 카드가 떠오르는 효과와 그림자가 carousel 경계에서 잘리지 않게 안쪽에 여유를 둔다
+.home-programs .card-carousel-list {--card-gap:1.5rem}
+.home-programs .card-carousel-list.carousel-inner {width:auto;margin:-.25rem -.75rem 0;padding:.25rem .75rem 1.25rem}
+.home-programs .card-carousel-nav {margin-top:.25rem}
 .home-program-card {display:flex;flex-direction:column;overflow:hidden;background-color:var(--bs-secondary-bg);border:1px solid var(--bs-border-color);border-radius:1rem;
   box-shadow:0 1px 3px rgba(0,0,0,.06);transition:box-shadow .2s, transform .2s, border-color .2s}
 .home-program-card:hover {border-color:var(--bs-link-color);box-shadow:0 8px 24px rgba(0,0,0,.1);transform:translateY(-2px)}
@@ -586,7 +601,8 @@ $footer-height: 120px;
 .home-program-body {padding:1.25rem 1.5rem 1.5rem}
 .home-program-body h3 {font-size:1.2rem;font-weight:bold;margin-bottom:.5rem;word-break:keep-all}
 .home-program-card:hover h3 a {color:var(--nav-active-color)}
-.home-program-body p {margin:0;line-height:1.7;color:var(--bs-secondary-color);word-break:keep-all}
+// 넘길 때 높이가 들쭉날쭉하지 않게 소개는 세 줄로 맞춘다
+.home-program-body p {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;min-height:5.1em;margin:0;line-height:1.7;color:var(--bs-secondary-color);word-break:keep-all}
 
 .home-features {display:grid;gap:1.5rem;grid-template-columns:minmax(0,1fr)}
 @media (min-width: 992px) {.home-features {grid-template-columns:repeat(3,minmax(0,1fr))}}

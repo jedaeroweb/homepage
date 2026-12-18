@@ -254,6 +254,7 @@ Faq.create!(id: 7,:faq_category_id=>3 ,title: '앱개발도 가능한가요?',co
 # 다국어 번역 (db/seeds/translations.rb)
 load Rails.root.join("db", "seeds", "translations.rb")
 load Rails.root.join('db', 'seeds', 'product_descriptions.rb')
+load Rails.root.join('db', 'seeds', 'program_screenshots.rb')
 
 # PostgreSQL은 id를 직접 넣으면 자동 번호가 따라오지 않아, 다음 등록 때 id가 겹친다. 마지막 id 다음으로 맞춘다.
 connection = ActiveRecord::Base.connection

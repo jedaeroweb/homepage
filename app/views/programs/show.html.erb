@@ -36,15 +36,22 @@
   <% end %>
 
   <% if pictures.any? %>
-    <section class="program-screenshots">
+    <%# 처음에는 가로로 넘기는 목록이고, card-carousel 컨트롤러가 화면 폭에 맞는 장수씩 묶어 Bootstrap carousel 로 바꾼다 %>
+    <section class="program-screenshots" data-controller="card-carousel shots"
+             data-shots-labels-value="<%= { closeTitle: t(:close_screenshot), zoomTitle: t(:zoom_screenshot), arrowPrevTitle: t(:previous_screenshots), arrowNextTitle: t(:next_screenshots) }.to_json %>">
       <h2><%= t(:program_screenshots) %></h2>
-      <div class="program-gallery<%= ' is-multi' if pictures.size > 1 %>">
-        <% pictures.each do |program_picture| %>
-          <div class="program-window">
-            <div class="program-window-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-            <%= render 'programs/picture', program_picture: program_picture, version: nil, figure_class: 'program-window-shot' %>
-          </div>
-        <% end %>
+      <div id="program-shots" class="carousel slide" data-card-carousel-target="carousel" aria-label="<%= t(:program_screenshots) %>">
+        <div class="card-carousel-list program-shots-list" data-card-carousel-target="list">
+          <% pictures.each do |program_picture| %>
+            <% light = program_picture.light_picture.url.presence || program_picture.picture.url %>
+            <%= link_to light, class: 'program-window', target: '_blank', rel: 'noopener',
+                        data: { card_carousel_target: 'item', shots_target: 'shot', action: 'shots#open', light: light, dark: program_picture.picture.url } do %>
+              <div class="program-window-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <%= render 'programs/picture', program_picture: program_picture, version: :large_thumb, figure_class: 'program-window-shot' %>
+            <% end %>
+          <% end %>
+        </div>
+        <%= render 'shared/carousel_nav', id: 'program-shots', count: pictures.size, prev_label: t(:previous_screenshots), next_label: t(:next_screenshots) %>
       </div>
     </section>
   <% end %>

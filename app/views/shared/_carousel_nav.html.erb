@@ -1,0 +1,6 @@
+<%# card-carousel 컨트롤러의 이전/다음 버튼. id: carousel 요소 id, count: 카드 수 %>
+<div class="card-carousel-nav" data-card-carousel-target="nav"<%= ' hidden' if count < 2 %>>
+  <button type="button" data-bs-target="#<%= id %>" data-bs-slide="prev" aria-label="<%= prev_label %>"><%= lucide_icon(:arrow_left, size: 20) %></button>
+  <span data-card-carousel-target="count" aria-live="polite"></span>
+  <button type="button" data-bs-target="#<%= id %>" data-bs-slide="next" aria-label="<%= next_label %>"><%= lucide_icon(:arrow_right, size: 20) %></button>
+</div>
