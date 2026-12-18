@@ -60,6 +60,17 @@ namespace :deploy do
     end
   end
 
+  desc 'Submit changed URLs to IndexNow (Bing, Naver)'
+  task :submit_indexnow do
+    on primary(:app) do
+      within release_path do
+        with rails_env: (fetch(:rails_env) || fetch(:stage)) do
+          execute "#{release_path}/bin/rake", 'indexnow:submit'
+        end
+      end
+    end
+  end
+
   desc 'Refresh sitemap'
   task :refresh_sitemap do
     on roles(:app), in: :sequence, wait: 1 do
@@ -72,5 +83,6 @@ namespace :deploy do
   end
 
   after :finishing, 'deploy:refresh_sitemap'
+  after 'deploy:refresh_sitemap', 'deploy:submit_indexnow'
   after :finishing, 'deploy:cleanup'
 end
