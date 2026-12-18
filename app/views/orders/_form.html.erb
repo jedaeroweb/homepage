@@ -19,7 +19,12 @@
       <p class="order-summary-label"><%= t(:service_info) %></p>
       <h2 class="order-summary-title"><%= @product.title %></h2>
       <%= hidden_field_tag "order[product_ids][]", @product.id %>
-      <p class="order-summary-price"><%= number_to_currency @product.price %></p>
+      <%# 가격은 접어 두고, 열어도 확정 금액이 아닌 최저 가격으로 보여준다 %>
+      <details class="order-price">
+        <summary><span><%= t('order_flow.price_toggle') %></span><span class="order-programs-caret" aria-hidden="true"></span></summary>
+        <p class="order-summary-price"><%= t('order_flow.price_from', price: number_to_currency(@product.price)) %></p>
+        <p class="form-text mb-0"><%= t('order_flow.price_note') %></p>
+      </details>
     </div>
   </aside>
 
@@ -36,11 +41,11 @@
         <div class="row g-3">
           <div class="col-md-6">
             <%= f.label :name, t(:name), class: "form-label" %>
-            <%= f.text_field :name, class: "form-control", required: true, placeholder: t(:name_placeholder) %>
+            <%= f.text_field :name, class: "form-control", required: true, autocomplete: 'name', value: params.dig(:order, :name), placeholder: t(:name_placeholder) %>
           </div>
           <div class="col-md-6">
             <%= f.label :email, t(:email), class: "form-label" %>
-            <%= f.email_field :email, class: "form-control", required: true, placeholder: "example@email.com" %>
+            <%= f.email_field :email, class: "form-control", required: true, autocomplete: 'email', value: params.dig(:order, :email), placeholder: "example@email.com" %>
           </div>
         </div>
         <div class="form-text"><%= t(:order_email_help) %></div>
@@ -51,9 +56,9 @@
   <%# 관련 프로그램 칸은 상품의 use_program 이 켜진 경우에만 (관리자 > 상품에서 설정) %>
   <% programs = @product&.use_program? ? selectable_programs.order(:id).includes(:translations) : Program.none %>
   <% if programs.any? %>
-  <%# 비필수: 기본은 접힌 상태, 미리 선택된 게 있을 때(?program=, 저장 실패 후 다시 열림)만 펼쳐서 보여준다 %>
+  <%# 비필수: 기본은 펼친 상태(모바일은 접힌 상태), 제목을 누르면 접고 펼 수 있다 %>
   <% selected_count = (order.program_ids & programs.map(&:id)).size %>
-  <details class="order-programs"<%= ' open' if selected_count.positive? %>>
+  <details class="order-programs" open>
     <summary class="order-programs-summary">
       <span class="order-programs-title"><%= t(:order_programs) %></span>
       <span class="badge rounded-pill order-programs-optional"><%= t(:optional) %></span>
@@ -83,28 +88,32 @@
       </div>
     </div>
   </details>
+  <% if selected_count.zero? %>
+    <%# 화면이 그려지기 전에 접어 깜빡임을 막는다. 미리 선택된 프로그램이 있으면 모바일에서도 펼쳐 둔다 %>
+    <script nonce="<%= content_security_policy_nonce %>">
+      if (window.matchMedia('(max-width: 767.98px)').matches) document.querySelector('details.order-programs').open = false;
+    </script>
+  <% end %>
   <% end %>
 
   <%= f.fields_for :order_content do |c| %>
   <section class="order-section card">
     <div class="card-header order-section-header"><h2><%= c.label :content %></h2></div>
     <div class="card-body">
-      <%= c.text_area :content, class: 'form-control', rows: 7 %>
+      <%= c.text_area :content, class: 'form-control', rows: 7, placeholder: t('order_flow.content_placeholder') %>
     </div>
   </section>
   <% end %>
   </div>
 
   <div class="order-actions">
-    <% if Rails.env.production? %>
-      <div id="turnstile-container" class="mb-3"></div>
-    <% end %>
-    <% disabled = Rails.env.production? %>
-    <%= f.submit t(:order_submit), id: "submit-btn", class: "btn btn-lg btn-primary w-100", disabled: disabled %>
+    <%= render 'shared/turnstile' if turnstile_enabled? %>
+    <%= f.submit t(:order_submit), id: "submit-btn", class: "btn btn-lg btn-order w-100", disabled: turnstile_enabled? %>
+    <p class="order-note"><%= lucide_icon(:check, size: 18) %><%= t('order_flow.no_payment') %></p>
   </div>
   </div>
 <% end %>
-<script>
+<script nonce="<%= content_security_policy_nonce %>">
   // 관련 프로그램 선택 개수를 접힌 제목 옆에 표시
   (function () {
     const box = document.querySelector('details.order-programs');
@@ -117,22 +126,3 @@
     });
   })();
 </script>
-<% if Rails.env.production? %>
-  <script>
-      window.turnstileLoaded = function () {
-          const el = document.getElementById("turnstile-container");
-          if (!el) return;
-
-          el.innerHTML = '';
-
-          turnstile.render(el, {
-              sitekey: "<%= ENV['TURNSTILE_SITE_KEY'] %>",
-              language: "<%= I18n.locale.to_s.downcase %>",
-              callback: function () {
-                  document.getElementById("submit-btn").disabled = false;
-              }
-          });
-      };
-  </script>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=turnstileLoaded" async defer></script>
-<% end %>

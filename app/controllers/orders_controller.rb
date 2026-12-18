@@ -13,19 +13,18 @@ class OrdersController < ApplicationController
       @product = Product.visible.find(params[:product])
       if @product
         @title = @product.title
-        @meta_description = ActionController::Base.helpers.strip_tags(@product.product_content&.content.to_s).presence
-        @meta_type = 'product'
+        @meta_description = @product.description.presence || ActionController::Base.helpers.strip_tags(@product.product_content&.content.to_s).presence
       end
     else
       if params[:product_category].present?
-        category = ProductCategory.visible.find(params[:product_category])
-        @products = category.products.where(enable: true)
+        category = @product_category = ProductCategory.visible.find(params[:product_category])
+        @products = category.products.where(enable: true).includes(:translations).order(:id)
         if category
           @title = category.title
           @meta_description = ActionController::Base.helpers.strip_tags(category.product_category_content&.content.to_s).presence
         end
       else
-        @product_categories = ProductCategory.visible
+        @product_categories = ProductCategory.visible.order(:id).includes(:translations, :product_category_content, products: :translations)
       end
     end
   end
@@ -54,7 +53,8 @@ class OrdersController < ApplicationController
     if Rails.env.production?
       unless verify_turnstile
         @order = Order.new
-        @order.build_order_content
+        # 다시 쓰지 않도록 적은 내용을 그대로 돌려준다
+        @order.build_order_content(content: params.dig(:order, :order_content_attributes, :content))
         @order.program_ids = selectable_programs.where(id: Array(params.dig(:order, :program_ids))).ids
         flash.now[:alert] = t(:robot_blocked)
         render :new, status: :unprocessable_entity and return

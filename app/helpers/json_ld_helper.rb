@@ -249,32 +249,24 @@ module JsonLdHelper
         {
           "@type": "ListItem",
           "position": index + 1,
-          "item": json_ld_for_product(product)
+          # 목록 화면에 가격이 없으므로 구조화 데이터에도 넣지 않는다
+          "item": { "@type": "Service", "name": product.title, "url": orders_url(product: product.id) }
         }
       end
     }
   end
 
 
+  # 가격은 신청서에서만 보여주므로 구조화 데이터에도 넣지 않는다
   def json_ld_for_product(product)
-    json = {
+    {
       "@context": "https://schema.org",
-      "@type": "Product",
+      "@type": "Service",
       "name": product.title,
-      "category": product.product_category.title,
-      "offers": {
-        "@type": "Offer",
-        "price": product.price,
-        "priceCurrency": "KRW",
-        "availability": "https://schema.org/InStock",
-        "url": orders_url(product: product.id)
-      }
-    }
-
-    if product.product_content&.content.present?
-      json["description"] = strip_tags(product.product_content.content).squish
-    end
-
-    json
+      "serviceType": product.product_category.title,
+      "description": product.description.presence,
+      "url": orders_url(product: product.id),
+      "provider": json_ld_publisher
+    }.compact
   end
 end

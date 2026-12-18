@@ -18,6 +18,9 @@ class ProgramsController < ApplicationController
     @meta_type = 'article'
     @meta_image = helpers.program_image_urls(@program).first
 
+    # 이 프로그램을 골라 신청할 수 있는 서비스
+    @program_services = Product.visible.where(use_program: true).includes(:translations).order(:id)
+
     # 목록과 같은 순서(id)로 이전/다음 프로그램
     programs = Program.visible
     @prev_program = programs.where('programs.id < ?', @program.id).order(id: :desc).first

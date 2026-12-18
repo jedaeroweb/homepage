@@ -1,0 +1,11 @@
+<%# 고르지 못한 방문자를 상담으로 안내 %>
+<section class="order-help">
+  <div>
+    <h2><%= t('order_flow.unsure_title') %></h2>
+    <p><%= t('order_flow.unsure_text') %></p>
+  </div>
+  <div class="order-help-actions">
+    <%= link_to t('order_flow.unsure_button'), contacts_path, class: 'btn btn-primary' %>
+    <%= link_to t('order_flow.faq_button'), faqs_path, class: 'btn btn-outline-secondary' %>
+  </div>
+</section>

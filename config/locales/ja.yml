@@ -96,6 +96,7 @@ ja:
   order_signed_in_notice: 'ログイン中は名前とメールアドレスを変更できません。'
   order_email_help: '注文確認や関連情報を受け取るメールアドレスを入力してください'
   apply_order: '申込書を作成'
+  program_screenshots: 'スクリーンショット'
   program_screenshot_alt: '%{title}の画面'
 
   # <title>. page_titles.<controller>.<action>

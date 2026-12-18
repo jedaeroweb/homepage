@@ -1,4 +1,5 @@
 <% breadcrumb :orders %>
-    <div id="order_form">
-      <%= render 'form', order: @order %>
-  </div>
+<div id="order_form" class="order-flow">
+  <%= render 'orders/steps', current: 2 %>
+  <%= render 'form', order: @order %>
+</div>

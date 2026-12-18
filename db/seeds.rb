@@ -30,31 +30,7 @@ Product.create!(id: 4, product_category_id: 3, title: '속도개선', price: 300
 Product.create!(id: 5, product_category_id: 4, title: '서버 설치,설정', price: 300000)
 Product.create!(id: 6, product_category_id: 4, title: '서버 이전', price: 300000)
 Product.create!(id: 7, product_category_id: 4, title: '서버 기술지원', price: 300000)
-
-ProductContent.create!(product_id: 1, content: '
-제대로웹의 프로그램이 운영될 서버 설정,설치 부터 시작하여
-프로그램 설정, 설치 하여 나만의 도메인으로 작동하게 만들어 드립니다.
-')
-
-ProductContent.create!(product_id: 2, content: '
-제대로웹의 프로그램을
-')
-
-ProductContent.create!(product_id: 3, content: '
-제대로웹의 프로그램이 운영될 서버 설정,설치 부터 시작하여
-프로그램 설정, 설치 하여 나만의 도메인으로 작동하게 만들어 드립니다.
-')
-
-ProductContent.create!(product_id: 4, content: '
-제대로웹의 프로그램이 운영될 서버 설정,설치 부터 시작하여
-프로그램 설정, 설치 하여 나만의 도메인으로 작동하게 만들어 드립니다.
-')
-
-ProductContent.create!(product_id: 5, content: '
-제대로웹의 프로그램이 운영될 서버 설정,설치 부터 시작하여
-프로그램 설정, 설치 하여 나만의 도메인으로 작동하게 만들어 드립니다.
-')
-
+# 상품 설명은 맨 아래 db/seeds/product_descriptions.rb 에서 넣는다
 
 ProgramLanguage.create!(:id=>1,:title=>'ruby',:link=>'https://www.ruby-lang.org/',:enable=>1)
 ProgramLanguage.create!(:id=>2,:title=>'PHP',:link=>'https://www.php.net/',:enable=>1)
@@ -277,6 +253,7 @@ Faq.create!(id: 7,:faq_category_id=>3 ,title: '앱개발도 가능한가요?',co
 
 # 다국어 번역 (db/seeds/translations.rb)
 load Rails.root.join("db", "seeds", "translations.rb")
+load Rails.root.join('db', 'seeds', 'product_descriptions.rb')
 
 # PostgreSQL은 id를 직접 넣으면 자동 번호가 따라오지 않아, 다음 등록 때 id가 겹친다. 마지막 id 다음으로 맞춘다.
 connection = ActiveRecord::Base.connection

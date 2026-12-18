@@ -94,6 +94,7 @@ es:
   order_signed_in_notice: 'No puedes cambiar tu nombre ni tu correo mientras tienes la sesión iniciada.'
   order_email_help: 'Introduce el correo electrónico en el que quieres recibir la confirmación y las novedades de tu pedido.'
   apply_order: 'Rellenar la solicitud'
+  program_screenshots: 'Capturas de pantalla'
   program_screenshot_alt: 'Captura de pantalla de %{title}'
 
   # <title>. page_titles.<controller>.<action>

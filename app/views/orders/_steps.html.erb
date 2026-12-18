@@ -1,0 +1,13 @@
+<%# 신청 단계. current 가 있으면 현재 위치만 보여주는 짧은 표시, 없으면 설명까지 %>
+<% current = local_assigns[:current] %>
+<ol class="order-steps<%= ' is-compact' if current %>">
+  <% (1..3).each do |n| %>
+    <li class="<%= 'is-done' if current && n < current %><%= 'is-current' if n == current %>"<%= ' aria-current="step"'.html_safe if n == current %>>
+      <span class="order-step-number" aria-hidden="true"><%= current && n < current ? lucide_icon(:check, size: 16) : n %></span>
+      <div>
+        <strong><%= t("order_flow.step#{n}") %></strong>
+        <% unless current %><p><%= t("order_flow.step#{n}_text") %></p><% end %>
+      </div>
+    </li>
+  <% end %>
+</ol>

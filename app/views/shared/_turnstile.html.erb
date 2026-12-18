@@ -1,0 +1,36 @@
+<%# 자동 등록 방지(Cloudflare Turnstile). 확인이 끝나면 #submit-btn 을 켠다. nonce 가 없으면 CSP 에 막혀 버튼이 켜지지 않는다 %>
+<div class="mb-3">
+  <div id="turnstile-container"></div>
+  <p id="turnstile-note" class="form-text" role="status"><%= t('order_flow.checking') %></p>
+</div>
+<script nonce="<%= content_security_policy_nonce %>">
+  (function () {
+    const el = document.getElementById('turnstile-container');
+    const note = document.getElementById('turnstile-note');
+    const failText = <%= raw json_escape("#{t('order_flow.check_failed')} #{t(:email_webmaster)}".to_json) %>;
+    function ready(ok) {
+      document.getElementById('submit-btn').disabled = !ok;
+      note.hidden = ok;
+    }
+    function failed() { note.hidden = false; note.textContent = failText; }
+    function render() {
+      if (!el.isConnected) return;
+      el.innerHTML = '';
+      turnstile.render(el, {
+        sitekey: <%= raw json_escape(ENV['TURNSTILE_SITE_KEY'].to_json) %>,
+        language: <%= raw I18n.locale.to_s.downcase.to_json %>,
+        callback: function () { ready(true); },
+        'expired-callback': function () { ready(false); },
+        'error-callback': failed
+      });
+    }
+    // Turbo 로 다시 들어오면 이미 불러온 스크립트를 쓴다
+    if (window.turnstile) { render(); return; }
+    window.turnstileLoaded = render;
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=turnstileLoaded&render=explicit';
+    script.async = true;
+    script.onerror = failed;
+    document.head.appendChild(script);
+  })();
+</script>

@@ -94,6 +94,7 @@ en:
   order_signed_in_notice: 'Your name and email cannot be changed while signed in.'
   order_email_help: 'Enter the email address where you would like to receive your order confirmation and updates.'
   apply_order: 'Fill out the application'
+  program_screenshots: 'Screenshots'
   program_screenshot_alt: '%{title} screenshot'
 
   # <title>. page_titles.<controller>.<action>

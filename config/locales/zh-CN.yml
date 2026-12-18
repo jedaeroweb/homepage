@@ -93,6 +93,7 @@ zh-CN:
   order_signed_in_notice: '登录状态下无法修改姓名和电子邮件。'
   order_email_help: '请输入用于接收订单确认及相关信息的电子邮件地址。'
   apply_order: '填写申请'
+  program_screenshots: '截图'
   program_screenshot_alt: '%{title} 截图'
 
   # <title>. page_titles.<controller>.<action>

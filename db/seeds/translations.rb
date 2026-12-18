@@ -657,14 +657,7 @@ end
 # ------------------------------------------------------------
 # 서비스(상품분류/상품) 다국어 (globalize)
 # ------------------------------------------------------------
-# 상품 1,3,4,5 의 상세 설명은 한국어 원문이 같아서 같은 번역을 쓴다
-product_content_setup = {
-  en: "\nStarting with setting up and installing the server your Jedaeroweb program will run on,\nwe configure and install the program so it runs on your own domain.\n",
-  ja: "\nJedaeroweb のプログラムを動かすサーバーの設定・インストールから始めて、\nプログラムを設定・インストールし、ご自身のドメインで動くようにします。\n",
-  'zh-CN': "\n从运行正确网程序的服务器设置与安装开始，\n到程序的设置与安装，让它在您自己的域名下运行。\n",
-  es: "\nEmpezando por la configuración e instalación del servidor en el que funcionará tu programa de Jedaeroweb,\nconfiguramos e instalamos el programa para que funcione en tu propio dominio.\n"
-}
-
+# 상품 설명은 db/seeds/product_descriptions.rb 에서 넣는다
 product_translations = {
   en: {
     categories: {
@@ -681,8 +674,7 @@ product_translations = {
       5 => 'Server installation & setup',
       6 => 'Server migration',
       7 => 'Server technical support'
-    },
-    contents: { 1 => product_content_setup[:en], 2 => "\nJedaeroweb programs\n", 3 => product_content_setup[:en], 4 => product_content_setup[:en], 5 => product_content_setup[:en] }
+    }
   },
   ja: {
     categories: {
@@ -699,8 +691,7 @@ product_translations = {
       5 => 'サーバーのインストール・設定',
       6 => 'サーバー移転',
       7 => 'サーバー技術サポート'
-    },
-    contents: { 1 => product_content_setup[:ja], 2 => "\nJedaeroweb のプログラムを\n", 3 => product_content_setup[:ja], 4 => product_content_setup[:ja], 5 => product_content_setup[:ja] }
+    }
   },
   'zh-CN': {
     categories: {
@@ -717,8 +708,7 @@ product_translations = {
       5 => '服务器安装与设置',
       6 => '服务器迁移',
       7 => '服务器技术支持'
-    },
-    contents: { 1 => product_content_setup[:'zh-CN'], 2 => "\n正确网的程序\n", 3 => product_content_setup[:'zh-CN'], 4 => product_content_setup[:'zh-CN'], 5 => product_content_setup[:'zh-CN'] }
+    }
   },
   es: {
     categories: {
@@ -735,8 +725,7 @@ product_translations = {
       5 => 'Instalación y configuración de servidores',
       6 => 'Migración de servidores',
       7 => 'Soporte técnico de servidores'
-    },
-    contents: { 1 => product_content_setup[:es], 2 => "\nProgramas de Jedaeroweb\n", 3 => product_content_setup[:es], 4 => product_content_setup[:es], 5 => product_content_setup[:es] }
+    }
   }
 }
 
@@ -755,12 +744,6 @@ product_translations.each do |locale, data|
     product = Product.find(id)
     product.title = title
     product.save!
-  end
-
-  data[:contents].each do |product_id, content|
-    product_content = ProductContent.find_by!(product_id: product_id)
-    product_content.content = content
-    product_content.save!
   end
 end
 

@@ -102,6 +102,79 @@ class SmokeTest < ActionDispatch::IntegrationTest
     assert_redirected_to "/ch/orders/#{Order.last.id}"
   end
 
+  test "서비스 목록과 상세는 가격 없이 신청서로 이어지고 가격은 신청서에만 나온다" do
+    get "/orders"
+    assert_select ".service-card", 1
+    assert_no_match(/1,000|"price"/, response.body)
+    assert_select ".service-card a[href=?]", "/orders/new?product=#{@product.id}"
+    get "/orders?product=#{@product.id}"
+    assert_select "a.btn-order[href=?]", "/orders/new?product=#{@product.id}"
+    assert_no_match(/1,000|"price"/, response.body)
+    get "/orders/new?product=#{@product.id}"
+    assert_select "details.order-price:not([open]) .order-summary-price", /\A\(대략\) 1,000원 ~\z/
+    get "/orders?product_category=#{@category.id}"
+    assert_select ".service-card", 1
+    assert_no_match(/1,000|"price"/, response.body)
+  end
+
+  test "프로그램 상세에서 그 프로그램이 선택된 신청서로 간다" do
+    @product.update!(use_program: true)
+    program = Program.create!(title: "테스트 프로그램", description: "설명")
+    get "/programs/#{program.id}"
+    link = css_select(".program-order-link").first["href"]
+    get link
+    assert_select "#order_program_#{program.id}[checked]"
+    get "/orders/new?product=#{@product.id}"
+    assert_select "details.order-programs[open]", 1
+  end
+
+  test "자동 등록 방지 스크립트는 CSP nonce 를 가진다" do
+    original = ApplicationHelper.instance_method(:turnstile_enabled?)
+    ApplicationHelper.define_method(:turnstile_enabled?) { true }
+    ["/contacts", "/orders/new?product=#{@product.id}"].each do |path|
+      get path
+      nonce = response.headers["Content-Security-Policy"][/'nonce-([^']+)'/, 1]
+      assert nonce.present?
+      assert_select "#submit-btn[disabled]", 1
+      assert_select "#turnstile-container", 1
+      css_select("script:not([src]):not([type='application/ld+json'])").each { |script| assert_equal nonce, script["nonce"], path }
+    end
+  ensure
+    ApplicationHelper.define_method(:turnstile_enabled?, original)
+  end
+
+  test "신청 흐름 문구가 모든 언어에 있다" do
+    I18n.available_locales.each do |locale|
+      assert_equal I18n.t("order_flow", locale: :ko).keys, I18n.t("order_flow", locale: locale, fallback: false).keys, locale
+    end
+  end
+
+  test "상품 설명 시드는 빈 설명과 예전 기본 문구만 채우고 직접 고친 설명은 둔다" do
+    seed = -> { capture_io { load Rails.root.join("db/seeds/product_descriptions.rb") } }
+    Product.delete_all
+    products = (1..7).map { |id| Product.create!(id: id, product_category: @category, title: "상품 #{id}", price: 1000) }
+    ProductContent.create!(product: products[2], content: "\n제대로웹의 프로그램이 운영될 서버 설정,설치 부터 시작하여\n설치 합니다.\n")
+    products[3].update!(description: "관리자가 고친 설명")
+
+    seed.call
+    I18n.available_locales.each do |locale|
+      I18n.with_locale(locale) do
+        Product.order(:id).each do |product|
+          assert product.translations.any? { |t| t.locale == locale && t.description.present? }, "#{locale} #{product.id}"
+          assert product.product_content.translations.any? { |t| t.locale == locale && t.content.include?("· ") }, "#{locale} #{product.id}"
+        end
+      end
+    end
+    assert_match "원인을 찾아", Product.find(3).description
+    assert_no_match "설치 부터", Product.find(3).product_content.content
+    assert_equal "관리자가 고친 설명", Product.find(4).description
+    assert_match "0개 반영", seed.call.first
+    get "/orders?product=3"
+    assert_select ".service-detail-body.order-card .service-detail-list li", 3
+  ensure
+    I18n.locale = I18n.default_locale
+  end
+
   test "상품과 주문 화면이 열린다" do
     ["/orders?product=#{@product.id}", "/orders?product_category=#{@category.id}", "/orders/new?product=#{@product.id}"].each do |path|
       get path
@@ -170,6 +243,10 @@ class SmokeTest < ActionDispatch::IntegrationTest
     end
     follow_redirect!
     assert_response :success
+    assert_select ".order-done h2", 1
+    assert_match "generate_lead", response.body
+    get request.path
+    assert_no_match "generate_lead", response.body
   end
 
   test "관리자 화면은 로그인이 필요하다" do

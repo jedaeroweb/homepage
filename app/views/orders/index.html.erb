@@ -1,24 +1,35 @@
 <% breadcrumb :orders %>
-<section class="row">
-  <% if @product_categories.present? %>
-    <% @product_categories.each do |product_category| %>
-      <article class="col-12"  data-controller="click-redirect" data-action="click->click-redirect#mediaClick">
-        <div class="media mt-3 p-3 rounded-2">
-          <h3><%=link_to product_category.title,orders_path({product_category: product_category}) %></h3>
-          <p><%=simple_format(product_category.product_category_content.content) %></p>
-        </div>
-      </article>
+<div class="order-flow">
+  <% if @product %>
+    <%= render 'products/show' %>
+  <% else %>
+    <p class="order-lead">
+      <%= t('order_flow.lead') %>
+      <span class="order-note"><%= lucide_icon(:check, size: 18) %><%= t('order_flow.no_payment') %></span>
+    </p>
+    <% if @product_category %>
+      <% if (text = @product_category.product_category_content.content).present? %>
+        <div class="service-group-text"><%= simple_format(text) %></div>
+      <% end %>
+      <div class="service-grid"><%= render partial: 'orders/service_card', collection: @products, as: :product %></div>
+      <p class="mt-4"><%= link_to t('order_flow.all_services'), orders_path %></p>
+    <% else %>
+      <% @product_categories.each do |category| %>
+        <section class="service-group">
+          <h2><%= link_to category.title, orders_path(product_category: category) %></h2>
+          <div class="service-group-text"><%= simple_format(category.product_category_content.content) %></div>
+          <div class="service-grid"><%= render partial: 'orders/service_card', collection: category.products.select(&:enable).sort_by(&:id), as: :product %></div>
+        </section>
+      <% end %>
     <% end %>
   <% end %>
 
-  <% if @products.present? %>
-      <%= render partial: 'products/product', locals: { product: @products } %>
-  <% end %>
-
-  <% if @product.present? %>
-    <%= render 'products/show' %>
-  <% end %>
-</section>
+  <section class="order-process">
+    <h2><%= t('order_flow.steps_title') %></h2>
+    <%= render 'orders/steps' %>
+  </section>
+  <%= render 'orders/help' %>
+</div>
 <% if @product_categories.present? %>
 <% content_for :json_ld do %>
   <script type="application/ld+json">

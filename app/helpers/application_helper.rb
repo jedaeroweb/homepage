@@ -26,6 +26,11 @@ module ApplicationHelper
     [LocalePaths.localize(request.path, code), query.to_query.presence].compact.join('?')
   end
 
+  # 자동 등록 방지는 운영에서만 쓴다 (컨트롤러의 verify_turnstile 과 같은 조건)
+  def turnstile_enabled?
+    Rails.env.production?
+  end
+
   # 관리자 메뉴 배지: 아직 확인 안 한 주문/상담 수 (상담은 관리자 목록에 나오는 것만)
   def admin_unchecked_counts
     @admin_unchecked_counts ||= begin
@@ -242,5 +247,15 @@ module ApplicationHelper
     end
   end
 
+  # 상품 상세 설명: 빈 줄로 문단을 나누고, 모든 줄이 "· "로 시작하는 문단은 체크 목록으로 보여준다
+  def product_content_html(text)
+    blocks = text.to_s.gsub(/\r\n?/, "\n").strip.split(/\n{2,}/).map do |block|
+      lines = block.lines.map(&:strip)
+      next simple_format(block, {}, sanitize: false) unless lines.all? { |line| line.start_with?('· ') }
 
+      items = lines.map { |line| tag.li(lucide_icon(:check, size: 20) + tag.span(line.delete_prefix('· ').html_safe)) }
+      tag.ul(safe_join(items), class: 'service-detail-list')
+    end
+    safe_join(blocks)
+  end
 end

@@ -95,6 +95,7 @@ ko:
   order_signed_in_notice: '로그인 상태에서는 이름/이메일이 변경되지 않습니다.'
   order_email_help: '주문 확인 및 관련 정보를 받으실 이메일 주소를 입력해주세요'
   apply_order: '신청서 작성'
+  program_screenshots: '스크린샷'
   program_screenshot_alt: '%{title} 화면'
 
   # <title>. page_titles.<controller>.<action>

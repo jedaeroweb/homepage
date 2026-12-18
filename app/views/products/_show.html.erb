@@ -1,17 +1,15 @@
-
-<article class="col-12">
-  <div class="media mt-3 p-3 rounded-2">
-    <h3><%= @product.title %></h3>
-    <p><%= @product.description %></p>
-
-    <p><%= number_to_currency @product.price %></p>
+<div class="service-detail">
+  <div class="service-detail-body order-card">
+    <% if @product.description.present? %><p class="service-detail-lead"><%= @product.description %></p><% end %>
     <% if @product.product_content.present? %>
-    <div>
-      <%=raw @product.product_content.content %>
-    </div>
-      <% end %>
+      <%= product_content_html(@product.product_content.content) %>
+    <% end %>
   </div>
-  <div class="d-grid gap-2 mt-3">
-    <%=link_to t(:apply_order),new_order_path({product: @product}),class: 'btn btn-lg btn-primary' %>
-  </div>
-</article>
+  <aside class="service-detail-apply">
+    <%# 가격은 신청서(orders/new)에서만 보여준다 %>
+    <p class="service-detail-label"><%= @product.product_category.title %></p>
+    <%= link_to t(:apply_order), new_order_path(product: @product), class: 'btn btn-lg btn-order w-100', rel: 'nofollow' %>
+    <p class="order-note"><%= lucide_icon(:check, size: 18) %><%= t('order_flow.no_payment') %></p>
+  </aside>
+</div>
+<p class="mt-3"><%= link_to t('order_flow.all_services'), orders_path %></p>

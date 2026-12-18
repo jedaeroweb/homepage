@@ -5,5 +5,10 @@ namespace :db do
       load Rails.root.join('db', 'seeds', 'translations.rb')
       puts '번역 데이터를 반영했습니다.'
     end
+
+    desc '상품 설명(db/seeds/product_descriptions.rb)만 넣는다. 직접 고친 설명은 그대로 둔다 (FORCE=1 이면 덮어씀)'
+    task products: :environment do
+      load Rails.root.join('db', 'seeds', 'product_descriptions.rb')
+    end
   end
 end

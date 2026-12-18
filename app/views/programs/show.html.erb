@@ -10,6 +10,22 @@
     <%= render 'programs/links', program: @program, icons: true %>
   </div>
 
+  <% if @program_services.any? %>
+    <section class="order-help program-order">
+      <div>
+        <h2><%= t('order_flow.program_title') %></h2>
+        <p><%= t('order_flow.program_text') %></p>
+      </div>
+      <div class="program-order-services">
+        <% @program_services.each do |product| %>
+          <%= link_to new_order_path(product: product, program: @program), class: 'program-order-link', rel: 'nofollow' do %>
+            <span><%= product.title %></span><%= lucide_icon(:arrow_right) %>
+          <% end %>
+        <% end %>
+      </div>
+    </section>
+  <% end %>
+
   <% if content.present? %>
     <article class="program-overview">
       <h2><%= t(:program_overview) %></h2>
@@ -20,14 +36,17 @@
   <% end %>
 
   <% if pictures.any? %>
-    <div class="program-gallery<%= ' is-multi' if pictures.size > 1 %>">
-      <% pictures.each do |program_picture| %>
-        <div class="program-window">
-          <div class="program-window-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-          <%= render 'programs/picture', program_picture: program_picture, version: nil, figure_class: 'program-window-shot' %>
-        </div>
-      <% end %>
-    </div>
+    <section class="program-screenshots">
+      <h2><%= t(:program_screenshots) %></h2>
+      <div class="program-gallery<%= ' is-multi' if pictures.size > 1 %>">
+        <% pictures.each do |program_picture| %>
+          <div class="program-window">
+            <div class="program-window-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+            <%= render 'programs/picture', program_picture: program_picture, version: nil, figure_class: 'program-window-shot' %>
+          </div>
+        <% end %>
+      </div>
+    </section>
   <% end %>
 
   <% if @prev_program || @next_program %>

@@ -1,0 +1,11 @@
+<%# 서비스 카드: 제목(상세) + 바로 신청. 가격은 신청서(orders/new)에서만 보여준다 %>
+<article class="service-card">
+  <h3><%= link_to product.title, orders_path(product: product), class: 'stretched-link' %></h3>
+  <% if product.description.present? %><p class="service-card-text"><%= product.description %></p><% end %>
+  <div class="service-card-actions">
+    <span class="service-card-more" aria-hidden="true"><%= t('order_flow.detail') %></span>
+    <%= link_to new_order_path(product: product), class: 'btn btn-order', rel: 'nofollow', 'aria-label': "#{product.title} #{t('order_flow.apply')}" do %>
+      <%= t('order_flow.apply') %> <%= lucide_icon(:arrow_right, size: 18) %>
+    <% end %>
+  </div>
+</article>

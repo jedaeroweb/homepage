@@ -313,6 +313,69 @@ $footer-height: 120px;
 .program-item .program-shot {margin-top:1.5rem}
 .program-item .program-shot img {aspect-ratio:4/3;object-fit:cover;object-position:top}
 
+// 서비스신청 흐름: 목록 카드, 상세, 단계 표시, 상담 안내, 완료
+.order-flow {clear:both;word-break:keep-all}
+.btn-order {--bs-btn-color:#fff;--bs-btn-bg:#{$cta-bg};--bs-btn-border-color:#{$cta-bg};--bs-btn-hover-color:#fff;--bs-btn-hover-bg:#{$cta-hover};--bs-btn-hover-border-color:#{$cta-hover};--bs-btn-active-color:#fff;--bs-btn-active-bg:#{$cta-hover};--bs-btn-active-border-color:#{$cta-hover};--bs-btn-disabled-color:#fff;--bs-btn-disabled-bg:#{$cta-bg};--bs-btn-disabled-border-color:#{$cta-bg};font-weight:600;border-radius:.75rem}
+.order-lead {display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-bottom:2rem;font-size:1.1rem;line-height:1.6}
+.order-note {display:inline-flex;align-items:center;gap:.4rem;margin:0;font-size:.95rem;color:var(--bs-secondary-color)}
+.order-note svg {flex:none;color:var(--bs-success)}
+.order-actions .order-note, .service-detail-apply .order-note {margin-top:.75rem}
+.service-group {margin-bottom:2.5rem}
+.service-group h2 {margin-bottom:.35rem;font-size:1.4rem;font-weight:700}
+.service-group h2 a {color:var(--bs-emphasis-color);text-decoration:none}
+.service-group h2 a:hover {color:var(--bs-link-color)}
+.service-group-text {color:var(--bs-secondary-color)}
+.service-group-text p {margin-bottom:1rem}
+.service-grid {display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr))}
+.service-card {position:relative;display:flex;flex-direction:column;padding:1.5rem;background-color:var(--bs-secondary-bg);border:1px solid var(--bs-border-color);border-radius:1rem;transition:border-color .15s}
+.service-card:hover {border-color:var(--bs-link-color)}
+.service-card h3 {margin:0 0 .5rem;font-size:1.15rem;font-weight:600;line-height:1.45}
+.service-card h3 a {color:var(--bs-emphasis-color);text-decoration:none}
+.service-card-text {margin:0 0 .5rem;color:var(--bs-secondary-color)}
+.service-detail-label {margin:0 0 1rem;font-weight:600;color:var(--bs-emphasis-color)}
+.service-card-actions {margin-top:auto;padding-top:.75rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.service-card-more {color:var(--bs-link-color)}
+.service-card .btn-order {position:relative;z-index:2;display:inline-flex;align-items:center;gap:.35rem}
+.service-detail {display:grid;gap:1.5rem;line-height:1.8}
+.order-card, .service-detail ~ .order-process {padding:1.75rem;background-color:var(--bs-secondary-bg);border:1px solid var(--bs-border-color);border-radius:1rem}
+.service-detail ~ .order-process .order-step-number {background-color:var(--bs-body-bg)}
+.service-detail-body > :last-child {margin-bottom:0}
+.service-detail-lead {margin:0 0 1.25rem;padding-bottom:1.25rem;border-bottom:1px solid var(--bs-border-color);font-size:1.25rem;font-weight:600;line-height:1.5;color:var(--bs-emphasis-color)}
+.service-detail-list {display:grid;gap:.6rem;margin:0 0 1.25rem;padding:0;list-style:none}
+.service-detail-list li {display:flex;gap:.6rem;line-height:1.6}
+.service-detail-list svg {flex:none;margin-top:.2rem;color:var(--bs-success)}
+.service-detail-apply {align-self:start;padding:1.5rem;background-color:var(--bs-secondary-bg);border:1px solid var(--bs-border-color);border-radius:1rem;line-height:1.5}
+@media (min-width: 992px) {.service-detail {grid-template-columns:minmax(0,1fr) 20rem}}
+.order-process {margin:3rem 0 2rem}
+.order-process h2, .order-help h2 {font-size:1.4rem;font-weight:700}
+.order-steps {display:grid;gap:1.25rem;margin:1.25rem 0 0;padding:0;list-style:none}
+.order-steps li {display:flex;gap:.85rem}
+.order-steps p {margin:.25rem 0 0;color:var(--bs-secondary-color);line-height:1.6}
+.order-step-number {display:inline-flex;flex:none;align-items:center;justify-content:center;width:2rem;height:2rem;border:1px solid var(--bs-border-color);border-radius:50%;font-weight:700;background-color:var(--bs-secondary-bg)}
+@media (min-width: 768px) {.order-steps:not(.is-compact) {grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem}}
+.order-steps.is-compact {display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin:0 0 1.25rem}
+.order-steps.is-compact li {align-items:center;gap:.5rem;color:var(--bs-secondary-color)}
+.order-steps.is-compact strong {font-weight:500}
+.order-steps .is-current {color:var(--bs-emphasis-color) !important}
+.order-steps .is-current strong {font-weight:700}
+.order-steps .is-current .order-step-number {color:#fff;border-color:$cta-bg;background-color:$cta-bg}
+.order-steps .is-done .order-step-number {color:var(--bs-success)}
+.order-help {display:flex;flex-direction:column;gap:1.25rem;margin-bottom:2rem;padding:1.75rem;background-color:var(--bs-secondary-bg);border:1px solid var(--bs-border-color);border-radius:1rem;word-break:keep-all}
+.order-help p {margin:0;color:var(--bs-secondary-color);line-height:1.6}
+.order-help-actions {display:flex;flex-wrap:wrap;gap:.75rem}
+.order-help-actions .btn {border-radius:.75rem}
+.order-help-actions .btn-outline-secondary {--bs-btn-color:var(--bs-body-color);--bs-btn-border-color:var(--bs-secondary-color)}
+@media (min-width: 992px) {.order-help {flex-direction:row;align-items:center;justify-content:space-between}.order-help > div:last-child {flex:none}}
+.program-order {margin-top:2rem}
+.program-order-services {display:grid;gap:.75rem}
+.program-order-link {display:flex;align-items:center;gap:.75rem;padding:.85rem 1.1rem;color:var(--bs-emphasis-color);text-decoration:none;border:1px solid var(--bs-border-color);border-radius:.75rem;background-color:var(--bs-body-bg)}
+.program-order-link:hover, .program-order-link:focus-visible {border-color:var(--bs-link-color);color:var(--bs-link-color)}
+.program-order-link span {margin-right:auto}
+.order-done {display:flex;flex-direction:column;align-items:center;gap:.75rem;padding:3rem 1.5rem;margin-bottom:2rem;text-align:center;background-color:var(--bs-secondary-bg);border:1px solid var(--bs-border-color);border-radius:1rem}
+.order-done h2 {margin:0;font-size:1.6rem;font-weight:700}
+.order-done-icon {display:inline-flex;padding:.85rem;color:#fff;background-color:var(--bs-success);border-radius:50%}
+.order-done .order-help-actions {justify-content:center;margin-top:.75rem}
+
 // 서비스신청 폼 레이아웃: 데스크톱은 [입력 | 요약+버튼], 모바일은 요약 → 입력 → 버튼
 .order-layout {display:grid;gap:1.25rem;grid-template-columns:minmax(0,1fr);grid-template-areas:"summary" "main" "actions";padding-bottom:1.5rem}
 .order-summary {grid-area:summary}
@@ -327,7 +390,12 @@ $footer-height: 120px;
 .order-summary .card-body {padding:1.25rem 1.4rem}
 .order-summary-label {margin:0 0 .35rem;font-size:.85rem;font-weight:600;color:var(--bs-secondary-color)}
 .order-summary-title {margin:0 0 1rem;font-size:1.2rem;font-weight:600;line-height:1.4;color:var(--bs-emphasis-color);word-break:keep-all}
-.order-summary-price {margin:0;padding-top:1rem;border-top:1px solid var(--bs-border-color);font-size:1.6rem;font-weight:700;color:var(--bs-emphasis-color);text-align:right}
+.order-price {padding-top:1rem;border-top:1px solid var(--bs-border-color)}
+.order-price > summary {display:flex;align-items:center;gap:.5rem;list-style:none;cursor:pointer;color:var(--bs-secondary-color)}
+.order-price > summary::-webkit-details-marker {display:none}
+.order-price > summary:hover {color:var(--bs-link-color)}
+.order-price[open] .order-programs-caret {transform:rotate(-135deg)}
+.order-summary-price {margin:.85rem 0 .35rem;font-size:1.25rem;font-weight:700;color:var(--bs-emphasis-color)}
 .order-section-header {padding:.85rem 1.25rem;background-color:var(--bs-secondary-bg)}
 .order-section-header h2, .order-section-header label {margin:0;font-size:1.15rem;font-weight:600;color:var(--bs-emphasis-color)}
 .order-section .card-body {padding:1.25rem}
@@ -474,7 +542,9 @@ $footer-height: 120px;
 .program-hero .intro-lead {max-width:42em;margin-bottom:1.5rem}
 .program-hero .program-links:first-child {margin-top:.5rem}
 
-.program-gallery {display:grid;gap:1.5rem;margin-top:2rem}
+.program-screenshots {margin-top:2rem}
+.program-screenshots h2 {font-size:1.25rem;font-weight:bold;margin-bottom:1rem}
+.program-gallery {display:grid;gap:1.5rem}
 @media (min-width: 992px) {.program-gallery.is-multi {grid-template-columns:repeat(2,minmax(0,1fr))}}
 .program-window {overflow:hidden;background-color:var(--bs-secondary-bg);border:1px solid var(--bs-border-color);border-radius:.75rem;box-shadow:0 12px 32px rgba(0,0,0,.12)}
 .program-window-bar {display:flex;gap:.4rem;padding:.65rem .9rem;border-bottom:1px solid var(--bs-border-color)}
@@ -760,3 +830,6 @@ $footer-height: 120px;
   .modal-body, .modal-footer {background: $light-surface}
   .modal-header {background: #1f2937}
 }
+
+// keep-all 은 한국어용이다. 띄어쓰기가 없는 일본어·중국어는 줄이 바뀌지 않아 화면을 넘치므로 되돌린다
+html:lang(ja) body *:not(pre, pre *, .text-break), html:lang(zh) body *:not(pre, pre *, .text-break) {word-break:normal !important}
