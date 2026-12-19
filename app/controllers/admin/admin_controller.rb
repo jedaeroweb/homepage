@@ -19,11 +19,8 @@ class Admin::AdminController < ApplicationController
   end
 
   rescue_from CanCan::AccessDenied do |_exception|
-    if current_admin
-      render file: "#{Rails.root}/public/403.html", status: 403, layout: false
-    else
-      redirect_to new_admin_session_path
-    end
+    # 관리자가 아니면 관리자 화면이 있다는 것도 알리지 않는다. 로그인은 /admins/login 으로 직접 들어간다
+    render file: Rails.public_path.join("404.html"), status: :not_found, layout: false, content_type: "text/html"
   end
 
   def layout

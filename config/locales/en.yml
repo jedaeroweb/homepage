@@ -82,8 +82,6 @@ en:
   contact_created: 'Your inquiry has been registered.'
   robot_blocked: 'The anti-bot check failed. Please try again.'
   order_created: 'Your order has been placed.'
-  order_updated: 'Your order has been updated.'
-  order_destroyed: 'Your order has been deleted.'
   order_submitted: 'Your service request has been received.'
   order_title_with_more: '%{title} and %{count} more'
   email_required: 'Email is required.'

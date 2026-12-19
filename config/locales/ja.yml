@@ -84,8 +84,6 @@ ja:
   contact_created: 'お問い合わせを登録しました。'
   robot_blocked: 'ロボット確認に失敗しました。もう一度お試しください。'
   order_created: 'ご注文を受け付けました。'
-  order_updated: '注文を更新しました。'
-  order_destroyed: '注文を削除しました。'
   order_submitted: 'サービスのお申し込みを受け付けました。'
   order_title_with_more: '%{title} ほか%{count}点'
   email_required: 'メールアドレスは必須です。'

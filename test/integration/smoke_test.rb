@@ -2,6 +2,8 @@ require "test_helper"
 
 # 주요 화면이 오류 없이 열리고 핵심 흐름이 동작하는지만 확인하는 테스트
 class SmokeTest < ActionDispatch::IntegrationTest
+  include Devise::Test::IntegrationHelpers
+
   setup do
     # 요청이 바꾼 locale이 다음 테스트로 새면 번역 컬럼이 다른 언어로 저장된다
     I18n.locale = I18n.default_locale
@@ -270,9 +272,23 @@ class SmokeTest < ActionDispatch::IntegrationTest
     assert_no_match "generate_lead", response.body
   end
 
-  test "관리자 화면은 로그인이 필요하다" do
-    get "/admin"
-    assert_redirected_to "/admins/login"
+  test "관리자가 아니면 관리자 화면은 404" do
+    order = Order.create!(user: User.create!(name: "회원", email: "member@example.com", password: "password1"), title: "주문")
+    check = lambda do
+      ["/admin", "/admin/orders", "/admin/orders/#{order.id}", "/admin/orders.json"].each do |path|
+        get path
+        assert_response :not_found, path
+      end
+      delete "/admin/orders/#{order.id}"
+      assert_response :not_found
+      assert Order.exists?(order.id)
+    end
+
+    check.call
+    sign_in order.user
+    check.call
+    get "/admins/login"
+    assert_response :success
   end
 
   test "관리자가 로그인해 목록을 보고 상품을 토글/삭제한다" do

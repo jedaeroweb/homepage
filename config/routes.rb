@@ -21,7 +21,7 @@ Rails.application.routes.draw do
     get 'intro/program', to: 'intro#program', as: 'intro_program'
 
     resources :programs
-    resources :orders
+    resources :orders, only: [:index, :new, :create, :show]
     resources :reports
     resources :notices
     resources :sitemap

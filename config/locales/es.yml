@@ -82,8 +82,6 @@ es:
   contact_created: 'Tu consulta se ha registrado.'
   robot_blocked: 'No se superó la verificación antibots. Inténtalo de nuevo.'
   order_created: 'Tu pedido se ha realizado.'
-  order_updated: 'Tu pedido se ha actualizado.'
-  order_destroyed: 'Tu pedido se ha eliminado.'
   order_submitted: 'Hemos recibido tu solicitud de servicio.'
   order_title_with_more: '%{title} y %{count} más'
   email_required: 'El correo electrónico es obligatorio.'

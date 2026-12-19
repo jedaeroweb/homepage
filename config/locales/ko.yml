@@ -83,8 +83,6 @@ ko:
   contact_created: '문의가 등록되었습니다.'
   robot_blocked: '자동 등록 방지 확인에 실패했습니다. 다시 시도해주세요.'
   order_created: '주문이 생성되었습니다.'
-  order_updated: '주문이 수정되었습니다.'
-  order_destroyed: '주문이 삭제되었습니다.'
   order_submitted: '서비스 신청이 접수되었습니다.'
   order_title_with_more: '%{title} 외 %{count}개 상품'
   email_required: '이메일은 필수입니다.'

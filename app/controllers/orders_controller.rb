@@ -1,6 +1,6 @@
 class OrdersController < ApplicationController
   before_action :set_product, only: [:new, :create]
-  before_action :set_order, only: [:show, :edit, :update, :destroy]
+  before_action :set_order, only: [:show]
   before_action :set_controller_name, only: [:new, :create, :index, :show]
 
   # GET /orders
@@ -42,11 +42,6 @@ class OrdersController < ApplicationController
     @order.program_ids = selectable_programs.where(id: params[:program]).ids if params[:program].present? && @product.use_program?
   end
 
-  # GET /orders/1/edit
-  def edit
-    @order.build_order_content unless @order.order_content
-  end
-
   # POST /orders
   # POST /orders.json
   def create
@@ -62,7 +57,7 @@ class OrdersController < ApplicationController
     end
 
     # 주문 자체 파라미터 추출(클라이언트가 보낸 user_id는 사용하지 않음)
-    order_attrs = order_params.to_h.deep_symbolize_keys.except(:user_id)
+    order_attrs = order_params.to_h.deep_symbolize_keys
     product_ids = order_attrs.delete(:product_ids)
     # 선택한 프로그램: 공개(보임) 프로그램만, 빈 값/중복 제거
     program_ids = selectable_programs.where(id: Array(order_attrs.delete(:program_ids)).reject(&:blank?)).ids
@@ -122,6 +117,7 @@ class OrdersController < ApplicationController
       end
 
       if @order.save
+        session[:order_ids] = [*session[:order_ids], @order.id].last(20)
         redirect_to @order, notice: t(:order_created)
       else
         render :new, status: :unprocessable_entity
@@ -138,42 +134,21 @@ class OrdersController < ApplicationController
 
 
 
-  # PATCH/PUT /orders/1
-  # PATCH/PUT /orders/1.json
-  def update
-    respond_to do |format|
-      if @order.update(order_params)
-        format.html { redirect_to @order, notice: t(:order_updated) }
-        format.json { render :show, status: :ok, location: @order }
-      else
-        format.html { render :edit }
-        format.json { render json: @order.errors, status: :unprocessable_entity }
-      end
-    end
-  end
-
-  # DELETE /orders/1
-  # DELETE /orders/1.json
-  def destroy
-    @order.destroy
-    respond_to do |format|
-      format.html { redirect_to orders_url, notice: t(:order_destroyed) }
-      format.json { head :no_content }
-    end
-  end
-
 
   private
 
   # Use callbacks to share common setup or constraints between actions.
   def set_order
-    @order = Order.find(params[:id])
+    # 주문한 회원이나 주문한 브라우저에서만 볼 수 있다. 그 외에는 없는 주문과 똑같이 404
+    orders = Order.where(id: session[:order_ids])
+    orders = orders.or(Order.where(user_id: current_user.id)) if user_signed_in?
+    @order = orders.find(params[:id])
   end
 
   def order_params
     # 주의: user_id는 서버에서만 설정합니다(스푸핑 방지).
     params.require(:order).permit(
-      :user_id, :transaction_date, :price, :discount, :payment, product_ids: [], program_ids: [], order_content_attributes: [:id, :content]
+      product_ids: [], program_ids: [], order_content_attributes: [:id, :content]
     )
   end
 

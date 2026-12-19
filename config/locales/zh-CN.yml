@@ -81,8 +81,6 @@ zh-CN:
   contact_created: '您的咨询已登记。'
   robot_blocked: '人机验证失败，请重试。'
   order_created: '订单已创建。'
-  order_updated: '订单已更新。'
-  order_destroyed: '订单已删除。'
   order_submitted: '您的服务申请已受理。'
   order_title_with_more: '%{title} 等%{count}件商品'
   email_required: '电子邮件为必填项。'

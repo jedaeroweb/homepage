@@ -34,9 +34,6 @@ class ContactsController < ApplicationController
         phone  = customer_params[:phone].to_s.strip
         email = customer_params[:email].to_s.strip.downcase
 
-        if email.blank?
-          email=set_dummy_email
-        end
 
         # 이메일 기준으로 사용자 찾거나 생성
         user = User.find_or_initialize_by(email: email)
@@ -75,7 +72,8 @@ class ContactsController < ApplicationController
     l_params=params.require(:contact).permit(:name, :title, :email, :enable, contact_content_attributes: [:content])
 
     if user_signed_in?
-      return l_params.merge(user_id: current_user.id)
+      # 로그인하면 폼에 이름과 이메일 칸이 없으므로 회원 정보를 쓴다
+      return l_params.merge(user_id: current_user.id, name: current_user.name, email: current_user.email)
     else
       return l_params
     end
