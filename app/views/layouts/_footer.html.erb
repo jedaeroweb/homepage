@@ -1,8 +1,8 @@
 <footer class="site-footer">
   <div class="container site-footer-inner">
 
-    <%# 왼쪽: 테마 + 언어 %>
-    <div class="site-footer-controls">
+    <%# 왼쪽: 테마 + 언어 (좁은 화면에서는 메뉴 창의 설정에 나온다) %>
+    <div class="site-footer-controls d-none d-lg-flex">
       <button type="button" class="footer-theme-toggle" data-theme-toggle
               aria-label="<%= t('footer.theme_toggle') %>" title="<%= t('footer.theme_toggle') %>">
         <%= lucide_icon(:moon, size: 20, css: 'theme-icon-moon') %>
@@ -12,19 +12,23 @@
       <%= render 'layouts/language_selector' %>
     </div>
 
-    <%# 오른쪽: 링크 + 사업자 정보 %>
+    <%# 오른쪽: 링크(넓은 화면에서만) + 사업자 정보 %>
     <div class="site-footer-info">
-      <nav class="site-footer-links" aria-label="<%= t(:sitemap) %>">
+      <nav class="site-footer-links d-none d-lg-block" aria-label="<%= t(:sitemap) %>">
         <%= link_to t(:sitemap), sitemap_index_path, class: ('active' if controller_name == 'sitemap'), 'aria-current': ('page' if controller_name == 'sitemap') %>
         <span aria-hidden="true">·</span>
         <%= link_to t(:menu_contact), contacts_path, class: ('active' if controller_name == 'contacts'), 'aria-current': ('page' if controller_name == 'contacts') %>
       </nav>
       <address>
         <%= link_to t(:service_name), localized_home_path, class: 'site-footer-brand' %>
-        <span class="sep" aria-hidden="true">|</span>
+        <span class="sep sep-brand" aria-hidden="true">|</span>
         <span><%= t('footer.business_number_label') %> <%= t('footer.business_number') %></span>
         <span class="sep" aria-hidden="true">|</span>
-        <span><%= t(:email) %> <%= mail_to t(:email_webmaster) %></span>
+        <span class="d-none d-lg-inline"><%= t(:email) %> <%= mail_to t(:email_webmaster) %></span>
+        <%# 좁은 화면에서는 아이콘만 두고 주소는 툴팁으로 보여준다 %>
+        <% email_label = "#{t(:email)} #{t(:email_webmaster)}" %>
+        <%= mail_to t(:email_webmaster), class: 'site-footer-mail d-lg-none', title: email_label, 'aria-label': email_label,
+                    data: { controller: 'tooltip', bs_fallback_placements: ['top'] } do %><%= lucide_icon(:mail) %><% end %>
         <br>
         <small><%= t('footer.copyright') %></small>
       </address>

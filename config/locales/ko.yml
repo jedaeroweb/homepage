@@ -136,6 +136,13 @@ ko:
       index: '제대로웹 사이트의 전체 메뉴와 페이지 목록입니다.'
 
   # 푸터
+  mobile_menu:
+    open: '메뉴 열기'
+    close: '닫기'
+    settings: '설정'
+    theme: '테마'
+    language: '언어'
+
   footer:
     theme_toggle: '밝은/어두운 테마 전환'
     language_select: '언어 선택'

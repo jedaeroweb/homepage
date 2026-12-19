@@ -6,8 +6,8 @@ Rails.application.configure do
     # 기본 리소스 허용: 자기 도메인 + HTTPS
     policy.default_src :self, :https
 
-    # 이미지: 자기 도메인 + HTTPS + base64(data:) + 외부 이미지 호스팅
-    policy.img_src :self, :https, :data, 'https://jedaeroweb.blob.core.windows.net'
+    # 이미지: 자기 도메인 + HTTPS + base64(data:)
+    policy.img_src :self, :https, :data
 
     # 스크립트: 자기 도메인 + HTTPS + CDN + AdSense 도메인
     policy.script_src :self, :https,

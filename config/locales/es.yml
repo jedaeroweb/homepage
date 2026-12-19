@@ -135,6 +135,13 @@ es:
       index: 'Todos los menús y páginas del sitio de Jedaeroweb.'
 
   # Footer
+  mobile_menu:
+    open: 'Abrir menú'
+    close: 'Cerrar'
+    settings: 'Ajustes'
+    theme: 'Tema'
+    language: 'Idioma'
+
   footer:
     theme_toggle: 'Cambiar entre tema claro y oscuro'
     language_select: 'Seleccionar idioma'

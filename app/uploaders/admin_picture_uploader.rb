@@ -3,13 +3,6 @@ class AdminPictureUploader < CarrierWave::Uploader::Base
   include CarrierWave::RMagick
   #include CarrierWave::MiniMagick
 
-  # Choose what kind of storage to use for this uploader:
-  if Rails.env.production?
-    storage :fog
-  else
-    storage :file
-  end
-
   def size_range
     1.byte..1.megabytes
   end
@@ -17,11 +10,8 @@ class AdminPictureUploader < CarrierWave::Uploader::Base
   # Override the directory where uploaded files will be stored.
   # This is a sensible default for uploaders that are meant to be mounted:
   def store_dir
-    if Rails.env.production?
-      return "#{model.class.to_s.underscore}/#{model.id}"
-    else
-      return "uploads/#{model.class.to_s.underscore}/#{model.id}"
-    end
+    dir = "#{model.class.to_s.underscore}/#{model.id}"
+    self.class.storage == CarrierWave::Storage::File ? "uploads/#{dir}" : dir
   end
 
   # Provide a default URL as a default if there hasn't been a file uploaded:

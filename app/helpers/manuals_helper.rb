@@ -190,18 +190,6 @@ module ManualsHelper
       bundle install
       yarn install
     CODE
-    deploy_edit: <<~'CODE',
-      sed -i 's/www.jedaeroweb.co.kr/www.example.com/' config/initializers/session_store.rb
-      sed -i '/config.asset_host = /d' config/environments/production.rb
-      sed -i 's/storage :fog/storage :file/' app/uploaders/*.rb
-      sed -i 's/AssetSync.configure do |config|/&\n    config.enabled = false/' config/initializers/asset_sync.rb
-    CODE
-    deploy_carrierwave: <<~'CODE',
-      CarrierWave.configure do |config|
-        config.storage = :file
-        config.cache_dir = Rails.root.join("tmp", "uploads", Rails.env).to_s
-      end
-    CODE
     deploy_env: <<~'CODE',
       echo "SECRET_KEY_BASE=$(openssl rand -hex 64)" > .env
       echo "DB_PASSWORD=your_password" >> .env

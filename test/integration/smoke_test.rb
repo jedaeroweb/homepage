@@ -65,6 +65,9 @@ class SmokeTest < ActionDispatch::IntegrationTest
         assert_select "link[rel=alternate][hreflang=x-default][href=?]", "http://www.example.com#{path}"
         assert_select "header a[href=?]", "#{prefix}/programs"
         assert_select ".footer-lang-menu a[hreflang=ko][href=?]", path
+        assert_select "#mobile_settings a[hreflang=ko][href=?]", path
+        assert_select "#mobile_settings a.active[hreflang=?]", locale
+        assert_select "#mobile_settings [data-theme-toggle]", 1
         assert_select "a[href*='locale=']", 0
       end
     end
@@ -85,6 +88,24 @@ class SmokeTest < ActionDispatch::IntegrationTest
     get "/en/programs"
     get "/programs"
     assert_select "html[lang=ko]"
+  end
+
+  test "구글 태그는 GTAG_ID 가 있을 때만 나온다" do
+    original = ENV["GTAG_ID"]
+    ENV["GTAG_ID"] = "G-TEST123"
+    get "/"
+    assert_select "script[src=?]", "https://www.googletagmanager.com/gtag/js?id=G-TEST123", 1
+    assert_includes response.body, "gtag('config', 'G-TEST123');"
+
+    [nil, ""].each do |value|
+      ENV["GTAG_ID"] = value
+      get "/"
+      assert_response :success
+      assert_not_includes response.body, "googletagmanager"
+      assert_not_includes response.body, "gtag("
+    end
+  ensure
+    ENV["GTAG_ID"] = original
   end
 
   test "관리자 로그인 화면은 세션으로 언어를 바꾼다" do

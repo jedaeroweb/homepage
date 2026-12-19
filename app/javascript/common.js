@@ -30,4 +30,22 @@
 
     applyTheme(getStoredTheme())
     document.addEventListener('turbo:load', () => applyTheme(getStoredTheme()))
+
+    // 메뉴를 연 채로 이동했다가 뒤로 왔을 때 열린 모습이 남지 않도록 닫은 상태로 저장
+    document.addEventListener('turbo:before-cache', () => {
+        const menu = document.getElementById('offcanvasNavbar')
+        if (!menu) return
+
+        menu.classList.remove('show', 'showing', 'hiding')
+        menu.removeAttribute('aria-modal')
+        menu.removeAttribute('role')
+        menu.querySelectorAll('.show').forEach(element => element.classList.remove('show'))
+        menu.querySelectorAll('[aria-expanded]').forEach(button => {
+            button.setAttribute('aria-expanded', 'false')
+            if (button.dataset.bsToggle === 'collapse') button.classList.add('collapsed')
+        })
+        document.querySelectorAll('.offcanvas-backdrop').forEach(element => element.remove())
+        document.body.style.removeProperty('overflow')
+        document.body.style.removeProperty('padding-right')
+    })
 })()

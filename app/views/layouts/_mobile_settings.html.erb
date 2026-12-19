@@ -1,0 +1,34 @@
+<%# 좁은 화면 메뉴 창 맨 아래의 설정: 누르면 테마·언어 선택이 펼쳐진다 (넓은 화면에서는 푸터에 있다) %>
+<div class="mobile-settings d-lg-none">
+  <button type="button" class="mobile-settings-toggle collapsed" data-bs-toggle="collapse" data-bs-target="#mobile_settings"
+          aria-expanded="false" aria-controls="mobile_settings">
+    <%= lucide_icon(:settings, size: 20) %>
+    <span><%= t('mobile_menu.settings') %></span>
+    <%= lucide_icon(:chevron_up, size: 16, css: 'mobile-settings-caret') %>
+  </button>
+  <div id="mobile_settings" class="collapse">
+    <div class="mobile-settings-body">
+      <div class="mobile-settings-theme">
+        <span><%= t('mobile_menu.theme') %></span>
+        <button type="button" class="footer-theme-toggle" data-theme-toggle
+                aria-label="<%= t('footer.theme_toggle') %>" title="<%= t('footer.theme_toggle') %>">
+          <%= lucide_icon(:moon, size: 20, css: 'theme-icon-moon') %>
+          <%= lucide_icon(:sun, size: 20, css: 'theme-icon-sun') %>
+        </button>
+      </div>
+      <p id="mobile_settings_language"><%= t('mobile_menu.language') %></p>
+      <ul class="mobile-settings-languages" aria-labelledby="mobile_settings_language">
+        <% site_languages.each do |lang| %>
+          <% active = lang[:code] == current_site_language[:code] %>
+          <li>
+            <%= link_to switch_locale_url(lang[:code]), class: ('active' if active),
+                        hreflang: lang[:code], lang: lang[:code],
+                        'aria-current': (active ? 'true' : nil), data: { turbo: false } do %>
+              <%= flag_icon(lang) %><span><%= lang[:label] %></span>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+</div>
