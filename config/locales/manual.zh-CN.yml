@@ -64,6 +64,10 @@ zh-CN:
     customize:
       title: '按自己的网站修改'
       lead_html: '与自己网站不符的文字，请在 <code>config/locales</code> 中修改。'
+      seeds: '修改初始数据'
+      seeds_html: '管理员账号、程序、服务、FAQ 等初始数据，请在 <code>db/seeds.rb</code> 中修改。'
+      redo: '修改后重新执行 STEP 4'
+      redo_html: '修改 <code>db/seeds.rb</code> 后，需要重新执行 <a href="#setup">STEP 4</a> 才会生效。如果已经写入过初始数据，请用以下命令删除数据库并重新创建。<strong>已保存的数据会全部删除</strong>，请只在自己的电脑上使用。如果只修改了 <code>config/locales</code>，则无需重新执行。'
     run:
       title: '在 localhost:3000 查看页面'
       lead_html: '先生成页面样式（CSS），再启动服务器。'

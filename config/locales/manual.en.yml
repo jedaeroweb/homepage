@@ -64,6 +64,10 @@ en:
     customize:
       title: 'Adapt it to your site'
       lead_html: 'Change any text that does not fit your site in <code>config/locales</code>.'
+      seeds: 'Change the starter data'
+      seeds_html: 'Edit the starter data, such as the administrator account, programs, services and FAQs, in <code>db/seeds.rb</code>.'
+      redo: 'Then repeat STEP 4'
+      redo_html: 'After editing <code>db/seeds.rb</code>, repeat <a href="#setup">STEP 4</a> so your changes are loaded. If you have already added the starter data, use this command to delete the database and build it again. <strong>It deletes all saved data</strong>, so use it only on your own computer. If you only changed <code>config/locales</code>, you don''t need to repeat it.'
     run:
       title: 'Open it at localhost:3000'
       lead_html: 'Build the styles (CSS), then start the server.'

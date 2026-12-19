@@ -64,6 +64,10 @@ es:
     customize:
       title: 'Adaptarlo a tu sitio'
       lead_html: 'Cambia en <code>config/locales</code> los textos que no encajen con tu sitio.'
+      seeds: 'Cambiar los datos iniciales'
+      seeds_html: 'Edita en <code>db/seeds.rb</code> los datos iniciales, como la cuenta de administrador, los programas, los servicios y las preguntas frecuentes.'
+      redo: 'Después, repite el STEP 4'
+      redo_html: 'Si has cambiado <code>db/seeds.rb</code>, repite el <a href="#setup">STEP 4</a> para que se carguen los cambios. Si ya habías añadido los datos iniciales, usa este comando para borrar la base de datos y crearla de nuevo. <strong>Borra todos los datos guardados</strong>, así que úsalo solo en tu ordenador. Si solo has cambiado <code>config/locales</code>, no hace falta repetirlo.'
     run:
       title: 'Verlo en localhost:3000'
       lead_html: 'Genera los estilos (CSS) y después inicia el servidor.'

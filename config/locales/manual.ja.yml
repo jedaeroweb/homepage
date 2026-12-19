@@ -64,6 +64,10 @@ ja:
     customize:
       title: '自分のサイトに合わせる'
       lead_html: '自分のサイトに合わないテキストは <code>config/locales</code> で変更してください。'
+      seeds: '初期データを変更する'
+      seeds_html: '管理者アカウント、プログラム、サービス、FAQ などの初期データは <code>db/seeds.rb</code> で変更してください。'
+      redo: '変更後に STEP 4 をやり直す'
+      redo_html: '<code>db/seeds.rb</code> を変更したら、<a href="#setup">STEP 4</a> をやり直すと内容が反映されます。すでに初期データを登録している場合は、次のコマンドで DB を削除して最初から作り直してください。<strong>保存したデータはすべて消える</strong>ので、自分のパソコンでのみ使ってください。<code>config/locales</code> だけを変更した場合は、やり直す必要はありません。'
     run:
       title: 'localhost:3000 で画面を見る'
       lead_html: 'スタイル（CSS）を作ってからサーバーを起動します。'
