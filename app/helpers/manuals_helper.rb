@@ -2,7 +2,7 @@
 module ManualsHelper
   MANUAL_SECTIONS = [
     [:download, :download], [:install, :package], [:database, :database], [:setup, :layers],
-    [:run, :app_window], [:deploy, :server], [:trouble, :wrench]
+    [:customize, :settings], [:run, :app_window], [:deploy, :server], [:trouble, :wrench]
   ].freeze
 
   MANUAL_JS_SECTIONS = [
