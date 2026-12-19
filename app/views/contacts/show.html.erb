@@ -1,12 +1,4 @@
 <% breadcrumb :contact %>
-<div id="show-contact">
-	<div class="row">
-		<article class="col-12" itemscope itemprop="article" itemtype="http://schema.org/Article">
-			<div class="sl_content_header">
-			</div>
-			<div class="sl_content_main">
-				<%= t(:contact_submitted) %>
-			</div>
-		</article>
-	</div>
+<div id="show-contact" class="order-flow">
+  <%= render 'shared/done', title: t('order_flow.contact_done_title'), text: t('order_flow.contact_done_text') %>
 </div>

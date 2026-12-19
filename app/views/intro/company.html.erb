@@ -14,9 +14,16 @@
       <dd><a href="https://www.sleepinglion.pe.kr" target="_blank"><%=t(:sleepinglion) %></a></dd>
     </div>
   </dl>
-  <% if t(:company_description).present? %>
-  <p class="intro-body"><%=t(:company_description) %></p>
+  <% t('intro_page.company.sections').each do |item| %>
+  <section class="intro-section">
+    <h2><%= item[:title] %></h2>
+    <p class="intro-body"><%= item[:text] %></p>
+  </section>
   <% end %>
+  <div class="order-help-actions my-4">
+    <%= link_to t('intro_page.company.service_link'), intro_service_path, class: 'btn btn-primary' %>
+    <%= link_to t('intro_page.company.programs_link'), programs_path, class: 'btn btn-outline-secondary' %>
+  </div>
 </section>
 <% content_for :json_ld do %>
   <script type="application/ld+json">

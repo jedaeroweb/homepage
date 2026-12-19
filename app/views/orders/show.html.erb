@@ -1,15 +1,7 @@
 <% breadcrumb :orders %>
 <div id="show-order" class="order-flow">
   <%= render 'orders/steps', current: 3 %>
-  <section class="order-done">
-    <span class="order-done-icon" aria-hidden="true"><%= lucide_icon(:check, size: 32) %></span>
-    <h2><%= t('order_flow.done_title') %></h2>
-    <p><%= t('order_flow.done_text') %></p>
-    <div class="order-help-actions">
-      <%= link_to t('order_flow.done_programs'), programs_path, class: 'btn btn-primary' %>
-      <%= link_to t('order_flow.done_home'), localized_home_path, class: 'btn btn-outline-secondary' %>
-    </div>
-  </section>
+  <%= render 'shared/done', title: t('order_flow.done_title'), text: t('order_flow.done_text') %>
 </div>
 <% if notice.present? %>
   <%# 방금 신청한 경우에만 Google Analytics 전환으로 기록 (개인정보는 보내지 않음) %>

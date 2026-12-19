@@ -1,7 +1,7 @@
 ko:
   application_name : '제대로웹'
   service_name : '제대로웹'
-  meta_description : '제대로웹 공식 홈페이지. 웹개발에 필요한 무료 공개 소스 및 GitHub 코드, 커뮤니티 기반 질문·답변, 자료, Rails/PHP 등 웹 기술 강좌와 필요 시 맞춤 서비스 지원까지 제공하는 개발자 중심 플랫폼입니다'
+  meta_description : '홈페이지, 커뮤니티, 쇼핑몰, 매장 관리 프로그램을 무료 오픈소스로 공개합니다. 직접 설치해 쓰거나 홈페이지 제작, 설치, 맞춤 수정, 유지보수를 제대로웹에 맡겨 보세요.'
   meta_image : 'https://www.jedaeroweb.co.kr/images/og.jpg'
   meta_url : 'https://www.jedaeroweb.co.kr'
 
@@ -68,7 +68,6 @@ ko:
   auto: '자동'
   president : '대표'
   sleepinglion : '정종호'
-  company_description : ''
 
   # 공통 UI
   menu: '메뉴'
@@ -79,7 +78,6 @@ ko:
   errors_prevent_saving:
     one: '%{count}개의 문제로 진행할 수 없습니다.'
     other: '%{count}개의 문제로 진행할 수 없습니다.'
-  contact_submitted: '문의되었습니다.'
   contact_created: '문의가 등록되었습니다.'
   robot_blocked: '자동 등록 방지 확인에 실패했습니다. 다시 시도해주세요.'
   order_created: '주문이 생성되었습니다.'

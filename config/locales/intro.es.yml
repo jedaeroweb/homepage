@@ -1,0 +1,36 @@
+# 회사 소개, 서비스 소개 본문
+es:
+  intro_page:
+    company:
+      sections:
+        - title: "Gratis, y con ayuda cuando la necesites"
+          text: "Jedaeroweb crea programas web, como páginas de empresa, comunidades, tiendas en línea y gestión de locales, y los publica gratis con todo su código fuente. Puedes instalarlos por tu cuenta o dejarnos la instalación y los cambios."
+        - title: "El código fuente se queda contigo"
+          text: "Cualquiera puede descargar nuestros programas publicados desde GitHub y modificarlos. Así es fácil gestionar tu sitio más adelante o encargárselo a otro desarrollador."
+        - title: "Hechos con Ruby on Rails"
+          text: "La mayoría de nuestros programas están hechos con Ruby on Rails y son adaptables de serie, así que se ven bien en móviles y ordenadores. El manual explica todos los pasos, desde la instalación hasta la conexión de tu dominio."
+      programs_link: "Ver los programas"
+      service_link: "Ver los servicios"
+    service:
+      lead: "Tanto si necesitas tu primera página web como si quieres arreglar la que ya tienes, te ayudamos con el desarrollo, la instalación, el mantenimiento y los servidores."
+      category_link: "Más sobre este servicio"
+      cases_title: "Cuándo podemos ayudarte"
+      cases:
+        - title: "Necesitas una web para tu negocio o empresa"
+          text: "Partimos de uno de nuestros programas publicados y adaptamos sus funciones y su diseño a lo que necesitas. Si ninguno encaja, podemos estudiar contigo un desarrollo nuevo."
+        - title: "Has elegido un programa, pero te cuesta instalarlo"
+          text: "Lo instalamos en tu servidor y lo configuramos para que se abra con tu propio dominio."
+        - title: "Tu sitio actual va lento o da errores"
+          text: "Buscamos la causa, la corregimos y mejoramos la velocidad. También mantenemos sitios que no hemos creado nosotros."
+        - title: "Tienes que migrar o preparar un servidor"
+          text: "Te ayudamos a instalar y configurar el servidor, a migrar a otro y a resolver los problemas que surjan durante su uso."
+      notes_title: "Antes de enviar tu solicitud"
+      notes:
+        - title: "¿Cuánto cuesta?"
+          text: "En el formulario puedes ver el precio mínimo estimado de cada servicio. Te diremos el importe exacto tras revisar tu solicitud."
+        - title: "¿Qué servidor necesito?"
+          text: "Nuestros programas publicados funcionan en un servidor dedicado o virtual. No funcionan en un alojamiento web compartido."
+        - title: "¿Se ve bien en el móvil?"
+          text: "Sí. Nuestros programas publicados son adaptables de serie y funcionan en móviles, tabletas y ordenadores."
+        - title: "¿También hacéis apps?"
+          text: "Sí. Creamos una app híbrida que integra tu sitio web adaptable y la publicamos en las tiendas de aplicaciones."

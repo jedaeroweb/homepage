@@ -1,0 +1,10 @@
+<%# 신청·문의 완료 안내 상자 %>
+<section class="order-done">
+  <span class="order-done-icon" aria-hidden="true"><%= lucide_icon(:check, size: 32) %></span>
+  <h2><%= title %></h2>
+  <p><%= text %></p>
+  <div class="order-help-actions">
+    <%= link_to t('order_flow.done_programs'), programs_path, class: 'btn btn-primary' %>
+    <%= link_to t('order_flow.done_home'), localized_home_path, class: 'btn btn-outline-secondary' %>
+  </div>
+</section>

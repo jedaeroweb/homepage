@@ -1,0 +1,36 @@
+# 회사 소개, 서비스 소개 본문
+en:
+  intro_page:
+    company:
+      sections:
+        - title: "Free to use, with help when you need it"
+          text: "Jedaeroweb builds web programs such as company homepages, communities, online shops and store management tools, and publishes them free with full source code. Install them yourself, or leave the setup and changes to us."
+        - title: "The source code stays with you"
+          text: "Anyone can download our published programs from GitHub and modify them. That makes it easy to manage your site yourself later, or hand it to another developer."
+        - title: "Built with Ruby on Rails"
+          text: "Most of our programs are built with Ruby on Rails, and they are responsive by default, so they fit both phones and computers. Our manual covers every step from installation to connecting your own domain."
+      programs_link: "Browse our programs"
+      service_link: "See our services"
+    service:
+      lead: "Whether you need your first website or want to fix one you already run, we can help with development, installation, maintenance and server work."
+      category_link: "More about this service"
+      cases_title: "When to call on us"
+      cases:
+        - title: "You need a website for your shop or company"
+          text: "We start from one of our published programs and adapt its features and design to your needs. If none of them fits, we can discuss building something new."
+        - title: "You chose a program but installing it is difficult"
+          text: "We install it on your server and set it up to open on your own domain."
+        - title: "Your current site is slow or shows errors"
+          text: "We find the cause, fix it and improve the speed. We also maintain sites that we did not build."
+        - title: "You need to move or prepare a server"
+          text: "We help with server installation and setup, migration to another server, and problems that come up while it is running."
+      notes_title: "Before you send a request"
+      notes:
+        - title: "How much does it cost?"
+          text: "The request form shows an estimated minimum price for each service. We tell you the exact amount after reviewing your request."
+        - title: "What kind of server do I need?"
+          text: "Our published programs run on a dedicated or virtual server. They do not run on ordinary shared web hosting."
+        - title: "Will it work on phones?"
+          text: "Yes. Our published programs are responsive by default and work on phones, tablets and computers."
+        - title: "Can you make an app too?"
+          text: "Yes. We build a hybrid app that wraps your responsive website, and we can publish it to the app stores."

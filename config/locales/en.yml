@@ -1,7 +1,7 @@
 en:
   application_name : 'Jedaeroweb'
   service_name : 'Jedaeroweb'
-  meta_description : 'Jedaeroweb official site. Free open-source web development solutions, public GitHub code, community Q&A, Rails/PHP web tutorials and custom development support for developers.'
+  meta_description : 'Free open-source programs for company websites, communities, shops and store management. Install them yourself or have Jedaeroweb build and maintain your site.'
   title_separator : '-'
   default_title : 'Free open-source web programs and web development'
   meta_keywords : 'free homepage, website, web development, responsive web, app development, open source'
@@ -67,7 +67,6 @@ en:
   auto: 'auto'
   president : 'president'
   sleepinglion: 'jung jong-ho'
-  company_description: ''
 
   # Common UI
   menu: 'Menu'
@@ -78,7 +77,6 @@ en:
   errors_prevent_saving:
     one: '1 error prevented this from being saved.'
     other: '%{count} errors prevented this from being saved.'
-  contact_submitted: 'Your inquiry has been submitted.'
   contact_created: 'Your inquiry has been registered.'
   robot_blocked: 'The anti-bot check failed. Please try again.'
   order_created: 'Your order has been placed.'

@@ -276,6 +276,13 @@ $footer-height: 120px;
 .service-list h3::before {content:counter(svc, decimal-leading-zero);display:inline-block;width:2.5rem;font-weight:normal;color:var(--bs-secondary-color);font-variant-numeric:tabular-nums}
 .service-body {line-height:1.8}
 .service-body p:last-child {margin-bottom:0}
+.service-lead {margin:.5rem 0 2rem}
+.intro-section {margin:2.5rem 0}
+.intro-section h2 {margin-bottom:.75rem;font-size:1.4rem;font-weight:700;word-break:keep-all}
+.intro-points {display:grid;gap:1.5rem 2.5rem;margin-top:1.25rem}
+.intro-points h3 {margin-bottom:.35rem;font-size:1.1rem;font-weight:600;word-break:keep-all}
+.intro-points p {margin:0;line-height:1.7;color:var(--bs-secondary-color)}
+@media (min-width: 768px) {.intro-points {grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Programs: same hairline layout as the intro pages, screenshot on the right */
 // 프로그램 목록: 배경색 있는 둥근 카드 (카드 전체가 클릭 영역)

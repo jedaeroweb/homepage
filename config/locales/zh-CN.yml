@@ -1,7 +1,7 @@
 zh-CN:
   application_name : '正确网'
   service_name : '正确网'
-  meta_description : '正确网官方网站。提供免费开源网站开发解决方案、GitHub公开代码、社区问答、Rails/PHP等网页技术教程以及定制开发支持。'
+  meta_description : '正确网免费公开企业主页、社区、购物商城和门店管理等开源网页程序。您可以自行安装使用，也可以委托我们完成网站制作、安装、定制修改和维护。'
   title_separator : '-'
   default_title : '免费开源网页程序与网站开发'
   meta_keywords : '免费网站, 网站, 网站制作, 响应式网页, 应用开发, 开源'
@@ -66,7 +66,6 @@ zh-CN:
   auto : '自动的'
   president : '董事长'
   sleepinglion: '郑钟昊'
-  company_description: ''
 
   # 通用界面
   menu: '菜单'
@@ -77,7 +76,6 @@ zh-CN:
   errors_prevent_saving:
     one: '发生 %{count} 个错误，无法继续。'
     other: '发生 %{count} 个错误，无法继续。'
-  contact_submitted: '您的咨询已提交。'
   contact_created: '您的咨询已登记。'
   robot_blocked: '人机验证失败，请重试。'
   order_created: '订单已创建。'

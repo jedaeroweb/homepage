@@ -22,6 +22,8 @@ zh-CN:
     check_failed: "无法加载防机器人验证。请刷新页面或发送邮件联系我们："
     done_title: "已收到您的申请"
     done_text: "我们确认内容后，会通过您填写的邮箱与您联系。"
+    contact_done_title: "已收到您的咨询"
+    contact_done_text: "我们确认内容后，会通过您填写的邮箱与您联系。"
     done_programs: "浏览程序"
     done_home: "返回首页"
     program_title: "想把这个程序用作自己的网站？"

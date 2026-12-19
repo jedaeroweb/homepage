@@ -1,7 +1,7 @@
 es:
   application_name : 'Jedaeroweb'
   service_name : 'Jedaeroweb'
-  meta_description : 'Sitio oficial de Jedaeroweb. Soluciones de desarrollo web gratuitas y de código abierto, código público en GitHub, preguntas y respuestas en la comunidad, tutoriales web de Rails/PHP y desarrollo a medida para desarrolladores.'
+  meta_description : 'Programas web gratuitos y de código abierto para empresas, comunidades y tiendas. Instálalos tú mismo o deja que Jedaeroweb cree y mantenga tu sitio.'
   title_separator : '-'
   default_title : 'Programas web gratuitos y de código abierto'
   meta_keywords : 'página web gratis, sitio web, desarrollo web, web adaptable, desarrollo de apps, código abierto'
@@ -67,7 +67,6 @@ es:
   auto: 'automático'
   president : 'director general'
   sleepinglion: 'Jung Jong-ho'
-  company_description: ''
 
   # Common UI
   menu: 'Menú'
@@ -78,7 +77,6 @@ es:
   errors_prevent_saving:
     one: 'No se pudo guardar por 1 error.'
     other: 'No se pudo guardar por %{count} errores.'
-  contact_submitted: 'Tu consulta se ha enviado.'
   contact_created: 'Tu consulta se ha registrado.'
   robot_blocked: 'No se superó la verificación antibots. Inténtalo de nuevo.'
   order_created: 'Tu pedido se ha realizado.'

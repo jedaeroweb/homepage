@@ -22,6 +22,8 @@ en:
     check_failed: "The anti-bot check could not be loaded. Please refresh the page or email us:"
     done_title: "Your request has been received"
     done_text: "We will review it and contact you at the email address you entered."
+    contact_done_title: "Your inquiry has been received"
+    contact_done_text: "We will review it and contact you at the email address you entered."
     done_programs: "Browse programs"
     done_home: "Go to home"
     program_title: "Want to use this program for your own site?"

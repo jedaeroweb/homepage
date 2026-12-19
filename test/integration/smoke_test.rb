@@ -47,6 +47,25 @@ class SmokeTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "소개 본문이 모든 언어에 같은 구성으로 있다" do
+    shape = ->(value) { value.is_a?(Hash) ? value.transform_values(&shape) : value.is_a?(Array) ? value.map(&shape) : value.present? }
+    korean = shape.call(I18n.t("intro_page", locale: :ko))
+    I18n.available_locales.each do |locale|
+      assert_equal korean, shape.call(I18n.t("intro_page", locale: locale, fallback: false)), locale
+    end
+
+    { "" => :ko, "/en" => :en, "/ja" => :ja, "/ch" => :"zh-CN", "/es" => :es }.each do |prefix, locale|
+      get "#{prefix}/intro/service"
+      assert_select ".service-lead", I18n.t("intro_page.service.lead", locale: locale)
+      assert_select ".intro-points h3", 8
+      assert_select ".service-list a[href=?]", "#{prefix}/orders?product_category=#{@category.id}"
+      get "#{prefix}/intro"
+      assert_select ".intro-section h2", 3
+      get "#{prefix}/contacts"
+      assert_select "h1", I18n.t("page_titles.contacts.index", locale: locale)
+    end
+  end
+
   test "내용이 없는 화면은 색인하지 않는다" do
     ["/reports", "/orders/new?product=#{@product.id}"].each do |path|
       get path
@@ -258,6 +277,7 @@ class SmokeTest < ActionDispatch::IntegrationTest
     end
     follow_redirect!
     assert_response :success
+    assert_select ".order-done h2", I18n.t("order_flow.contact_done_title")
   end
 
   test "비로그인 사용자가 주문한다" do

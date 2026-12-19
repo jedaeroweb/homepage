@@ -22,6 +22,8 @@ ja:
     check_failed: "自動登録防止の確認を読み込めませんでした。再読み込みするか、メールでお問い合わせください:"
     done_title: "お申し込みを受け付けました"
     done_text: "内容を確認し、ご記入のメールアドレスにご連絡します。"
+    contact_done_title: "お問い合わせを受け付けました"
+    contact_done_text: "内容を確認し、ご記入のメールアドレスにご連絡します。"
     done_programs: "プログラムを見る"
     done_home: "ホームへ"
     program_title: "このプログラムを自分のサイトで使いたい場合"

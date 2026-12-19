@@ -1,12 +1,37 @@
 <% breadcrumb :service_intro %>
 <section id="service">
+  <p class="intro-lead service-lead"><%= t('intro_page.service.lead') %></p>
   <h2 class="no-display-title"><%= t(:submenu_intro2) %></h2>
   <ol class="service-list">
   <% @product_categories.each do |product_category| %>
     <li>
       <h3><%=product_category.title %></h3>
-      <div class="service-body"><%=simple_format(product_category.product_category_content.content) %></div>
+      <div class="service-body">
+        <%=simple_format(product_category.product_category_content.content) %>
+        <p><%= link_to t('intro_page.service.category_link'), orders_path(product_category: product_category), 'aria-label': "#{product_category.title}: #{t('intro_page.service.category_link')}" %></p>
+      </div>
     </li>
   <% end %>
   </ol>
+
+  <% %w[cases notes].each do |key| %>
+  <section class="intro-section">
+    <h2><%= t("intro_page.service.#{key}_title") %></h2>
+    <div class="intro-points">
+      <% t("intro_page.service.#{key}").each do |item| %>
+        <div>
+          <h3><%= item[:title] %></h3>
+          <p><%= item[:text] %></p>
+        </div>
+      <% end %>
+    </div>
+  </section>
+  <% end %>
+
+  <section class="order-process">
+    <h2><%= t('order_flow.steps_title') %></h2>
+    <%= render 'orders/steps' %>
+    <p class="mt-4"><%= link_to t(:home_cta_order), orders_path, class: 'btn btn-primary' %></p>
+  </section>
+  <%= render 'orders/help' %>
 </section>

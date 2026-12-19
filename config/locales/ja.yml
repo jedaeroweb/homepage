@@ -1,7 +1,7 @@
 ja:
   application_name : 'Jedaeroweb'
   service_name : 'Jedaeroweb'
-  meta_description : 'Jedaeroweb 公式サイト。Web開発に役立つ無料のオープンソースと GitHub コード、コミュニティでの質問・回答、Rails/PHP などの Web 技術講座、必要に応じたカスタム開発サポートまで提供する開発者向けプラットフォームです。'
+  meta_description : 'ホームページ、コミュニティ、ショッピングモール、店舗管理の Web プログラムを無料のオープンソースで公開。ご自身での設置はもちろん、Web 制作、設置、カスタマイズ、保守も Jedaeroweb にお任せください。'
   meta_keywords : '無料ホームページ, ウェブサイト, Web制作, レスポンシブWeb, アプリ開発, オープンソース'
   meta_image : 'https://www.jedaeroweb.co.kr/images/og.jpg'
   meta_url : 'https://www.jedaeroweb.co.kr'
@@ -69,7 +69,6 @@ ja:
   auto: '自動'
   president : '代表'
   sleepinglion : 'チョン・ジョンホ'
-  company_description : ''
 
   # 共通UI
   menu: 'メニュー'
@@ -80,7 +79,6 @@ ja:
   errors_prevent_saving:
     one: '%{count}件の問題があるため続行できません。'
     other: '%{count}件の問題があるため続行できません。'
-  contact_submitted: 'お問い合わせを受け付けました。'
   contact_created: 'お問い合わせを登録しました。'
   robot_blocked: 'ロボット確認に失敗しました。もう一度お試しください。'
   order_created: 'ご注文を受け付けました。'

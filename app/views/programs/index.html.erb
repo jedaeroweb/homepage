@@ -1,6 +1,6 @@
 <% breadcrumb :programs %>
 <section id="programs">
-  <h1 class="no-display-title"><%= t(:menu_program) %></h1>
+  <h1 class="no-display-title"><%= t('page_titles.programs.index') %></h1>
   <%= form_with url: programs_path, method: :get, class: 'program-filter', data: { controller: 'auto-submit' } do |f| %>
     <p class="program-count"><%= t(:program_count_html, count: @programs.length) %></p>
     <%= f.select :program_category, options_from_collection_for_select(@program_categories, :id, :title, @program_category&.id),

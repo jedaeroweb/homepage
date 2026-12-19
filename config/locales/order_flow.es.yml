@@ -22,6 +22,8 @@ es:
     check_failed: "No se pudo cargar la comprobación antirrobots. Actualiza la página o escríbenos:"
     done_title: "Hemos recibido tu solicitud"
     done_text: "La revisaremos y te escribiremos al correo que indicaste."
+    contact_done_title: "Hemos recibido tu consulta"
+    contact_done_text: "La revisaremos y te escribiremos al correo que indicaste."
     done_programs: "Ver programas"
     done_home: "Ir al inicio"
     program_title: "¿Quieres usar este programa en tu propio sitio?"
