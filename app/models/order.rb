@@ -1,5 +1,6 @@
 class Order < ApplicationRecord
   include AdminCheckable
+  include TelegramNotifiable
   after_initialize :default_values
 
   validates_presence_of :user_id,:price,:discount,:payment

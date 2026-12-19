@@ -56,6 +56,19 @@ http://localhost:3000
 [Rails](http://rubyonrails.org/) version 7 or newer is recommended.
 > Rails 7 이상 환경을 권장합니다.
 
+## 🔔 Telegram Notifications (optional)
+
+Get a Telegram message whenever a new inquiry or order arrives. Set these environment variables (e.g. in `.env` in production):
+
+```bash
+TELEGRAM_BOT_TOKEN=   # issued by @BotFather
+TELEGRAM_CHAT_ID=     # chat that receives the messages
+SITE_URL=https://www.example.com   # base URL of the admin links
+```
+
+Run `bin/rails telegram:test` to check the settings.
+> 값이 없으면 알림을 보내지 않습니다.
+
 ## 🛠 Tech Stack
 
 - Ruby on Rails
