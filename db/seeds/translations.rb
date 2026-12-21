@@ -161,7 +161,7 @@ end
 # ------------------------------------------------------------
 # 프로그램 다국어 (globalize: 제목/설명, 상세 본문, 링크 이름)
 # ------------------------------------------------------------
-# 프로그램별 [제목, 목록 설명, 상세 본문]. 본문이 없는 프로그램(7)은 nil
+# 프로그램별 [제목, 목록 설명, 상세 본문]. 본문이 없는 프로그램은 nil
 # 본문은 db/seeds.rb 의 program_contents 와 같은 형식 (빈 줄 = 문단, 줄바꿈 = <br>)
 program_translations = {
   en: {
@@ -236,8 +236,32 @@ A light and simple ordering and management program for small stores such as cafe
 
 It fits especially well where orders and points are managed for a fixed set of members, such as a shop inside a school or company, or a neighborhood cafe.
 '],
-    7 => ['Online Shop', 'A shopping mall program for listing products and selling them online.', nil],
-    8 => ['Gym Management', 'A program that manages everything at a gym or fitness center in one place: member sign-up and consultations, passes, PT classes, attendance, locker and clothing rentals, product sales and revenue.', '
+    7 => ['Online Shop', 'A shopping mall program for listing products and selling them online.', '
+An online shop program for listing products and taking orders online. It covers just the basics of a shop, from product display to cart, orders and delivery status, so its structure is simple and easy to modify.
+
+· Product lists by category and product pages (photo, price, stock, sold-out label)
+· Shopping cart and checkout with a delivery address
+· Order history, and cancellation before payment
+· Stock goes down automatically with each order and is restored on cancellation
+· Member sign-up, profile editing and password reset
+· Dark/light themes and screens in 9 languages
+· Admin pages for managing products, categories and order status (paid, shipped, delivered, canceled)
+
+Online payment gateway integration is not included: the administrator confirms the payment and then changes the order status, and you can add the payment methods you need. It makes a good base for starting a small shop or developing your own.
+'],
+    8 => ['Online Survey', 'A program for running surveys online. It supports single and multiple choice, free-text answers and follow-up questions based on the answer, and responses can be checked on the admin pages.', '
+A survey program for registering questions and collecting responses online.
+
+· Questions grouped by category, with guidance for each question
+· Single choice, multiple choice and free-text answers
+· Follow-up questions based on the chosen answer
+· Answer options with photos
+· Responses saved per member, which members can edit
+· Admin pages for managing questions, answers, members and responses
+
+It makes a good base for running structured surveys with members, such as customer satisfaction, lifestyle and research surveys.
+'],
+    9 => ['Gym Management', 'A program that manages everything at a gym or fitness center in one place: member sign-up and consultations, passes, PT classes, attendance, locker and clothing rentals, product sales and revenue.', '
 A program that manages members, classes, rentals and more at a gym or fitness center, all in one place.
 
 · Member registration, consultation notes, referral sources and weight records
@@ -251,7 +275,7 @@ A program that manages members, classes, rentals and more at a gym or fitness ce
 
 On the member pages, members can order passes themselves and check their own usage history.
 '],
-    9 => ['Numerical Analysis Calculator', 'A free calculator that finds all real roots of equations up to degree 4, draws the graph, and compares step by step how the Newton-Raphson, secant, bisection and false position methods reach the roots.', '
+    10 => ['Numerical Analysis Calculator', 'A free calculator that finds all real roots of equations up to degree 4, draws the graph, and compares step by step how the Newton-Raphson, secant, bisection and false position methods reach the roots.', '
 Enter an equation of degree 4 or lower and this calculator finds all its real roots, marks them on a graph, and shows step by step how the major numerical analysis methods approach each root. It is currently available for free at na.jedaeroweb.co.kr.
 
 · Enter equations as you would write them (x^4, decimals, fractions) or by coefficients
@@ -264,7 +288,7 @@ Enter an equation of degree 4 or lower and this calculator finds all its real ro
 
 It is useful for students of numerical analysis who want to see the differences between methods and how they converge, or for anyone who needs the roots of an equation quickly.
 '],
-    10 => ['Parcel Sorting Puzzle', 'A free web game where you sort the parcels pouring down a conveyor belt into the right RT before time runs out. Clear all five lines and compete for the rankings with your nickname.', '
+    11 => ['Parcel Sorting Puzzle', 'A free web game where you sort the parcels pouring down a conveyor belt into the right RT before time runs out. Clear all five lines and compete for the rankings with your nickname.', '
 A free web game where you sort the parcels pouring down a conveyor belt into the right RT (roll container) before time runs out. Experience the tension of a logistics center part-time job and parcel sorting work just as it is. It is currently running at sorter.jedaeroweb.co.kr.
 
 How to play
@@ -349,8 +373,32 @@ Try to clear all five lines, from new-hire training to full-time staff. Register
 
 学校や会社の中の売店、町のカフェのように、決まった会員を相手に注文とポイントを管理するところに特に向いています。
 '],
-    7 => ['ショッピングモール', '商品を登録してオンラインで販売するショッピングモールプログラムです。', nil],
-    8 => ['ジム管理', 'ジムやフィットネスセンターで、会員登録と相談、利用券、PT受講、出席、ロッカーやウェアのレンタル、商品販売と売上までを一か所で管理するプログラムです。', '
+    7 => ['ショッピングモール', '商品を登録してオンラインで販売するショッピングモールプログラムです。', '
+商品を登録してオンラインで注文を受け付けるショッピングモールプログラムです。商品の陳列からカート、注文、配送状況の管理まで基本機能だけに絞っているため、構造がシンプルでカスタマイズしやすくなっています。
+
+· カテゴリー別の商品一覧と商品詳細(写真、価格、在庫、売り切れ表示)
+· カートと、配送先を入力する注文
+· 注文履歴の確認と、支払い前の注文キャンセル
+· 注文すると在庫が自動で減り、キャンセルすると元に戻る
+· 会員登録、情報の変更、パスワードの再設定
+· ダーク/ライトテーマと9言語の画面表示に対応
+· 管理画面で商品、カテゴリー、注文状況(支払い、発送、完了、キャンセル)を管理
+
+オンライン決済との連携は含まれていないため、入金を確認してから管理者が注文状況を変更する形で運営します。必要な決済手段は追加してご利用ください。小さなショップを始めるときや、独自のショップを開発するときの土台として便利です。
+'],
+    8 => ['アンケート調査', '設問を登録してオンラインでアンケートを実施するプログラムです。単一・複数選択、自由入力、回答に応じた追加質問に対応し、回答は管理画面で確認できます。', '
+設問を登録し、オンラインで回答を集めるアンケート調査プログラムです。
+
+· 分類ごとの設問構成と設問別の案内文
+· 単一選択、複数選択、自由入力の回答
+· 回答に応じて続く追加質問
+· 写真付きの回答項目
+· 会員ごとの回答の保存と修正
+· 管理画面で設問、回答項目、会員、回答履歴を管理
+
+顧客満足度調査、生活習慣調査、研究用アンケートなど、会員を対象に体系的な調査を行うときの土台として便利です。
+'],
+    9 => ['ジム管理', 'ジムやフィットネスセンターで、会員登録と相談、利用券、PT受講、出席、ロッカーやウェアのレンタル、商品販売と売上までを一か所で管理するプログラムです。', '
 ジムやフィットネスセンターで、会員、受講、レンタルなどを一か所で管理するプログラムです。
 
 · 会員登録と相談記録、来店経路、体重記録
@@ -364,7 +412,7 @@ Try to clear all five lines, from new-hire training to full-time staff. Register
 
 会員用の画面では、会員が自分で利用券を注文し、自分の利用履歴を確認できます。
 '],
-    9 => ['数値解析計算機', '4次以下の方程式の実数解をすべて求めてグラフで表示し、ニュートン・ラフソン法、割線法、二分法、はさみうち法が解に近づく過程を段階ごとに比較できる無料の計算機です。', '
+    10 => ['数値解析計算機', '4次以下の方程式の実数解をすべて求めてグラフで表示し、ニュートン・ラフソン法、割線法、二分法、はさみうち法が解に近づく過程を段階ごとに比較できる無料の計算機です。', '
 4次以下の方程式を入力すると、すべての実数解を求めてグラフに表示し、代表的な数値解析の手法が解に近づいていく過程を段階ごとに見せてくれる計算機です。現在 na.jedaeroweb.co.kr で無料で提供しています。
 
 · x^4、小数、分数などをそのまま書く方程式入力と係数入力
@@ -377,7 +425,7 @@ Try to clear all five lines, from new-hire training to full-time staff. Register
 
 数値解析を学ぶ学生が手法ごとの違いや収束の過程を目で確かめたり、方程式の解をすばやく求めたりするのに便利です。
 '],
-    10 => ['宅配仕分けパズル', 'ベルトコンベアから次々と流れてくる荷物を、制限時間内に正しいRTへ仕分ける無料のWebゲームです。5つのラインをクリアして、ニックネームでランキングを競いましょう。', '
+    11 => ['宅配仕分けパズル', 'ベルトコンベアから次々と流れてくる荷物を、制限時間内に正しいRTへ仕分ける無料のWebゲームです。5つのラインをクリアして、ニックネームでランキングを競いましょう。', '
 ベルトコンベアから次々と流れてくる荷物を、制限時間内に正しいRT(ロールボックスパレット)へ仕分ける無料のWebゲームです。物流センターのアルバイトや宅配仕分け作業の緊張感をそのまま体験できます。現在 sorter.jedaeroweb.co.kr で提供しています。
 
 遊び方
@@ -462,8 +510,32 @@ Try to clear all five lines, from new-hire training to full-time staff. Register
 
 特别适合学校或公司内部的小卖部、社区咖啡厅这类面向固定会员管理订单和积分的场所。
 '],
-    7 => ['购物商城', '登记商品并在线销售的购物商城程序。', nil],
-    8 => ['健身房管理', '在健身房、健身中心一站式管理会员登记与咨询、会员卡、私教课程、签到、储物柜和运动服租借、商品销售与销售额的程序。', '
+    7 => ['购物商城', '登记商品并在线销售的购物商城程序。', '
+登记商品并在线接收订单的购物商城程序。从商品展示到购物车、订单和配送状态管理，只包含商城的基本功能，结构简单，便于修改。
+
+· 按分类浏览商品列表和商品详情（图片、价格、库存、售罄标识）
+· 购物车以及填写收货地址下单
+· 查看订单记录，付款前可取消订单
+· 下单后自动扣减库存，取消后自动恢复
+· 会员注册、信息修改、密码重置
+· 支持深色/浅色主题和9种语言界面
+· 在管理页面管理商品、分类和订单状态（付款、发货、完成、取消）
+
+程序不包含在线支付接口，由管理员确认到账后更改订单状态，您可以自行接入所需的支付方式。适合作为开设小型商城或开发自有商城的基础。
+'],
+    8 => ['问卷调查', '登记题目并在线开展问卷调查的程序。支持单选、多选、自由填写以及根据答案延伸的子问题，可在管理页面查看答卷。', '
+登记题目并在线收集答卷的问卷调查程序。
+
+· 按分类组织题目，并可为每道题添加说明
+· 单选、多选、自由填写
+· 根据所选答案延伸的子问题
+· 带图片的答案选项
+· 按会员保存和修改答卷
+· 在管理页面管理题目、答案、会员和答卷记录
+
+适合作为面向会员开展系统性问卷的基础，例如客户满意度调查、生活习惯调查和研究问卷。
+'],
+    9 => ['健身房管理', '在健身房、健身中心一站式管理会员登记与咨询、会员卡、私教课程、签到、储物柜和运动服租借、商品销售与销售额的程序。', '
 在健身房、健身中心一站式管理会员、课程、租借等的程序。
 
 · 会员登记与咨询记录、来访渠道、体重记录
@@ -477,7 +549,7 @@ Try to clear all five lines, from new-hire training to full-time staff. Register
 
 在会员页面，会员可以自己购买会员卡并查看自己的使用记录。
 '],
-    9 => ['数值分析计算器', '求出四次及以下方程的全部实数解并绘制图像，逐步比较牛顿-拉弗森法、割线法、二分法和试位法逼近解的过程的免费计算器。', '
+    10 => ['数值分析计算器', '求出四次及以下方程的全部实数解并绘制图像，逐步比较牛顿-拉弗森法、割线法、二分法和试位法逼近解的过程的免费计算器。', '
 输入四次及以下的方程，即可求出全部实数解并在图像上标出，同时逐步展示几种代表性的数值分析方法逼近解的过程。目前在 na.jedaeroweb.co.kr 免费提供。
 
 · 可直接书写 x^4、小数、分数等的方程输入，以及按系数输入
@@ -490,7 +562,7 @@ Try to clear all five lines, from new-hire training to full-time staff. Register
 
 适合学习数值分析的学生直观地比较各方法的差异和收敛过程，也适合需要快速求方程解的场合。
 '],
-    10 => ['快递分拣拼图', '在限定时间内把传送带上涌来的快递分拣到正确RT的免费网页游戏。通关全部五条线，用昵称一争排名吧。', '
+    11 => ['快递分拣拼图', '在限定时间内把传送带上涌来的快递分拣到正确RT的免费网页游戏。通关全部五条线，用昵称一争排名吧。', '
 在限定时间内把传送带上源源不断涌来的快递分拣到正确RT(笼车)的免费网页游戏。可以原汁原味地体验物流中心兼职和快递分拣工作的紧张感。目前在 sorter.jedaeroweb.co.kr 运营。
 
 玩法
@@ -575,8 +647,32 @@ Un programa de pedidos y gestión ligero y sencillo para pequeños negocios como
 
 Encaja especialmente bien donde se gestionan pedidos y puntos para un grupo fijo de miembros, como la tienda de un colegio o de una empresa, o una cafetería de barrio.
 '],
-    7 => ['Tienda online', 'Un programa de tienda online para publicar productos y venderlos por internet.', nil],
-    8 => ['Gestión de gimnasios', 'Un programa que gestiona todo en un gimnasio o centro de fitness: altas y consultas de socios, bonos, clases de PT, asistencia, alquiler de taquillas y ropa, venta de productos e ingresos.', '
+    7 => ['Tienda online', 'Un programa de tienda online para publicar productos y venderlos por internet.', '
+Un programa de tienda online para publicar productos y recibir pedidos por internet. Incluye solo lo básico de una tienda, desde el catálogo hasta el carrito, los pedidos y el estado del envío, por lo que su estructura es sencilla y fácil de modificar.
+
+· Listado de productos por categoría y ficha de producto (foto, precio, existencias, aviso de agotado)
+· Carrito y pedido con dirección de entrega
+· Historial de pedidos y cancelación antes del pago
+· Las existencias se descuentan con cada pedido y se restauran al cancelarlo
+· Registro de miembros, edición de datos y restablecimiento de contraseña
+· Temas oscuro y claro, y pantallas en 9 idiomas
+· Panel de administración para gestionar productos, categorías y estado de los pedidos (pagado, enviado, entregado, cancelado)
+
+No incluye integración con pasarelas de pago: el administrador confirma el pago y después cambia el estado del pedido, y puedes añadir los métodos de pago que necesites. Es una buena base para abrir una tienda pequeña o desarrollar la tuya propia.
+'],
+    8 => ['Encuestas online', 'Un programa para realizar encuestas online. Admite selección única y múltiple, respuestas de texto libre y preguntas adicionales según la respuesta; las respuestas se consultan en el panel de administración.', '
+Un programa de encuestas para registrar preguntas y recoger respuestas online.
+
+· Preguntas agrupadas por categoría, con indicaciones para cada una
+· Selección única, selección múltiple y texto libre
+· Preguntas adicionales según la respuesta elegida
+· Opciones de respuesta con fotos
+· Respuestas guardadas por miembro, que cada uno puede modificar
+· Panel de administración para gestionar preguntas, opciones, miembros y respuestas
+
+Es una buena base para realizar encuestas estructuradas entre miembros, como encuestas de satisfacción, de hábitos de vida o de investigación.
+'],
+    9 => ['Gestión de gimnasios', 'Un programa que gestiona todo en un gimnasio o centro de fitness: altas y consultas de socios, bonos, clases de PT, asistencia, alquiler de taquillas y ropa, venta de productos e ingresos.', '
 Un programa que gestiona en un solo lugar los socios, las clases, los alquileres y más de un gimnasio o centro de fitness.
 
 · Alta de socios, notas de consultas, cómo nos conocieron y registro de peso
@@ -590,7 +686,7 @@ Un programa que gestiona en un solo lugar los socios, las clases, los alquileres
 
 En las páginas para socios, cada socio puede comprar sus bonos y consultar su propio historial de uso.
 '],
-    9 => ['Calculadora de análisis numérico', 'Una calculadora gratuita que encuentra todas las raíces reales de ecuaciones de hasta grado 4, dibuja la gráfica y compara paso a paso cómo los métodos de Newton-Raphson, secante, bisección y regula falsi llegan a la raíz.', '
+    10 => ['Calculadora de análisis numérico', 'Una calculadora gratuita que encuentra todas las raíces reales de ecuaciones de hasta grado 4, dibuja la gráfica y compara paso a paso cómo los métodos de Newton-Raphson, secante, bisección y regula falsi llegan a la raíz.', '
 Introduce una ecuación de grado 4 o menor y esta calculadora encuentra todas sus raíces reales, las marca en la gráfica y muestra paso a paso cómo los principales métodos de análisis numérico se acercan a cada raíz. Actualmente está disponible gratis en na.jedaeroweb.co.kr.
 
 · Introduce la ecuación tal como la escribirías (x^4, decimales, fracciones) o por coeficientes
@@ -603,7 +699,7 @@ Introduce una ecuación de grado 4 o menor y esta calculadora encuentra todas su
 
 Es útil para estudiantes de análisis numérico que quieren ver las diferencias entre métodos y cómo convergen, o para cualquiera que necesite las raíces de una ecuación rápidamente.
 '],
-    10 => ['Puzle de clasificación de paquetes', 'Un juego web gratuito en el que clasificas en el RT correcto los paquetes que llegan sin parar por una cinta transportadora antes de que se acabe el tiempo. Supera las cinco líneas y compite en el ranking con tu apodo.', '
+    11 => ['Puzle de clasificación de paquetes', 'Un juego web gratuito en el que clasificas en el RT correcto los paquetes que llegan sin parar por una cinta transportadora antes de que se acabe el tiempo. Supera las cinco líneas y compite en el ranking con tu apodo.', '
 Un juego web gratuito en el que clasificas en el RT (contenedor con ruedas) correcto los paquetes que llegan sin parar por una cinta transportadora antes de que se acabe el tiempo. Vive tal cual la tensión de un trabajo temporal en un centro logístico clasificando paquetes. Actualmente funciona en sorter.jedaeroweb.co.kr.
 
 Cómo jugar

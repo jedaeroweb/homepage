@@ -57,10 +57,11 @@ Program.create!(:id=>3,:title=>'인테리어 역경매 플랫폼',:description=>
 Program.create!(:id=>4,:title=>'무료 소개 페이지(팜플릿) 프로그램',:description=>'회사, 가게, 단체를 소개하는 간단한 팜플릿형 홈페이지입니다. 소개, 연혁, 공지사항, 갤러리, 문의하기 등 꼭 필요한 기능만 담아 가볍고 빠르게 사이트를 만들 수 있습니다.',program_pictures_attributes: [{ picture: File.open(Rails.root.join("public", "images", "pamphlet2.jpg")), light_picture: File.open(Rails.root.join("public", "images", "pamphlet2_light.jpg")) }])
 Program.create!(:id=>5,:title=>'온라인 서명받기 프로그램',:description=>'특정 사안에 대해 온라인으로 서명을 받고 서명자 수를 바로 보여주는 서명 운동 프로그램입니다. 관련 기사, 제보, 제안 게시판에서 참여자끼리 의견을 나눌 수 있습니다.',program_pictures_attributes: [{ picture: File.open(Rails.root.join("public", "images", "signature_movement2.jpg")), light_picture: File.open(Rails.root.join("public", "images", "signature_movement2_light.jpg")) }])
 Program.create!(:id=>6,:title=>'무료 카페·매점 주문관리 프로그램',:description=>'카페, 매점 같은 소규모 매장을 위한 주문, 관리 프로그램입니다. 상품과 주문, 회원 포인트, 여러 지점, 매출까지 복잡한 POS 없이 꼭 필요한 기능만으로 관리합니다.',program_pictures_attributes: [{ picture: File.open(Rails.root.join("public", "images", "cafe4.jpg")), light_picture: File.open(Rails.root.join("public", "images", "cafe4_light.jpg")) }])
-Program.create!(:id=>7,:title=>'쇼핑몰',:description=>'상품을 등록하고 온라인으로 판매하는 쇼핑몰 프로그램입니다.',enable: false)
-Program.create!(:id=>8,:title=>'헬스장관리',:description=>'헬스장, 피트니스 센터에서 회원 등록과 상담, 이용권, PT 수강, 출석, 락커와 운동복 대여, 상품 판매와 매출까지 한 곳에서 관리하는 프로그램입니다.',program_pictures_attributes: [{ picture: File.open(Rails.root.join("public", "images", "fitness1.jpg")), light_picture: File.open(Rails.root.join("public", "images", "fitness1_light.jpg")) }],enable: false)
-Program.create!(:id=>9,:title=>'수치해석 계산기',:description=>'4차 이하 방정식의 실수해를 모두 찾아 그래프로 보여주고, 뉴턴-랩슨법, 할선법, 이분법, 가위치법이 해를 찾아가는 과정을 단계별로 비교하는 무료 계산기입니다.',program_pictures_attributes: [{ picture: File.open(Rails.root.join("public", "images", "numerical_analysis1.jpg")), light_picture: File.open(Rails.root.join("public", "images", "numerical_analysis1_light.jpg")) }])
-Program.create!(:id=>10,:title=>'택배 분류 퍼즐',:description=>'컨베이어 벨트로 쏟아지는 택배를 제한 시간 안에 알맞은 RT로 분류하는 무료 웹게임입니다. 다섯 개 라인을 통과하고 닉네임으로 순위를 겨뤄 보세요.',program_pictures_attributes: [{ picture: File.open(Rails.root.join("public", "images", "parcel_sorter1.jpg")), light_picture: File.open(Rails.root.join("public", "images", "parcel_sorter1_light.jpg")) }])
+Program.create!(:id=>7,:title=>'쇼핑몰',:description=>'상품을 등록하고 온라인으로 판매하는 쇼핑몰 프로그램입니다.',program_pictures_attributes: [{ picture: File.open(Rails.root.join("public", "images", "shopping1.jpg")), light_picture: File.open(Rails.root.join("public", "images", "shopping1_light.jpg")) }],enable: true)
+Program.create!(:id=>8,:title=>'설문조사',:description=>'문항을 등록해 온라인으로 설문조사를 진행하는 프로그램입니다. 단일·복수 선택, 직접 입력, 답변에 따라 이어지는 하위 질문을 지원하고 응답은 관리자 화면에서 확인합니다.',program_pictures_attributes: [{ picture: File.open(Rails.root.join("public", "images", "survey1.jpg")), light_picture: File.open(Rails.root.join("public", "images", "survey1_light.jpg")) }])
+Program.create!(:id=>9,:title=>'헬스장관리',:description=>'헬스장, 피트니스 센터에서 회원 등록과 상담, 이용권, PT 수강, 출석, 락커와 운동복 대여, 상품 판매와 매출까지 한 곳에서 관리하는 프로그램입니다.',program_pictures_attributes: [{ picture: File.open(Rails.root.join("public", "images", "fitness1.jpg")), light_picture: File.open(Rails.root.join("public", "images", "fitness1_light.jpg")) }],enable: false)
+Program.create!(:id=>10,:title=>'수치해석 계산기',:description=>'4차 이하 방정식의 실수해를 모두 찾아 그래프로 보여주고, 뉴턴-랩슨법, 할선법, 이분법, 가위치법이 해를 찾아가는 과정을 단계별로 비교하는 무료 계산기입니다.',program_pictures_attributes: [{ picture: File.open(Rails.root.join("public", "images", "numerical_analysis1.jpg")), light_picture: File.open(Rails.root.join("public", "images", "numerical_analysis1_light.jpg")) }])
+Program.create!(:id=>11,:title=>'택배 분류 퍼즐',:description=>'컨베이어 벨트로 쏟아지는 택배를 제한 시간 안에 알맞은 RT로 분류하는 무료 웹게임입니다. 다섯 개 라인을 통과하고 닉네임으로 순위를 겨뤄 보세요.',program_pictures_attributes: [{ picture: File.open(Rails.root.join("public", "images", "parcel_sorter1.jpg")), light_picture: File.open(Rails.root.join("public", "images", "parcel_sorter1_light.jpg")) }])
 
 
 # 프로그램 상세 소개글 (ProgramContent id = Program id, simple_format 으로 출력: 빈 줄 = 문단, 줄바꿈 = <br>)
@@ -136,7 +137,32 @@ program_contents = {
 
 학교나 회사 안의 매점, 동네 카페처럼 정해진 회원을 상대로 주문과 포인트를 관리하는 곳에 특히 잘 맞습니다.
 ',
+  7 => '
+상품을 등록하고 온라인으로 주문을 받는 쇼핑몰 프로그램입니다. 상품 진열부터 장바구니, 주문, 배송 상태 관리까지 쇼핑몰의 기본 기능만 담아 구조가 단순하고 고쳐 쓰기 쉽습니다.
+
+· 상품 분류별 목록과 상품 상세 (사진, 가격, 재고, 품절 표시)
+· 장바구니와 배송지를 입력하는 주문
+· 주문 내역 확인과 결제 전 주문 취소
+· 주문하면 재고가 자동으로 줄고, 취소하면 다시 복구
+· 회원 가입, 정보 수정, 비밀번호 재설정
+· 다크/라이트 테마와 9개 언어 화면 지원
+· 관리자 화면에서 상품, 분류, 주문 상태(결제, 배송, 완료, 취소) 관리
+
+온라인 결제(PG) 연동은 들어 있지 않아 입금을 확인한 뒤 관리자가 주문 상태를 바꾸는 방식으로 운영하며, 필요한 결제 수단은 붙여서 쓰면 됩니다. 작은 쇼핑몰을 시작하거나 자신만의 쇼핑몰을 개발할 때 바탕으로 쓰기 좋습니다.
+',
   8 => '
+문항을 등록하고 온라인으로 응답을 받는 설문조사 프로그램입니다.
+
+· 분류별 문항 구성과 문항별 안내 설명
+· 단일 선택, 복수 선택, 직접 입력 답변
+· 답변에 따라 이어지는 하위 질문
+· 사진을 넣은 답변 항목
+· 회원별 응답 저장과 수정
+· 관리자 화면에서 문항, 답변, 회원, 응답 내역 관리
+
+고객 만족도 조사, 생활 습관 조사, 연구용 설문처럼 회원을 대상으로 체계적인 설문을 진행할 때 바탕으로 쓰기 좋습니다.
+',
+  9 => '
 헬스장, 피트니스 센터에서 회원, 수강, 대여 등을 한 곳에서 관리하는 프로그램입니다.
 
 · 회원 등록과 상담 기록, 방문 경로, 체중 기록
@@ -150,7 +176,7 @@ program_contents = {
 
 회원용 화면에서는 회원이 직접 이용권을 주문하고 자신의 이용 내역을 확인할 수 있습니다.
 ',
-  9 => '
+  10 => '
 4차 이하 방정식을 입력하면 모든 실수해를 찾아 그래프에 표시하고, 대표적인 수치해석 방법들이 해를 찾아가는 과정을 단계별로 보여주는 계산기입니다. 현재 na.jedaeroweb.co.kr 에서 무료로 서비스 중입니다.
 
 · x^4, 소수, 분수 등을 그대로 쓰는 방정식 입력과 계수로 입력
@@ -163,7 +189,7 @@ program_contents = {
 
 수치해석을 공부하는 학생이 방법별 차이와 수렴 과정을 눈으로 확인하거나, 방정식의 해를 빠르게 구할 때 쓰기 좋습니다.
 ',
-  10 => '
+  11 => '
 컨베이어 벨트 위로 쏟아지는 택배를 제한 시간 안에 알맞은 RT(롤테이너)로 분류하는 무료 웹게임입니다. 물류센터 아르바이트와 택배 분류 작업의 긴장감을 그대로 체험해 볼 수 있습니다. 현재 sorter.jedaeroweb.co.kr 에서 서비스 중입니다.
 
 플레이 방법
@@ -190,8 +216,9 @@ ProgramCategoriesProgram.create!(:id=>5,:program_category_id=>1,:program_id=>5)
 ProgramCategoriesProgram.create!(:id=>6,:program_category_id=>1,:program_id=>6)
 ProgramCategoriesProgram.create!(:id=>7,:program_category_id=>1,:program_id=>7)
 ProgramCategoriesProgram.create!(:id=>8,:program_category_id=>1,:program_id=>8)
-ProgramCategoriesProgram.create!(:id=>9,:program_category_id=>9,:program_id=>9)
-ProgramCategoriesProgram.create!(:id=>10,:program_category_id=>10,:program_id=>10)
+ProgramCategoriesProgram.create!(:id=>9,:program_category_id=>1,:program_id=>9)
+ProgramCategoriesProgram.create!(:id=>10,:program_category_id=>9,:program_id=>10)
+ProgramCategoriesProgram.create!(:id=>11,:program_category_id=>10,:program_id=>11)
 
 ProgramLinkCategory.create!(:id=>1, :title=>'service')
 ProgramLinkCategory.create!(:id=>2, :title=>'repository')
@@ -221,17 +248,25 @@ ProgramLink.create!(:program_link_category_id=>1, :program_id=>6, :title=>'체�
 ProgramLink.create!(:program_link_category_id=>2, :program_id=>6, :title=>'github ',:link=>'https://github.com/jedaeroweb/cafe')
 ProgramLink.create!(:program_link_category_id=>3, :program_id=>6, :title=>'다운로드',:link=>'https://github.com/jedaeroweb/cafe/archive/refs/heads/master.zip')
 
-ProgramLink.create!(:program_link_category_id=>1, :program_id=>8, :title=>'체험(데모)',:link=>'https://fitness.jedaeroweb.co.kr')
-ProgramLink.create!(:program_link_category_id=>2, :program_id=>8, :title=>'github ',:link=>'https://github.com/jedaeroweb/fitness')
-ProgramLink.create!(:program_link_category_id=>3, :program_id=>8, :title=>'다운로드',:link=>'https://github.com/jedaeroweb/fitness/archive/refs/heads/master.zip')
+ProgramLink.create!(:program_link_category_id=>1, :program_id=>7, :title=>'체험(현재 서비스 중)',:link=>'https://shopping.jedaeroweb.co.kr')
+ProgramLink.create!(:program_link_category_id=>2, :program_id=>7, :title=>'github ',:link=>'https://github.com/jedaeroweb/shopping')
+ProgramLink.create!(:program_link_category_id=>3, :program_id=>7, :title=>'다운로드',:link=>'https://github.com/jedaeroweb/shopping/archive/refs/heads/main.zip')
 
-ProgramLink.create!(:program_link_category_id=>1, :program_id=>9, :title=>'체험(현재 서비스 중)',:link=>'https://na.jedaeroweb.co.kr')
-ProgramLink.create!(:program_link_category_id=>2, :program_id=>9, :title=>'github ',:link=>'https://github.com/jedaeroweb/numerical_analysis_web')
-ProgramLink.create!(:program_link_category_id=>3, :program_id=>9, :title=>'다운로드',:link=>'https://github.com/jedaeroweb/numerical_analysis_web/archive/refs/heads/main.zip')
+ProgramLink.create!(:program_link_category_id=>1, :program_id=>8, :title=>'체험(데모)',:link=>'https://survey.jedaeroweb.co.kr')
+ProgramLink.create!(:program_link_category_id=>2, :program_id=>8, :title=>'github ',:link=>'https://github.com/jedaeroweb/survey')
+ProgramLink.create!(:program_link_category_id=>3, :program_id=>8, :title=>'다운로드',:link=>'https://github.com/jedaeroweb/survey/archive/refs/heads/master.zip')
 
-ProgramLink.create!(:program_link_category_id=>1, :program_id=>10, :title=>'체험(현재 서비스 중)',:link=>'https://sorter.jedaeroweb.co.kr')
-ProgramLink.create!(:program_link_category_id=>2, :program_id=>10, :title=>'github ',:link=>'https://github.com/jedaeroweb/parcel_sorter_web')
-ProgramLink.create!(:program_link_category_id=>3, :program_id=>10, :title=>'다운로드',:link=>'https://github.com/jedaeroweb/parcel_sorter_web/archive/refs/heads/main.zip')
+ProgramLink.create!(:program_link_category_id=>1, :program_id=>9, :title=>'체험(데모)',:link=>'https://fitness.jedaeroweb.co.kr')
+ProgramLink.create!(:program_link_category_id=>2, :program_id=>9, :title=>'github ',:link=>'https://github.com/jedaeroweb/fitness')
+ProgramLink.create!(:program_link_category_id=>3, :program_id=>9, :title=>'다운로드',:link=>'https://github.com/jedaeroweb/fitness/archive/refs/heads/master.zip')
+
+ProgramLink.create!(:program_link_category_id=>1, :program_id=>10, :title=>'체험(현재 서비스 중)',:link=>'https://na.jedaeroweb.co.kr')
+ProgramLink.create!(:program_link_category_id=>2, :program_id=>10, :title=>'github ',:link=>'https://github.com/jedaeroweb/numerical_analysis_web')
+ProgramLink.create!(:program_link_category_id=>3, :program_id=>10, :title=>'다운로드',:link=>'https://github.com/jedaeroweb/numerical_analysis_web/archive/refs/heads/main.zip')
+
+ProgramLink.create!(:program_link_category_id=>1, :program_id=>11, :title=>'체험(현재 서비스 중)',:link=>'https://sorter.jedaeroweb.co.kr')
+ProgramLink.create!(:program_link_category_id=>2, :program_id=>11, :title=>'github ',:link=>'https://github.com/jedaeroweb/parcel_sorter_web')
+ProgramLink.create!(:program_link_category_id=>3, :program_id=>11, :title=>'다운로드',:link=>'https://github.com/jedaeroweb/parcel_sorter_web/archive/refs/heads/main.zip')
 
 
 

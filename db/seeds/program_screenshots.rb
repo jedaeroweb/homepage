@@ -14,9 +14,11 @@ screenshots = {
   4 => %w[pamphlet3 pamphlet4 pamphlet5],
   5 => %w[signature_movement3 signature_movement4],
   6 => %w[cafe5 cafe6 cafe7],
-  8 => %w[fitness2 fitness3],
-  9 => %w[numerical_analysis2 numerical_analysis3],
-  10 => %w[parcel_sorter2 parcel_sorter3]
+  7 => %w[shopping2 shopping3],
+  8 => %w[survey2 survey3],
+  9 => %w[fitness2 fitness3],
+  10 => %w[numerical_analysis2 numerical_analysis3],
+  11 => %w[parcel_sorter2 parcel_sorter3]
 }
 
 added = 0
