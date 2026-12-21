@@ -1,7 +1,7 @@
 <div class="manual-faq">
   <% %w[css database seed port redis form].each do |key| %>
     <details>
-      <summary><%= t("manual.trouble.#{key}") %></summary>
+      <summary><span><%= t("manual.trouble.#{key}") %></span><span class="order-programs-caret" aria-hidden="true"></span></summary>
       <p><%= t("manual.trouble.#{key}_html") %></p>
     </details>
   <% end %>

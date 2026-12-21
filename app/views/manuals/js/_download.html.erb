@@ -11,4 +11,5 @@
     <%= lucide_icon(:download) %> <%= t('manual_js.sorter') %>
   <% end %>
 </div>
+<%= render 'manuals/fork', repos: { 'numerical_analysis_web' => t('manual_js.calculator'), 'parcel_sorter_web' => t('manual_js.sorter') } %>
 <div class="manual-note"><%= lucide_icon(:info, size: 20) %><p><%= t('manual_js.download.license_html') %></p></div>

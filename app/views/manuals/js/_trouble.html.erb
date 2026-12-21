@@ -1,7 +1,7 @@
 <div class="manual-faq">
   <% %w[node port ranking notfound gateway].each do |key| %>
     <details>
-      <summary><%= t("manual_js.trouble.#{key}") %></summary>
+      <summary><span><%= t("manual_js.trouble.#{key}") %></span><span class="order-programs-caret" aria-hidden="true"></span></summary>
       <p><%= t("manual_js.trouble.#{key}_html") %></p>
     </details>
   <% end %>

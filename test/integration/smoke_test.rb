@@ -18,6 +18,21 @@ class SmokeTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "사용법에 fork로 받는 방법이 모든 언어로 나온다" do
+    ["", "/en", "/ja", "/ch", "/es"].each do |prefix|
+      { "/manual" => %w[homepage], "/manual/react" => %w[numerical_analysis_web parcel_sorter_web] }.each do |path, repos|
+        reset!
+        get prefix + path
+        assert_response :success, prefix + path
+        repos.each { |repo| assert_select "#download a[href=?]", "https://github.com/jedaeroweb/#{repo}/fork" }
+        assert_select "#download details.manual-fold:not([open]) summary", 1
+        assert_select "#download code", { text: /YOUR_ID/, minimum: repos.size }
+        assert_select "#deploy code", { text: %r{git merge upstream/main}, count: 1 }
+        assert_select ".translation_missing", 0
+      end
+    end
+  end
+
   test "색인되는 페이지는 h1 하나, 고유한 제목, 공유 이미지를 가진다" do
     faq_category = FaqCategory.create!(title: "설치", enable: true)
     faq = Faq.create!(faq_category: faq_category, title: "설치는 어떻게 하나요?", enable: true)
@@ -167,7 +182,9 @@ class SmokeTest < ActionDispatch::IntegrationTest
     get link
     assert_select "#order_program_#{program.id}[checked]"
     get "/orders/new?product=#{@product.id}"
-    assert_select "details.order-programs[open]", 1
+    assert_select "details#order_programs_box[open]", 1
+    assert_select "details#order_content_box[open] .order-programs-optional", 1
+    assert_select "#order_content_box textarea[name=?]", "order[order_content_attributes][content]"
   end
 
   test "자동 등록 방지 스크립트는 CSP nonce 를 가진다" do

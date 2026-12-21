@@ -1,7 +1,7 @@
 <ol class="manual-steps">
   <li><h3><%= t('manual.deploy.dns') %></h3><p><%= t('manual.deploy.dns_html') %></p><%= manual_code :dns, label: 'DNS' %></li>
   <li><h3><%= t('manual.deploy.packages') %></h3><p><%= t('manual.deploy.packages_html') %></p><%= manual_code :deploy_packages %></li>
-  <li><h3><%= t('manual.deploy.code') %></h3><%= manual_code :deploy_code %></li>
+  <li><h3><%= t('manual.deploy.code') %></h3><p><%= t('manual.download.fork_server_html') %></p><%= manual_code :deploy_code %></li>
   <li><h3><%= t('manual.deploy.env') %></h3><p><%= t('manual.deploy.env_html') %></p><%= manual_code :deploy_env %></li>
   <li>
     <h3><%= t('manual.deploy.db') %></h3>
@@ -35,7 +35,11 @@
     </div>
   </li>
   <li><h3><%= t('manual.deploy.https') %></h3><p><%= t('manual.deploy.https_html') %></p><%= manual_code :deploy_https %></li>
-  <li><h3><%= t('manual.deploy.update') %></h3><p><%= t('manual.deploy.update_html') %></p><%= manual_code :deploy_update %>
+  <li><h3><%= t('manual.deploy.update') %></h3><p><%= t('manual.deploy.update_html') %></p>
+    <p><%= t('manual.download.fork_update_html') %></p>
+    <%= manual_code :fork_update %>
+    <p><%= t('manual.download.fork_update_server_html') %></p>
+    <%= manual_code :deploy_update %>
     <p><%= t('manual.deploy.restart_html') %></p>
     <%= manual_code :deploy_restart_puma, label: 'Proxy (Nginx + Puma)' %>
     <%= manual_code :deploy_restart_passenger, label: 'Passenger (Nginx)' %>

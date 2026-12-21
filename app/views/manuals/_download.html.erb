@@ -5,3 +5,4 @@
 <%= link_to 'https://github.com/jedaeroweb/homepage/archive/refs/heads/main.zip', class: 'btn btn-outline-primary' do %>
   <%= lucide_icon(:download) %> <%= t('manual.download.zip_button') %>
 <% end %>
+<%= render 'manuals/fork', repos: { 'homepage' => nil } %>

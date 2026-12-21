@@ -9,6 +9,7 @@
       <div class="tab-pane active" id="deploy-react" role="tabpanel" aria-labelledby="deploy-react-tab">
         <p><%= t('manual_js.deploy.react_html') %></p>
         <h4><%= t('manual_js.deploy.code') %></h4>
+        <p><%= t('manual.download.fork_server_html') %></p>
         <%= manual_code :js_deploy_react_code %>
         <h4><%= t('manual_js.deploy.build') %></h4>
         <p><%= t('manual_js.deploy.react_build_html') %></p>
@@ -20,6 +21,7 @@
       <div class="tab-pane" id="deploy-next" role="tabpanel" aria-labelledby="deploy-next-tab">
         <p><%= t('manual_js.deploy.next_html') %></p>
         <h4><%= t('manual_js.deploy.code') %></h4>
+        <p><%= t('manual.download.fork_server_html') %></p>
         <%= manual_code :js_deploy_next_code %>
         <h4><%= t('manual_js.deploy.build') %></h4>
         <p><%= t('manual_js.deploy.next_build_html') %></p>
@@ -38,6 +40,9 @@
   <li>
     <h3><%= t('manual.deploy.update') %></h3>
     <p><%= t('manual_js.deploy.update_html') %></p>
+    <p><%= t('manual.download.fork_update_html') %></p>
+    <%= manual_code :fork_update %>
+    <p><%= t('manual.download.fork_update_server_html') %></p>
     <%= manual_code :js_update_react, label: t('manual_js.calculator') %>
     <%= manual_code :js_update_next, label: t('manual_js.sorter') %>
   </li>

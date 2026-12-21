@@ -631,7 +631,7 @@ es:
         updated_at : 'Actualizado'
         created_at : 'Creado'
       order_content :
-        content : 'Notas adicionales (opcional)'
+        content : 'Notas adicionales'
       user :
         name : 'Nombre'
         phone : 'Teléfono'

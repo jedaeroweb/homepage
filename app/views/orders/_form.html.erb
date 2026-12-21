@@ -58,7 +58,7 @@
   <% if programs.any? %>
   <%# 비필수: 기본은 펼친 상태(모바일은 접힌 상태), 제목을 누르면 접고 펼 수 있다 %>
   <% selected_count = (order.program_ids & programs.map(&:id)).size %>
-  <details class="order-programs" open>
+  <details class="order-programs" id="order_programs_box" open>
     <summary class="order-programs-summary">
       <span class="order-programs-title"><%= t(:order_programs) %></span>
       <span class="badge rounded-pill order-programs-optional"><%= t(:optional) %></span>
@@ -91,18 +91,25 @@
   <% if selected_count.zero? %>
     <%# 화면이 그려지기 전에 접어 깜빡임을 막는다. 미리 선택된 프로그램이 있으면 모바일에서도 펼쳐 둔다 %>
     <script nonce="<%= content_security_policy_nonce %>">
-      if (window.matchMedia('(max-width: 767.98px)').matches) document.querySelector('details.order-programs').open = false;
+      if (window.matchMedia('(max-width: 767.98px)').matches) document.getElementById('order_programs_box').open = false;
     </script>
   <% end %>
   <% end %>
 
   <%= f.fields_for :order_content do |c| %>
-  <section class="order-section card">
-    <div class="card-header order-section-header"><h2><%= c.label :content %></h2></div>
-    <div class="card-body">
-      <%= c.text_area :content, class: 'form-control', rows: 7, placeholder: t('order_flow.content_placeholder') %>
+  <%# 비필수: 관련 프로그램과 같은 모양이고, 모바일에서도 처음부터 펼쳐 둔다 %>
+  <details class="order-programs" id="order_content_box" open>
+    <summary class="order-programs-summary">
+      <span class="order-programs-title" id="order_content_title"><%= OrderContent.human_attribute_name(:content) %></span>
+      <span class="badge rounded-pill order-programs-optional"><%= t(:optional) %></span>
+      <span class="order-programs-caret" aria-hidden="true"></span>
+    </summary>
+    <div class="card">
+      <div class="card-body">
+        <%= c.text_area :content, class: 'form-control', rows: 7, placeholder: t('order_flow.content_placeholder'), 'aria-labelledby': 'order_content_title' %>
+      </div>
     </div>
-  </section>
+  </details>
   <% end %>
   </div>
 
@@ -116,7 +123,7 @@
 <script nonce="<%= content_security_policy_nonce %>">
   // 관련 프로그램 선택 개수를 접힌 제목 옆에 표시
   (function () {
-    const box = document.querySelector('details.order-programs');
+    const box = document.getElementById('order_programs_box');
     if (!box) return;
     const label = box.querySelector('[data-order-programs-count]');
     const texts = <%= raw({ one: t(:order_programs_selected, count: 1), other: t(:order_programs_selected, count: 99) }.to_json) %>;

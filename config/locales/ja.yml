@@ -610,7 +610,7 @@ ja:
         updated_at : '更新日時'
         created_at : '作成日時'
       order_content :
-        content : '追加内容(任意)'
+        content : '追加内容'
       user :
         name : '名前'
         phone : '電話番号'

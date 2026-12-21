@@ -719,7 +719,7 @@ zh-CN:
         updated_at : '修改日期'
         created_at : '注册日期'
       order_content :
-        content : '补充内容（选填）'
+        content : '补充内容'
       user :
         name : '用户名'
         phone : '电话号码'

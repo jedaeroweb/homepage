@@ -1,0 +1,37 @@
+<%# 내 GitHub로 fork해서 받기. 처음에는 닫혀 있다. 모양은 서비스신청의 관련 프로그램(order-programs)과 같다. repos: { 저장소 이름 => 표시 이름(하나뿐이면 nil) } %>
+<details class="order-programs manual-fold">
+<summary class="order-programs-summary">
+  <h3 class="order-programs-title"><%= t('manual.download.fork') %></h3>
+  <span class="order-programs-caret" aria-hidden="true"></span>
+</summary>
+<div class="card">
+<div class="card-body">
+<p><%= t('manual.download.fork_html') %></p>
+<ol class="manual-steps">
+  <li>
+    <h3><%= t('manual.download.fork_copy') %></h3>
+    <p><%= t('manual.download.fork_copy_html') %></p>
+    <% repos.each do |repo, name| %>
+      <%= link_to "https://github.com/jedaeroweb/#{repo}/fork", class: 'btn btn-outline-primary mb-2', target: '_blank', rel: 'noopener' do %>
+        <%= lucide_icon(:github) %> <%= [t('manual.download.fork_button'), name].compact.join(' - ') %>
+      <% end %>
+    <% end %>
+  </li>
+  <li>
+    <h3><%= t('manual.download.fork_clone') %></h3>
+    <p><%= t('manual.download.fork_clone_html') %></p>
+    <% repos.each do |repo, name| %>
+      <%= manual_fork_code repo, label: name || t('manual.terminal') %>
+    <% end %>
+  </li>
+  <li>
+    <h3><%= t('manual.download.fork_save') %></h3>
+    <p><%= t('manual.download.fork_save_html') %></p>
+    <%= manual_code :fork_first, label: t('manual.download.fork_first') %>
+    <%= manual_code :fork_save, label: t('manual.download.fork_every') %>
+    <div class="manual-note is-warning"><%= lucide_icon(:info, size: 20) %><p><%= t('manual.download.fork_secret_html') %></p></div>
+  </li>
+</ol>
+</div>
+</div>
+</details>

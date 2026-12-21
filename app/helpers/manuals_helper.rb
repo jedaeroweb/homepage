@@ -23,6 +23,21 @@ module ManualsHelper
       git clone https://github.com/jedaeroweb/homepage.git
       cd homepage
     CODE
+    fork_first: <<~'CODE',
+      git config --global user.name "YOUR_NAME"
+      git config --global user.email "YOUR_EMAIL"
+      gh auth login
+    CODE
+    fork_save: <<~'CODE',
+      git add .
+      git commit -m "Customize my site"
+      git push
+    CODE
+    fork_update: <<~'CODE',
+      git fetch upstream
+      git merge upstream/main
+      git push
+    CODE
     packages_ubuntu: <<~'CODE',
       sudo apt update
       sudo apt install -y git curl build-essential pkg-config \
@@ -431,5 +446,15 @@ module ManualsHelper
   # 복사 버튼이 달린 코드 상자. label: 파일 경로나 "터미널" 같은 제목
   def manual_code(key, label: t('manual.terminal'))
     render 'manuals/code', code: MANUAL_CODES.fetch(key).chomp, label: label
+  end
+
+  # fork한 저장소를 받고 원본을 upstream으로 등록하는 명령
+  def manual_fork_code(repo, label: t('manual.terminal'))
+    code = <<~CODE.chomp
+      git clone https://github.com/YOUR_ID/#{repo}.git
+      cd #{repo}
+      git remote add upstream https://github.com/jedaeroweb/#{repo}.git
+    CODE
+    render 'manuals/code', code: code, label: label
   end
 end
