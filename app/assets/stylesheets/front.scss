@@ -270,16 +270,20 @@ $footer-height: 120px;
 .intro-body {max-width:40em;line-height:1.8}
 
 .service-list {list-style:none;margin:0;padding:0;counter-reset:svc}
-.service-list li {counter-increment:svc;padding:2rem 0;border-top:1px solid var(--bs-border-color)}
+.service-list li {counter-increment:svc;padding:2rem 1rem;border-top:1px solid var(--bs-border-color)}
 .service-list li:first-child {border-top:2px solid var(--bs-emphasis-color)}
-.service-list h3 {font-size:1.25rem;font-weight:bold;margin-bottom:.75rem}
-.service-list h3::before {content:counter(svc, decimal-leading-zero);display:inline-block;width:2.5rem;font-weight:normal;color:var(--bs-secondary-color);font-variant-numeric:tabular-nums}
+// 홀수 줄에만 배경색을 넣는 줄무늬 (table-striped 와 같은 방식)
+.service-list li:nth-child(odd) {background-color:var(--bs-secondary-bg)}
+@media (min-width: 768px) {.service-list li {padding-inline:1.5rem}}
+.service-list h3 {font-size:1.25rem;font-weight:bold;margin-bottom:.75rem;padding-left:2.5rem;word-break:keep-all}
+.service-list h3::before {content:counter(svc, decimal-leading-zero);display:inline-block;width:2.5rem;margin-left:-2.5rem;font-weight:normal;color:var(--bs-secondary-color);font-variant-numeric:tabular-nums}
 .service-body {line-height:1.8}
 .service-body p:last-child {margin-bottom:0}
 .service-lead {margin:.5rem 0 2rem}
 .intro-section {margin:2.5rem 0}
 .intro-section h2 {margin-bottom:.75rem;font-size:1.4rem;font-weight:700;word-break:keep-all}
-.intro-points {display:grid;gap:1.5rem 2.5rem;margin-top:1.25rem}
+.intro-points {display:grid;gap:1rem;margin-top:1.25rem}
+.intro-points > div {padding:1.5rem;background-color:var(--bs-secondary-bg);border:1px solid var(--bs-border-color);border-radius:1rem}
 .intro-points h3 {margin-bottom:.35rem;font-size:1.1rem;font-weight:600;word-break:keep-all}
 .intro-points p {margin:0;line-height:1.7;color:var(--bs-secondary-color)}
 @media (min-width: 768px) {.intro-points {grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -338,10 +342,16 @@ $footer-height: 120px;
 .order-note {display:inline-flex;align-items:center;gap:.4rem;margin:0;font-size:.95rem;color:var(--bs-secondary-color)}
 .order-note svg {flex:none;color:var(--bs-success)}
 .order-actions .order-note {margin-top:.75rem}
-.service-group {margin-bottom:2.5rem}
-.service-group h2 {margin-bottom:.35rem;font-size:1.4rem;font-weight:700}
-.service-group h2 a {color:var(--bs-emphasis-color);text-decoration:none}
-.service-group h2 a:hover {color:var(--bs-link-color)}
+// 분류별 묶음: 제목을 누르면 열고 닫힌다
+.service-group {border-bottom:1px solid var(--bs-border-color)}
+.service-group[open] {padding-bottom:2rem}
+.service-group + .order-help {margin-top:2.5rem}
+.service-group > summary {display:flex;align-items:center;gap:1rem;padding:1.1rem .5rem 1.1rem 0;list-style:none;cursor:pointer}
+.service-group > summary::-webkit-details-marker {display:none}
+.service-group > summary h2 {flex:1;min-width:0;margin:0;font-size:1.4rem;font-weight:700;color:var(--bs-emphasis-color)}
+.service-group > summary:hover h2 {color:var(--bs-link-color)}
+.service-group > summary .order-programs-caret {flex:none}
+.service-group[open] > summary .order-programs-caret {transform:rotate(-135deg)}
 .service-group-text {color:var(--bs-secondary-color)}
 .service-group-text p {margin-bottom:1rem}
 .service-grid {display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr))}
@@ -355,8 +365,7 @@ $footer-height: 120px;
 .service-card-more {color:var(--bs-link-color)}
 .service-card .btn-order {position:relative;z-index:2;display:inline-flex;align-items:center;gap:.35rem}
 .service-detail {display:grid;gap:1.5rem;line-height:1.8}
-.order-card, .service-detail ~ .order-process {padding:1.75rem;background-color:var(--bs-secondary-bg);border:1px solid var(--bs-border-color);border-radius:1rem}
-.service-detail ~ .order-process .order-step-number {background-color:var(--bs-body-bg)}
+.order-card {padding:1.75rem;background-color:var(--bs-secondary-bg);border:1px solid var(--bs-border-color);border-radius:1rem}
 .service-detail-body > :last-child {margin-bottom:0}
 .service-detail-lead {margin:0 0 1.25rem;padding-bottom:1.25rem;border-bottom:1px solid var(--bs-border-color);font-size:1.25rem;font-weight:600;line-height:1.5;color:var(--bs-emphasis-color)}
 .service-detail-list {display:grid;gap:.6rem;margin:0 0 1.25rem;padding:0;list-style:none}
@@ -366,11 +375,14 @@ $footer-height: 120px;
 @media (min-width: 992px) {.service-detail {grid-template-columns:minmax(0,1fr) 20rem}}
 .order-process {margin:3rem 0 2rem}
 .order-process h2, .order-help h2 {font-size:1.4rem;font-weight:700}
-.order-steps {display:grid;gap:1.25rem;margin:1.25rem 0 0;padding:0;list-style:none}
+.order-steps {display:grid;gap:1rem;margin:1.25rem 0 0;padding:0;list-style:none}
 .order-steps li {display:flex;gap:.85rem}
 .order-steps p {margin:.25rem 0 0;color:var(--bs-secondary-color);line-height:1.6}
 .order-step-number {display:inline-flex;flex:none;align-items:center;justify-content:center;width:2rem;height:2rem;border:1px solid var(--bs-border-color);border-radius:50%;font-weight:700;background-color:var(--bs-secondary-bg)}
-@media (min-width: 768px) {.order-steps:not(.is-compact) {grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem}}
+@media (min-width: 768px) {.order-steps:not(.is-compact) {grid-template-columns:repeat(3,minmax(0,1fr))}}
+// 설명까지 나오는 단계는 하나씩 카드로 보여준다
+.order-steps:not(.is-compact) li {padding:1.5rem;background-color:var(--bs-secondary-bg);border:1px solid var(--bs-border-color);border-radius:1rem}
+.order-steps:not(.is-compact) .order-step-number {background-color:var(--bs-body-bg)}
 .order-steps.is-compact {display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin:0 0 1.25rem}
 .order-steps.is-compact li {align-items:center;gap:.5rem;color:var(--bs-secondary-color)}
 .order-steps.is-compact strong {font-weight:500}

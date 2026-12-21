@@ -14,20 +14,22 @@
       <div class="service-grid"><%= render partial: 'orders/service_card', collection: @products, as: :product %></div>
       <p class="mt-4"><%= link_to t('order_flow.all_services'), orders_path %></p>
     <% else %>
-      <% @product_categories.each do |category| %>
-        <section class="service-group">
-          <h2><%= link_to category.title, orders_path(product_category: category) %></h2>
+      <%# 다 펼치면 복잡해서 첫 분류만 열어 둔다. name 이 같아서 하나를 열면 나머지는 닫힌다 %>
+      <% @product_categories.each_with_index do |category, index| %>
+        <details class="service-group" name="service-group"<%= ' open' if index.zero? %>>
+          <summary><h2><%= category.title %></h2><span class="order-programs-caret" aria-hidden="true"></span></summary>
           <div class="service-group-text"><%= simple_format(category.product_category_content.content) %></div>
           <div class="service-grid"><%= render partial: 'orders/service_card', collection: category.products.select(&:enable).sort_by(&:id), as: :product %></div>
-        </section>
+        </details>
       <% end %>
     <% end %>
   <% end %>
-
+  <% if @product %>
   <section class="order-process">
     <h2><%= t('order_flow.steps_title') %></h2>
     <%= render 'orders/steps' %>
   </section>
+  <% end %>
   <%= render 'orders/help' %>
 </div>
 <% if @product_categories.present? %>
