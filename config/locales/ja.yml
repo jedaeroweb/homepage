@@ -406,12 +406,11 @@ ja:
       carrierwave_processing_error: の処理に失敗しました
       carrierwave_integrity_error: は許可されていないファイル形式です
       carrierwave_download_error: をダウンロードできませんでした
-      extension_whitelist_error: "%{extension} ファイルはアップロードできません。許可されている形式: %{allowed_types}"
-      extension_blacklist_error: "%{extension} ファイルはアップロードできません。禁止されている形式: %{prohibited_types}"
-      content_type_whitelist_error: "%{content_type} ファイルはアップロードできません"
-      content_type_blacklist_error: "%{content_type} ファイルはアップロードできません"
-      rmagick_processing_error: "rmagick での処理に失敗しました。画像ではない可能性があります。"
-      mini_magick_processing_error: "MiniMagick での処理に失敗しました。画像ではない可能性があります。エラー: %{e}"
+      extension_allowlist_error: "%{extension} ファイルはアップロードできません。許可されている形式: %{allowed_types}"
+      extension_denylist_error: "%{extension} ファイルはアップロードできません。禁止されている形式: %{prohibited_types}"
+      content_type_allowlist_error: "%{content_type} ファイルはアップロードできません"
+      content_type_denylist_error: "%{content_type} ファイルはアップロードできません"
+      processing_error: "画像を処理できませんでした。画像ファイルかどうか確認してください。"
       min_size_error: "ファイルサイズは%{min_size}より大きくしてください"
       max_size_error: "アップロードするファイルは%{max_size}より小さくしてください。"
     template:

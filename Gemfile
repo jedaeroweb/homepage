@@ -45,7 +45,7 @@ gem "bootsnap", require: false
 gem 'devise'
 gem 'cancancan'
 gem 'kaminari'
-gem 'carrierwave', '~> 2.0'
+gem 'carrierwave', '~> 3.1'
 gem 'rmagick'
 gem 'sitemap_generator'
 gem 'meta-tags'
@@ -70,7 +70,9 @@ gem 'omniauth-github'
 #gem 'omniauth-kakao', path: "lib/omniauth-kakao"
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-gem "image_processing", "~> 1.2"
+gem "image_processing", "~> 2.0", ">= 2.0.3"
+# image_processing 2.x는 ruby-vips를 함께 설치하지 않는다 (Active Storage 기본 변환기)
+gem "ruby-vips", "~> 2.3", require: false
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
