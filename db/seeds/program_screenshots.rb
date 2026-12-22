@@ -16,9 +16,10 @@ screenshots = {
   6 => %w[cafe5 cafe6 cafe7],
   7 => %w[shopping2 shopping3],
   8 => %w[survey2 survey3],
-  9 => %w[fitness2 fitness3],
-  10 => %w[numerical_analysis2 numerical_analysis3],
-  11 => %w[parcel_sorter2 parcel_sorter3]
+  9 => %w[reward2 reward3], # ad_manage. 광고 차단기에 걸리지 않게 파일 이름에 ad 를 쓰지 않는다
+  10 => %w[fitness2 fitness3],
+  11 => %w[numerical_analysis2 numerical_analysis3],
+  12 => %w[parcel_sorter2 parcel_sorter3]
 }
 
 added = 0
