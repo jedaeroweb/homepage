@@ -717,7 +717,7 @@ Un programa de encuestas para registrar preguntas y recoger respuestas online.
 
 Es una buena base para realizar encuestas estructuradas entre miembros, como encuestas de satisfacción, de hábitos de vida o de investigación.
 '],
-    9 => ['Gestión de anuncios y recompensas', 'Un programa de publicidad con recompensas: registra anuncios con calendario y público objetivo, y los miembros ganan puntos por verlos. Los puntos se usan en la ruleta, en la tienda de puntos o se canjean por dinero, y todo se gestiona en el panel de administración.', '
+    9 => ['Gestión de anuncios y recompensas', 'Programa de publicidad con recompensas: registra anuncios con calendario y público objetivo, y los miembros ganan puntos por verlos. Los puntos se usan en la ruleta o la tienda, o se canjean por dinero, y todo se gestiona en el panel de administración.', '
 Un programa de gestión de anuncios y publicidad con recompensas para registrar y gestionar los anuncios de los anunciantes y devolver puntos a los miembros por verlos.
 
 Los miembros acumulan puntos viendo anuncios y pueden girar la ruleta, canjearlos por productos en la tienda de puntos o solicitar su cambio por dinero. Cada anuncio paga su recompensa una sola vez por miembro y el resultado de la ruleta se decide en el servidor.
