@@ -1,8 +1,6 @@
 require "test_helper"
 
 class CustomerAccessTest < ActionDispatch::IntegrationTest
-  include Devise::Test::IntegrationHelpers
-
   setup do
     I18n.locale = I18n.default_locale
     category = ProductCategory.create!(title: "분류", enable: true)

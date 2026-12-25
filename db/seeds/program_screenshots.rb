@@ -5,7 +5,7 @@
 #     bin/rails db:seed:screenshots
 #   같은 이름의 스크린샷이 이미 있으면 건너뛰므로 여러 번 실행해도 된다.
 #
-# 파일은 다크 테마용 이름.jpg 와 라이트 테마용 이름_light.jpg 한 쌍이다.
+# 파일은 다크 테마용 이름.webp 와 라이트 테마용 이름_light.webp 한 쌍이다.
 
 screenshots = {
   1 => %w[company4 company5 company6],
@@ -25,11 +25,11 @@ screenshots = {
 added = 0
 screenshots.each do |program_id, names|
   program = Program.find_by(id: program_id) or next
-  existing = program.program_pictures.map { |picture| picture.read_attribute(:picture) }
+  existing = program.program_pictures.map { |picture| File.basename(picture.read_attribute(:picture).to_s, '.*') }
 
-  (names.map { |name| "#{name}.jpg" } - existing).each do |file|
-    File.open(Rails.root.join('public', 'images', file)) do |dark|
-      File.open(Rails.root.join('public', 'images', file.sub('.jpg', '_light.jpg'))) do |light|
+  (names - existing).each do |name|
+    File.open(Rails.root.join('public', 'images', "#{name}.webp")) do |dark|
+      File.open(Rails.root.join('public', 'images', "#{name}_light.webp")) do |light|
         program.program_pictures.create!(picture: dark, light_picture: light)
       end
     end

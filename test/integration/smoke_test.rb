@@ -2,8 +2,6 @@ require "test_helper"
 
 # 주요 화면이 오류 없이 열리고 핵심 흐름이 동작하는지만 확인하는 테스트
 class SmokeTest < ActionDispatch::IntegrationTest
-  include Devise::Test::IntegrationHelpers
-
   setup do
     # 요청이 바꾼 locale이 다음 테스트로 새면 번역 컬럼이 다른 언어로 저장된다
     I18n.locale = I18n.default_locale

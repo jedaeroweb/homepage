@@ -1,19 +1,17 @@
 <div class="row">
   <section class="col-12 col-lg-8 mx-auto">
     <h2><%= t(:service_name) %> <%= t(:login_title) %></h2>
-    <%= form_for(resource, as: :admin, url: new_admin_session_path, html: { class: "form-horizontal", id: "sl_login_form", role: "form" , data: { turbo: false }}) do |f| %>
-      <%= render "admins/shared/error_messages", resource: resource %>
-      <%= hidden_field_tag :admin_login, true %>
+    <%= form_with(scope: :admin, url: admin_session_path, class: "form-horizontal", id: "sl_login_form", data: { turbo: false }) do |f| %>
       <div class="card">
         <div class="card-body p-4">
           <div class="form-group row">
-            <label for="sl_email" class="col-sm-2 col-form-label text-right"><%= t(:email) %></label>
+            <%= f.label :email, t(:email), class: "col-sm-2 col-form-label text-right" %>
             <div class="col-sm-10">
-              <%= f.text_field :email, :autofocus => true, :class => "form-control form-control-lg", :required => "required", :placeholder => t(:login_p_email) %>
+              <%= f.text_field :email, :value => @email, :autofocus => true, :class => "form-control form-control-lg", :required => "required", :placeholder => t(:login_p_email) %>
             </div>
           </div>
           <div class="form-group row mt-3">
-            <label for="sl_password" class="col-sm-2 col-form-label text-right"><%= t(:password) %></label>
+            <%= f.label :password, t(:password), class: "col-sm-2 col-form-label text-right" %>
             <div class="col-sm-10">
               <%= f.password_field :password, :class => "form-control form-control-lg", :required => "required", :placeholder => t(:login_p_password) %>
             </div>
@@ -25,7 +23,7 @@
                 action: "change->login#handleRememberMe"
               }
               %>
-              <%= f.label :remember_me %>
+              <%= f.label :remember_me, t(:remember_me) %>
             </div>
           </div>
         </div>

@@ -40,12 +40,12 @@ Rails.application.routes.draw do
   resources :accounts_product_categories
   resources :users
 
-  devise_for :admins, :controllers => { :sessions => "admins/sessions",:registrations => "admins/registrations" }, :path_names =>  {:sign_up=>'new',:sign_in => 'login', :sign_out => 'logout'}
-  devise_for :users, :controllers => {:omniauth_callbacks=>'users/omniauth_callbacks', :sessions => "users/sessions",:registrations => "users/registrations",:passwords => "users/passwords"}, :path_names =>  {:sign_up=>'new',:sign_in => 'login', :sign_out => 'logout'}
-  devise_scope :user do
-    get '/login', to: 'users/sessions#new', as: :login_redirect
-    delete '/logout', to: 'users/sessions#destroy', as: :logout_redirect
-  end
+  # 관리자 로그인과 내 계정
+  get 'admins/login', to: 'admins/sessions#new', as: :new_admin_session
+  post 'admins/login', to: 'admins/sessions#create', as: :admin_session
+  delete 'admins/logout', to: 'admins/sessions#destroy', as: :destroy_admin_session
+  get 'admins/edit', to: 'admins/accounts#edit', as: :edit_admin_account
+  patch 'admins', to: 'admins/accounts#update', as: :admin_account
 
   # 관리자
   namespace :admin do

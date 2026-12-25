@@ -14,14 +14,14 @@ It is the real source code of [www.jedaeroweb.co.kr](https://www.jedaeroweb.co.k
 
 <a href="https://www.jedaeroweb.co.kr/en">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="public/images/company3.jpg">
-    <img src="public/images/company3_light.jpg" alt="Home page of the Jedaeroweb company website template built with Ruby on Rails" width="800">
+    <source media="(prefers-color-scheme: dark)" srcset="public/images/company3.webp">
+    <img src="public/images/company3_light.webp" alt="Home page of the Jedaeroweb company website template built with Ruby on Rails" width="800">
   </picture>
 </a>
 
 | Portfolio | Service list | Service request |
 |:---:|:---:|:---:|
-| <picture><source media="(prefers-color-scheme: dark)" srcset="public/images/company6.jpg"><img src="public/images/company6_light.jpg" alt="Portfolio page listing programs with screenshots" width="260"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="public/images/company4.jpg"><img src="public/images/company4_light.jpg" alt="Service list page with request buttons" width="260"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="public/images/company5.jpg"><img src="public/images/company5_light.jpg" alt="Service detail page explaining how to send a request" width="260"></picture> |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="public/images/company6.webp"><img src="public/images/company6_light.webp" alt="Portfolio page listing programs with screenshots" width="260"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="public/images/company4.webp"><img src="public/images/company4_light.webp" alt="Service list page with request buttons" width="260"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="public/images/company5.webp"><img src="public/images/company5_light.webp" alt="Service detail page explaining how to send a request" width="260"></picture> |
 
 ## ✨ Features
 
@@ -37,7 +37,7 @@ It is the real source code of [www.jedaeroweb.co.kr](https://www.jedaeroweb.co.k
 
 ## 🚀 Quick Start
 
-You need **Ruby 3.2+** (3.3 recommended), **Node.js with Yarn**, **ImageMagick** and **libvips**. SQLite is the default database, so there is no database server to set up.
+You need **Ruby 3.2+** (3.3 recommended), **Node.js with Yarn** and **libvips** (with WebP support). SQLite is the default database, so there is no database server to set up.
 
 ```bash
 git clone https://github.com/jedaeroweb/homepage.git
@@ -88,7 +88,7 @@ Check the Telegram settings with `bin/rails telegram:test`.
 
 ## 🛠 Tech Stack
 
-Ruby on Rails 8.1 · Hotwire (Turbo, Stimulus) · Bootstrap 5.3 · Sass · Devise · CanCanCan · SQLite by default, with [MySQL, PostgreSQL and SQL Server](https://www.jedaeroweb.co.kr/en/manual) covered in the manual · Redis in production
+Ruby on Rails 8.1 · Hotwire (Turbo, Stimulus) · Bootstrap 5.3 · Sass · Rails built-in authentication · CanCanCan · SQLite by default, with [MySQL, PostgreSQL and SQL Server](https://www.jedaeroweb.co.kr/en/manual) covered in the manual · Redis in production
 
 ## 🧩 More Free Rails Projects
 

@@ -164,6 +164,15 @@ ja:
   login : "ログイン"
   logout : "ログアウト"
   remember_me : "ログイン状態を保持"
+  authentication:
+    invalid: "メールアドレスまたはパスワードが正しくありません。"
+    too_many_attempts: "ログイン試行回数が多すぎます。しばらくしてからもう一度お試しください。"
+    signed_in: "ログインしました。"
+    signed_out: "ログアウトしました。"
+    account_updated: "アカウントを更新しました。"
+    current_password: "現在のパスワード"
+    new_password: "新しいパスワード"
+    new_password_confirmation: "新しいパスワード（確認）"
   new_user: '会員登録'
   delete_user: '退会'
 
@@ -400,6 +409,7 @@ ja:
       odd: は奇数にしてください
       record_invalid: 'バリデーションに失敗しました: %{errors}'
       taken: はすでに存在します
+      password_too_long: "は長すぎます"
       too_long: は%{count}文字以内で入力してください
       too_short: は%{count}文字以上で入力してください
       wrong_length: は%{count}文字で入力してください

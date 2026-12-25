@@ -160,6 +160,15 @@ es:
   login : "Iniciar sesión"
   logout : "Cerrar sesión"
   remember_me : "recordarme"
+  authentication:
+    invalid: "Correo electrónico o contraseña no válidos."
+    too_many_attempts: "Demasiados intentos de inicio de sesión. Inténtalo de nuevo más tarde."
+    signed_in: "Has iniciado sesión correctamente."
+    signed_out: "Has cerrado sesión correctamente."
+    account_updated: "Tu cuenta se ha actualizado correctamente."
+    current_password: "Contraseña actual"
+    new_password: "Nueva contraseña"
+    new_password_confirmation: "Confirmar nueva contraseña"
   new_user: 'Nuevo usuario'
   delete_user: 'Darse de baja'
 
@@ -397,6 +406,7 @@ es:
       odd: debe ser impar
       record_invalid: 'La validación falló: %{errors}'
       taken: ya está en uso
+      password_too_long: "es demasiado larga"
       too_long:
         one: es demasiado largo (1 carácter como máximo)
         other: es demasiado largo (%{count} caracteres como máximo)
@@ -529,7 +539,6 @@ es:
         email : 'Correo electrónico'
         password : 'Contraseña'
         password_confirmation : 'Confirmar contraseña'
-        sign_in_count : 'Número de inicios de sesión'
         enable : 'Activo'
         updated_at: 'Actualizado'
         created_at: 'Creado'

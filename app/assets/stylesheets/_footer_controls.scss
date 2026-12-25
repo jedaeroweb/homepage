@@ -23,9 +23,9 @@
 .footer-lang-menu .dropdown-item:hover {text-decoration:none}
 .footer-lang-menu .dropdown-item.active {background-color:var(--bs-tertiary-bg);color:var(--bs-emphasis-color);font-weight:bold}
 
-// public/images/flag.png: 50x30 국기 3장(한국/미국/중국)이 세로로 붙은 스프라이트
+// public/images/flag.webp: 50x30 국기 3장(한국/미국/중국)이 세로로 붙은 스프라이트
 .flag-icon {display:inline-block;flex:0 0 auto;width:20px;height:12px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.12);
-  background:url('../images/flag.png') no-repeat 0 0;background-size:20px 36px}
+  background:url('../images/flag.webp') no-repeat 0 0;background-size:20px 36px}
 .flag-en {background:url('../images/flag_gb.svg') no-repeat center / cover}  // 영어는 영국 국기 (스프라이트에는 미국 국기뿐)
 .flag-zh-CN {background-position:0 -24px}
 .flag-ja {background:url('../images/flag_jp.svg') no-repeat center / cover}

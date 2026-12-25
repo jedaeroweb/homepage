@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_000002) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_26_000001) do
   create_table "accounts", force: :cascade do |t|
     t.integer "account_category_id", null: false
     t.integer "user_id"
@@ -101,13 +101,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_000002) do
   create_table "admins", force: :cascade do |t|
     t.string "email", limit: 100, null: false
     t.string "name", limit: 100, null: false
-    t.string "encrypted_password", limit: 60, null: false
-    t.datetime "remember_created_at", precision: nil
-    t.integer "sign_in_count", default: 0
-    t.datetime "current_sign_in_at", precision: nil
-    t.datetime "last_sign_in_at", precision: nil
-    t.string "current_sign_in_ip"
-    t.string "last_sign_in_ip"
+    t.string "password_digest", limit: 60, null: false
     t.boolean "enable", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -460,6 +454,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_000002) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "sessions", force: :cascade do |t|
+    t.string "authenticatable_type", null: false
+    t.integer "authenticatable_id", null: false
+    t.string "ip_address"
+    t.string "user_agent"
+    t.boolean "remember", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["authenticatable_type", "authenticatable_id"], name: "index_sessions_on_authenticatable"
+  end
+
   create_table "taggings", force: :cascade do |t|
     t.integer "tag_id"
     t.string "taggable_type"
@@ -508,14 +513,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_000002) do
     t.integer "accounts_count", default: 0, null: false
     t.boolean "display", default: true, null: false
     t.boolean "enable", default: true, null: false
-    t.string "encrypted_password", limit: 60, null: false
+    t.string "password_digest", limit: 60, null: false
     t.string "photo", limit: 150
-    t.datetime "remember_created_at", precision: nil
-    t.integer "sign_in_count", default: 0
-    t.datetime "current_sign_in_at", precision: nil
-    t.datetime "last_sign_in_at", precision: nil
-    t.string "current_sign_in_ip"
-    t.string "last_sign_in_ip"
     t.integer "contacts_count", default: 0, null: false
     t.integer "user_pictures_count", default: 0, null: false
     t.datetime "created_at", null: false

@@ -94,6 +94,6 @@ class Admin::AdminsController < Admin::AdminController
 
   # Only allow a list of trusted parameters through.
   def admin_params
-    params.require(:admin).permit(:email, :password, :salt, :encrypted_password, :name, :phone, :gender, :birthday, :is_fc, :is_trainer, :commission_rate, :registration_date, :enable, roles_admin_attributes: [:role_id], admin_content_attributes: [:content]).merge(branch_id: session[:branch_id])
+    params.require(:admin).permit(:email, :password, :name, :phone, :gender, :birthday, :is_fc, :is_trainer, :commission_rate, :registration_date, :enable, roles_admin_attributes: [:role_id], admin_content_attributes: [:content]).merge(branch_id: session[:branch_id])
   end
 end

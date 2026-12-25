@@ -160,6 +160,15 @@ en:
   login : "Log in"
   logout : "Log out"
   remember_me : "remember me"
+  authentication:
+    invalid: "Invalid email or password."
+    too_many_attempts: "Too many login attempts. Please try again later."
+    signed_in: "Signed in successfully."
+    signed_out: "Signed out successfully."
+    account_updated: "Your account has been updated successfully."
+    current_password: "Current password"
+    new_password: "New password"
+    new_password_confirmation: "Confirm new password"
   new_user: 'New user'
   delete_user: 'Cancel membership'
 
@@ -397,6 +406,7 @@ en:
       odd: must be odd
       record_invalid: ! 'Validation failed: %{errors}'
       taken: has already been taken
+      password_too_long: "is too long"
       too_long:
         one: is too long (maximum is 1 character)
         other: is too long (maximum is %{count} characters)
@@ -529,7 +539,6 @@ en:
         email : 'Email'
         password : 'Password'
         password_confirmation : 'Confirm password'
-        sign_in_count : 'Sign-in count'
         enable : 'Enabled'
         updated_at: 'Updated at'
         created_at: 'Created at'

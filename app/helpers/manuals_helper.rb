@@ -42,12 +42,12 @@ module ManualsHelper
       sudo apt update
       sudo apt install -y git curl build-essential pkg-config \
         libssl-dev libreadline-dev zlib1g-dev libyaml-dev libffi-dev libgmp-dev \
-        libsqlite3-dev libmagickwand-dev libvips nodejs npm
+        libsqlite3-dev libvips nodejs npm
       sudo npm install -g yarn
     CODE
     packages_mac: <<~'CODE',
       xcode-select --install
-      brew install git rbenv ruby-build node yarn imagemagick vips pkg-config
+      brew install git rbenv ruby-build node yarn vips pkg-config
     CODE
     packages_windows: <<~'CODE',
       wsl --install -d Ubuntu

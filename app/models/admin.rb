@@ -1,5 +1,5 @@
 class Admin < ActiveRecord::Base
-  devise :database_authenticatable, :registerable, :trackable, :validatable, :timeoutable, :rememberable
+  include PasswordAuthenticatable
 
   has_one :admin_picture, dependent: :destroy
   has_one :role_admin
@@ -22,19 +22,5 @@ class Admin < ActiveRecord::Base
     else
       return false
     end
-  end
-
-  def timeout_in
-    1.day
-  end
-
-  private
-
-  def email_required?
-    false
-  end
-
-  def timeout_in
-    1.day
   end
 end

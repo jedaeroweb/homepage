@@ -15,12 +15,8 @@ module Company
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 7.1
 
-    # Rails 8.1부터 컨트롤러가 없는 라우트(/login, /accounts 등)가 500이 되므로 이전처럼 404로 응답한다.
+    # Rails 8.1부터 컨트롤러가 없는 라우트(/accounts 등)가 500이 되므로 이전처럼 404로 응답한다.
     config.action_dispatch.rescue_responses["ActionDispatch::MissingController"] = :not_found
-
-    # Rails 8은 개발/테스트에서 라우트를 첫 요청 때 로드하는데, 그 첫 요청이 로그인이면
-    # Devise 설정이 아직 준비되지 않아 인증이 실패한다. 부팅 시 라우트를 미리 로드한다.
-    config.after_initialize { |app| app.routes_reloader.execute_unless_loaded }
 
     # Please, add to the `ignore` list any other `lib` subdirectories that do
     # not contain `.rb` files, or that should not be reloaded or eager loaded.

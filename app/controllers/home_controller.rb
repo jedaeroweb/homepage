@@ -1,6 +1,4 @@
 class HomeController < ApplicationController
-  before_action :authenticate_user!, except: [ :index, :feed]
-
   def index
     @meta_url = request.base_url + localized_home_path
 
