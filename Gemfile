@@ -53,7 +53,8 @@ gem 'impressionist'
 gem 'acts-as-taggable-on'
 gem 'acts_as_commentable_with_threading'
 gem 'acts_as_votable'
-gem 'globalize'
+# 8.0은 Ruby 3.4 이상이 필요하다 (배포 서버는 3.3.4)
+gem 'globalize', '~> 7.2'
 
 gem 'omniauth'
 gem 'oauth2'

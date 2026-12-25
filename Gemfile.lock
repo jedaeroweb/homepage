@@ -234,10 +234,10 @@ GEM
     formatador (0.3.0)
     globalid (1.5.0)
       activesupport (>= 6.1)
-    globalize (8.0.0)
-      activemodel (>= 8.0, < 8.2)
-      activerecord (>= 8.0, < 8.2)
-      activesupport (>= 8.0, < 8.2)
+    globalize (7.2.0)
+      activemodel (>= 7.0, < 8.2)
+      activerecord (>= 7.0, < 8.2)
+      activesupport (>= 7.0, < 8.2)
       request_store (~> 1.0)
     gretel (5.1.0)
       actionview (>= 6.1)
@@ -614,7 +614,7 @@ DEPENDENCIES
   debug
   dotenv-rails
   fog-azure-rm!
-  globalize
+  globalize (~> 7.2)
   gretel
   image_processing (~> 2.0, >= 2.0.3)
   importmap-rails
@@ -732,7 +732,7 @@ CHECKSUMS
   fog-json (1.5.0) sha256=3cab529551e6c7916a310a365ff369d7dd3bf6b64ffe40fbef780c93cc8eb75c
   formatador (0.3.0) sha256=65c37ec773f3fc7faa02cd5efd9599dc72970af5ebca8041a3e5dbcf5b70f956
   globalid (1.5.0) sha256=2b38ddb12f0765feba4a38b71032d8917ee341aaec0931f5d362eb5b192de4a3
-  globalize (8.0.0) sha256=26b2d05e3d4259852f3df07d968593c90cc7e83d071b42271bfde8cc0abe145e
+  globalize (7.2.0) sha256=aba00b85fb6cd90d2aee190efa8f1092230300ce506e4a33f3e6a8700ef4595f
   gretel (5.1.0) sha256=7324d255dca34b8997cba2d207f29c11b9cdbd4e72bd5d6392cf67da46b9cdaf
   hashie (6.1.0) sha256=21977b474571c697bbefae8053f8346013bcbf4e777b33d8a725a7dd6732b86d
   http-cookie (1.1.6) sha256=ba4b82be64de61dc281243dac70e3c382c45142f20268ed9276a3670c93feaa9
