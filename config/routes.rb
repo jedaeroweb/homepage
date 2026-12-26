@@ -38,7 +38,6 @@ Rails.application.routes.draw do
   resources :accounts
   resources :accounts_products
   resources :accounts_product_categories
-  resources :users
 
   # 관리자 로그인과 내 계정
   get 'admins/login', to: 'admins/sessions#new', as: :new_admin_session

@@ -290,14 +290,15 @@ a.stat-sub:hover {text-decoration:underline}
 .admin-login-body {display:flex;flex-direction:column;min-height:100vh}
 .admin-login-body > #mom {flex:1 0 auto;float:none}
 
-// 관리자 푸터: 메인 사이트 푸터(front.scss .site-footer)와 같은 모양
+// 관리자 푸터: 색은 메인 사이트 푸터(front.scss .site-footer)와 같고, 폭은 더 좁게 가운데로 모은다
 .site-footer {flex-shrink:0;margin:0;font-size:14px;color:var(--bs-secondary-color);background-color:var(--bs-secondary-bg);border-top:1px solid var(--bs-border-color)}
 // 관리자 오른쪽 칸은 화면보다 좁으므로 container 최대폭이 칸을 넘지 않게
-.site-footer .container {max-width:min(100%, 1320px)}
-// 한 줄: 왼쪽 테마 버튼, 오른쪽 주소 (좁으면 줄바꿈)
-.site-footer-inner {display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1rem;padding-top:.75rem;padding-bottom:.75rem}
+.site-footer .container {max-width:min(100%, 960px)}
+// 좁은 화면: 가운데 정렬로 줄바꿈. 넓은 화면(lg 이상): 한 줄에서 왼쪽 테마 버튼, 오른쪽 주소
+.site-footer-inner {display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:.75rem 1rem;padding-top:.75rem;padding-bottom:.75rem}
+@media (min-width: 992px) { .site-footer-inner {justify-content:space-between} }
 .site-footer-controls {display:flex;align-items:center;gap:.75rem}
-.site-footer-info {text-align:right;line-height:1.5}
+.site-footer-info {text-align:center;line-height:1.5}
 .site-footer address {margin:0;white-space:nowrap}
 .site-footer address .sep {margin:0 .5rem;opacity:.5}
 @media (max-width: 575.98px) { .site-footer address {white-space:normal} }

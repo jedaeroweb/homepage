@@ -5,7 +5,7 @@
       <h3 itemprop="name"><%= @report.title %></h3>
       <p>
         <%= t(:user_id, scope: [:activerecord, :attributes, :report]) %> :
-        <span itemprop="author"><%= link_to @report.user.name, user_path(@report.user) %></span>&nbsp;
+        <span itemprop="author"><%= @report.user.name %></span>&nbsp;
         <%= t(:label_created_at) %> : <span><%= get_dt_format(@report.created_at.to_date) %></span>
         <span class="none" itemprop="dateCreated"><%= @report.created_at %></span>
         <span class="none" itemprop="dateModified"><%= @report.updated_at %></span>
